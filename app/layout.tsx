@@ -7,7 +7,7 @@ import { DeferredAnalytics } from '@/components/DeferredAnalytics';
 import Script from 'next/script';
 import { ExitIntentModal } from '@/components/ExitIntentModal';
 import { SITE_URL } from '@/lib/site-url';
-import { BUSINESS_EMAIL, BUSINESS_PHONE, LOGO_URL, ORG_ID, ORG_REF } from '@/lib/schema';
+import { BUSINESS_DESCRIPTION, ORG_REF, buildOrganizationSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,118 +31,18 @@ export const metadata: Metadata = {
   // A root-level value is inherited by any page that omits its own and points it at the homepage.
 };
 
-// Organization JSON-LD — RealEstateAgent schema for the whole site
-const orgSchema = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "@id": ORG_ID,
-  "name": "Cash4HomeFL",
-  "url": SITE_URL,
-  "logo": {
-    "@type": "ImageObject",
-    "url": LOGO_URL,
-    "width": 512,
-    "height": 512,
-  },
-  "description": "Cash home buyers for Palm Beach County and Broward County, Florida. We buy houses as-is — no repairs, no fees, no commissions.",
-  "telephone": BUSINESS_PHONE,
-  "email": BUSINESS_EMAIL,
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": BUSINESS_PHONE,
-    "email": BUSINESS_EMAIL,
-    "contactType": "sales",
-    "areaServed": ["Palm Beach County", "Broward County"],
-    "availableLanguage": ["English", "Spanish"],
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 26.7153,
-    "longitude": -80.1294,
-    "addressCountry": "US",
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "West Palm Beach",
-    "addressRegion": "FL",
-    "addressCountry": "US",
-  },
-  "areaServed": [
-    {
-      "@type": "Place",
-      "name": "Palm Beach County",
-      "containsPlace": [
-        { "@type": "City", "name": "West Palm Beach" },
-        { "@type": "City", "name": "Boca Raton" },
-        { "@type": "City", "name": "Delray Beach" },
-        { "@type": "City", "name": "Boynton Beach" },
-        { "@type": "City", "name": "Palm Beach Gardens" },
-        { "@type": "City", "name": "Jupiter" },
-      ],
-    },
-    {
-      "@type": "Place",
-      "name": "Broward County",
-      "containsPlace": [
-        { "@type": "City", "name": "Fort Lauderdale" },
-        { "@type": "City", "name": "Hollywood" },
-        { "@type": "City", "name": "Boca Raton" },
-        { "@type": "City", "name": "Pembroke Pines" },
-      ],
-    },
-  ],
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "08:00",
-      "closes": "18:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
-      "opens": "09:00",
-      "closes": "16:00",
-    },
-  ],
-  "priceRange": "$$",
-  "image": `${SITE_URL}/images/social-card.jpg`,
-  "sameAs": [
-    "https://www.facebook.com/cash4homefl",
-    "https://www.instagram.com/cash4homefl",
-  ],
-  "potentialAction": {
-    "@type": "SellAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${SITE_URL}/contact`,
-    },
-    "object": {
-      "@type": "Offer",
-      "description": "Sell your house for cash",
-    },
-  },
-};
+// Sitewide business JSON-LD. A service-area Organization: no street address, geo pin or hours,
+// because the business has no physical office and publishes none (see lib/schema.ts).
+const orgSchema = buildOrganizationSchema();
 
-// WebSite JSON-LD — unlocks Google sitelinks search box
-// Mirrors competitor implementation (cashhomebuyers.io, floridacashhomebuyers.com)
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
   "name": "Cash4HomeFL",
   "url": SITE_URL,
-  "description": "Cash home buyers for Palm Beach County and Broward County, Florida. We buy houses as-is — no repairs, no fees, no commissions.",
-  // A plain Organization, not a second RealEstateAgent: Google flags a LocalBusiness-type
-  // publisher that has no address.
+  "description": BUSINESS_DESCRIPTION,
   "publisher": ORG_REF,
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${SITE_URL}/sell-my-house-fast/{zip}`,
-    },
-    "query-input": "required name=zip",
-  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

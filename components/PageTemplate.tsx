@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { PageTemplateProps, FaqItem, StepItem, LinkItem } from '@/lib/page-types';
+import type { PageTemplateProps, FaqItem, LinkItem } from '@/lib/page-types';
 import { LeadForm } from '@/components/LeadForm';
 import { ScrollToFormLink } from '@/components/ScrollToFormLink';
-import { buildArticleSchema } from '@/lib/schema';
+import { buildArticleSchema, buildServiceSchema, type ServiceSchemaInput } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site-url';
 
 /* ── Schema Markup ── */
@@ -59,25 +59,12 @@ function FaqSchema({ faqs }: { faqs: FaqItem[] }) {
   );
 }
 
-function HowToSchema({ steps }: { steps: StepItem[] }) {
-  if (!steps?.length) return null;
+function ServiceSchema({ service }: { service?: ServiceSchemaInput }) {
+  if (!service) return null;
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'HowTo',
-          name: 'How to sell your house for cash in South Florida',
-          description: 'A step-by-step guide to selling your home as-is for cash with no repairs, no fees, and no commissions.',
-          step: steps.map((s, i) => ({
-            '@type': 'HowToStep',
-            position: i + 1,
-            name: s.title,
-            text: s.description,
-          })),
-        }),
-      }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(buildServiceSchema(service)) }}
     />
   );
 }
@@ -227,13 +214,14 @@ export function PageTemplate({
   formDefaults,
   breadcrumbs,
   articlePath,
+  service,
   metaDescription,
 }: PageTemplateProps) {
   return (
     <main className="page-shell">
       <BreadcrumbSchema items={breadcrumbs ?? []} />
       <FaqSchema faqs={faq ?? []} />
-      <HowToSchema steps={steps ?? []} />
+      <ServiceSchema service={service} />
       <ArticleSchema path={articlePath} headline={title} description={metaDescription ?? lead} />
 
       {/* ── Hero with full-bleed background image ── */}

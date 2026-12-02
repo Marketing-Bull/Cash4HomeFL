@@ -56,6 +56,13 @@ export type PageTemplateProps = {
   breadcrumbs?: LinkItem[];
   /** Site-relative path; when set, the page also emits Article JSON-LD (Ahrefs classes these pages as articles). */
   articlePath?: string;
+  /** When set, the page emits Service JSON-LD for the cash-buying service in this area (see lib/schema.ts). */
+  service?: {
+    path: string;
+    name: string;
+    description: string;
+    areaServed: Record<string, unknown> | Record<string, unknown>[];
+  };
 };
 
 export type ArticleTemplateProps = {
