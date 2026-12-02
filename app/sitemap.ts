@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { blogPosts, getBlogParams } from '@/lib/page-content';
-import { getAllCounties, getCityParams, getSituationParams, getZipParams } from '@/lib/site-data';
+import { getAllCities, getAllCounties, getSituationParams, isCityIndexed } from '@/lib/site-data';
 import { SITE_URL } from '@/lib/site-url';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,12 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     urls.push({ url: `${base}/${county.slug}`, changeFrequency: 'weekly', priority: 0.85 });
   }
 
-  for (const params of getCityParams()) {
-    urls.push({ url: `${base}/we-buy-houses/${params.city}`, changeFrequency: 'weekly', priority: 0.82 });
-  }
-
-  for (const params of getZipParams()) {
-    urls.push({ url: `${base}/sell-my-house-fast/${params.zip}`, changeFrequency: 'weekly', priority: 0.75 });
+  // Cities marked indexed: false are noindex until rewritten; zip pages now redirect.
+  for (const city of getAllCities().filter(isCityIndexed)) {
+    urls.push({ url: `${base}/we-buy-houses/${city.slug}`, changeFrequency: 'weekly', priority: 0.82 });
   }
 
   for (const params of getSituationParams()) {

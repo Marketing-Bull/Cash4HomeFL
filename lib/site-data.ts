@@ -8,6 +8,11 @@ export type CityData = {
   zips: string[];
   market_angle: string;
   featured_neighborhoods: string[];
+  /**
+   * false keeps the page live but out of Google (noindex, left out of the sitemap)
+   * until it has its own local content. Omitted means indexed.
+   */
+  indexed?: boolean;
 };
 
 export type CountyData = {
@@ -107,6 +112,10 @@ export function getSituationBySlug(slug: string): SituationData | undefined {
 
 export function getCityParams(): Array<{ city: string }> {
   return getAllCities().map((city) => ({ city: city.slug }));
+}
+
+export function isCityIndexed(city: Pick<CityData, 'indexed'>): boolean {
+  return city.indexed !== false;
 }
 
 export function getZipParams(): Array<{ zip: string }> {

@@ -2,24 +2,19 @@ import type { ArticleTemplateProps, FaqItem, LinkItem, PageTemplateProps } from 
 import {
   getAllCities,
   getAllCounties,
-  getAllZipPages,
   getCityBySlug,
   getCountyBySlug,
   getCountyCities,
   getCountyCityLinks,
   getCountyLinks,
   getFeaturedCityLinks,
-  getFeaturedZipLinks,
   getNearbyCityLinks,
-  getNearbyZipLinks,
   getSituationBySlug,
   getTopCities,
-  getTopZipPages,
-  getZipByValue,
   siteData,
   toLink,
 } from '@/lib/site-data';
-import { allServiceAreas, cityPlace, countyPlace, zipPlace } from '@/lib/schema';
+import { allServiceAreas, cityPlace, countyPlace } from '@/lib/schema';
 
 const commonSteps = [
   {
@@ -122,10 +117,6 @@ function buildNearbyCityLinks(citySlug: string): LinkItem[] {
   return getNearbyCityLinks(citySlug, 4);
 }
 
-function buildNearbyZipLinks(zip: string): LinkItem[] {
-  return getNearbyZipLinks(zip, 4);
-}
-
 function buildAreaPillsFromList(items: string[], limit = 8): string[] {
   return items.slice(0, limit);
 }
@@ -186,7 +177,7 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
   const metaDescription =
     kind === 'we-buy-houses'
       ? 'We buy houses for cash across Palm Beach County and Broward, Florida. Sell as-is with no repairs, fees or commissions. Browse the cities we serve.'
-      : 'Need to sell your Florida house fast? Get a no-obligation cash offer in Palm Beach County or Broward. No repairs, no commissions. Find your zip code.';
+      : 'Need to sell your Florida house fast? Get a no-obligation cash offer in Palm Beach County or Broward. No repairs, no commissions. Find your city.';
 
   return {
     eyebrow: 'Florida service area',
@@ -207,7 +198,6 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
       toLink('Palm Beach County', '/palm-beach-county'),
       toLink('Broward County', '/broward-county'),
       ...getFeaturedCityLinks(5),
-      ...getFeaturedZipLinks(5),
       toLink('FAQ', '/faq'),
     ],
     directory:
@@ -219,8 +209,8 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
           }
         : {
             eyebrow: 'Areas we serve',
-            title: 'Sell my house fast by zip code',
-            links: getAllZipPages().map((zip) => toLink(`${zip.zip} — ${zip.primaryCity}`, `/sell-my-house-fast/${zip.zip}`)),
+            title: 'Sell my house fast in these South Florida cities',
+            links: getAllCities().map((city) => toLink(city.name, `/we-buy-houses/${city.slug}`)),
           },
     faq: buildFaqItems('Florida'),
     service: {
@@ -305,7 +295,7 @@ const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
     ],
   },
   'boca-raton': {
-    lead: 'Boca Raton attracts buyers looking for South Florida at its most refined — but sellers know the other side of that market. When a property doesn\'t fit the profile, it can sit for months. Whether it\'s an oversized lot inherited from a parent in Mizner Park, a condo that\'s outlived its appeal, or a second home that\'s become a liability, the traditional listing process in Boca Raton can stretch 60 to 90 days fast. Cash buyers cut through the HOA rules and seasonality that scare off financed buyers, closing on a timeline that actually works for sellers.',
+    lead: 'Boca Raton attracts buyers looking for South Florida at its most refined — but sellers know the other side of that market. When a property doesn\'t fit the profile, it can sit for months. Whether it\'s a house inherited from a parent, a condo that\'s outlived its appeal, or a second home that\'s become a liability, a traditional listing in Boca Raton is often where it stalls. Cash buyers cut through the HOA rules and seasonality that scare off financed buyers, closing on a timeline that actually works for sellers.',
     bullets: [
       'Cash offers for Boca Raton properties in Boca Del Mar, Mizner Park, West Boca, and Royal Palm Yacht',
       'Sell inherited real estate in Boca Raton without months of traditional listing',
@@ -423,72 +413,6 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
       toLink(city.name, `/we-buy-houses/${city.slug}`),
     ],
   };
-}
-
-export function buildZipPageProps(zipValue: string): PageTemplateProps | undefined {
-  const zip = getZipByValue(zipValue);
-  if (!zip) return undefined;
-
-  const nearby = buildNearbyZipLinks(zipValue);
-
-  return {
-    eyebrow: zip.county,
-    title: `Sell My House Fast ${zip.zip}`,
-    lead: `Need to sell in ${zip.zip}? We make fair cash offers for homes, condos, rentals, and inherited properties in ${zip.primaryCity}.`,
-    trust: [zip.county, zip.primaryCity, 'No repairs', 'Fast closings'],
-    stats: [
-      { label: 'Primary city', value: zip.primaryCity },
-      { label: 'County', value: zip.county },
-      { label: 'Zip focus', value: zip.zip },
-    ],
-    steps: commonSteps,
-    bullets: buildCoreMoneyBulletList(),
-    comparison: commonComparison,
-    areas: buildAreaPillsFromList([zip.primaryCity, zip.county, zip.zip], 6),
-    nearbyLinks: [
-      ...nearby,
-      toLink(zip.primaryCity, `/we-buy-houses/${getCitySlugFromPrimaryCity(zip.primaryCity) ?? 'west-palm-beach'}`),
-      toLink(zip.county, zip.county === 'Palm Beach County' ? '/palm-beach-county' : '/broward-county'),
-      toLink('FAQ', '/faq'),
-      toLink('Contact', '/contact'),
-    ],
-    faq: buildFaqItems(zip.zip),
-    service: {
-      path: `/sell-my-house-fast/${zip.zip}`,
-      name: `Sell your house fast for cash in ${zip.primaryCity}, FL ${zip.zip}`,
-      description: `Cash offers for houses in the ${zip.zip} zip code (${zip.primaryCity}, ${zip.county}), bought as-is with no repairs, fees or commissions.`,
-      areaServed: zipPlace(zip.zip, zip.primaryCity, zip.county),
-    },
-    finalCtaTitle: `Ready to sell in ${zip.zip}?`,
-    finalCtaLead: `Request a cash offer for your ${zip.primaryCity} property and we'll review it quickly.`,
-    ctaLabel: 'Request Offer',
-    contactHref: '/contact',
-    breadcrumbs: [
-      toLink('Home', '/'),
-      toLink(zip.county, zip.county === 'Palm Beach County' ? '/palm-beach-county' : '/broward-county'),
-      toLink(`${zip.zip}`, `/sell-my-house-fast/${zip.zip}`),
-    ],
-  };
-}
-
-function getCitySlugFromPrimaryCity(primaryCity: string): string | undefined {
-  const city = getAllCities().find((entry) => entry.name.toLowerCase() === primaryCity.toLowerCase());
-  if (city) return city.slug;
-
-  const lookup = primaryCity.toLowerCase();
-  if (lookup.includes('west palm beach')) return 'west-palm-beach';
-  if (lookup.includes('fort lauderdale')) return 'fort-lauderdale';
-  if (lookup.includes('boca raton')) return 'boca-raton';
-  if (lookup.includes('delray beach')) return 'delray-beach';
-  if (lookup.includes('boynton beach')) return 'boynton-beach';
-  if (lookup.includes('hollywood')) return 'hollywood';
-  if (lookup.includes('pembroke pines')) return 'pembroke-pines';
-  if (lookup.includes('miramar')) return 'miramar';
-  if (lookup.includes('pompano beach')) return 'pompano-beach';
-  if (lookup.includes('coral springs')) return 'coral-springs';
-  if (lookup.includes('palm beach gardens')) return 'palm-beach-gardens';
-  if (lookup.includes('lake worth')) return 'lake-worth-beach';
-  return undefined;
 }
 
 // <title> overrides for situation pages whose H1 runs past a search result's width.
