@@ -15,6 +15,7 @@ import {
   toLink,
 } from '@/lib/site-data';
 import { allServiceAreas, cityPlace, countyPlace } from '@/lib/schema';
+import { cityContent } from '@/lib/city-content';
 
 const commonSteps = [
   {
@@ -274,16 +275,6 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
 
 // City-specific copy overrides for top cities — unique, non-generic content
 const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
-  'west-palm-beach': {
-    lead: 'West Palm Beach has one of South Florida\'s most active real estate markets — and one of its most common headaches: the house that\'s been sitting too long, costing too much, or waiting on a sale that never came. Whether it\'s a worn-out rental in Northwood, a family home in Pleasant City caught in an inheritance holdup, or an investor property in Flamingo Park that\'s eaten up carrying costs, the traditional listing route rarely solves the problem. Cash buyers in West Palm Beach cut through the noise and close on a timeline that actually works.',
-    bullets: [
-      'Sell as-is in West Palm Beach — no repairs, no staging, no carrying costs while you wait',
-      'Cash offers for inherited homes in Pleasant City, Roosevelt Estates, and Flamingo Park',
-      'Landlords in WPB can sell rental properties without long tenant vacancy windows',
-      'Direct closing timeline — often 7 to 21 days once you\'ve reviewed the offer',
-      'No listing fees, no buyer financing contingencies, no surprises',
-    ],
-  },
   'fort-lauderdale': {
     lead: 'Fort Lauderdale\'s waterfront appeal draws buyers from everywhere — but the local market still has the same old problem: the house that doesn\'t fit the picture-perfect listing. Maybe it\'s a dated condo on the Intracoastal that\'s been sitting for 90 days, or a single-family home in Victoria Park with deferred maintenance the owner can\'t afford to address. The Fort Lauderdale cash market moves when the traditional market stalls. We buy houses as-is, no realtor fees, no repair requirements, no waiting on financed buyers to clear.',
     bullets: [
@@ -373,19 +364,24 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
   const nearby = buildNearbyCityLinks(citySlug);
   const areas = city.featured_neighborhoods.length > 0 ? city.featured_neighborhoods : [city.name];
   const copyOverride = cityCopyOverrides[citySlug];
+  const local = cityContent[citySlug];
 
   return {
     eyebrow: city.countyName,
     title: `We Buy Houses in ${city.name}, Florida`,
-    lead: copyOverride?.lead ?? `Sell your ${city.name} house as-is for cash. We buy inherited homes, rentals, condos, and properties that need work.`,
+    lead: local?.lead ?? copyOverride?.lead ?? `Sell your ${city.name} house as-is for cash. We buy inherited homes, rentals, condos, and properties that need work.`,
     // Kept separate from `lead`: the override leads are 500+ character intro paragraphs.
-    metaDescription: `Sell your ${city.name} house as-is for cash in ${city.countyName}. No repairs, fees or commissions. Get a fair offer and close on your timeline.`,
+    metaDescription:
+      local?.metaDescription ??
+      `Sell your ${city.name} house as-is for cash in ${city.countyName}. No repairs, fees or commissions. Get a fair offer and close on your timeline.`,
     trust: [city.countyName, formatZipList(city.zips), 'No repairs', 'Close on your timeline'],
-    stats: [
+    stats: local?.stats ?? [
       { label: 'Primary zip codes', value: formatZipList(city.zips) },
       { label: 'Market angle', value: city.market_angle },
       { label: 'Best fit', value: 'As-is sellers, inherited property, distressed rentals, and fast closings' },
     ],
+    localSections: local?.sections,
+    sources: local?.sources,
     steps: commonSteps,
     bullets: copyOverride?.bullets ?? buildCoreMoneyBulletList(),
     comparison: commonComparison,
@@ -396,7 +392,8 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
       toLink('FAQ', '/faq'),
       toLink('Contact', '/contact'),
     ],
-    faq: buildFaqItems(city.name),
+    // Rewritten cities carry only their own questions; the generic ones live on /faq.
+    faq: local?.faq ?? buildFaqItems(city.name),
     service: {
       path: `/we-buy-houses/${city.slug}`,
       name: `We buy houses for cash in ${city.name}, Florida`,

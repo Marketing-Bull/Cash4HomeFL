@@ -30,6 +30,11 @@ export type FaqItem = {
   answer: string;
 };
 
+export type LocalSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
 export type PageTemplateProps = {
   eyebrow?: string;
   title: string;
@@ -48,6 +53,10 @@ export type PageTemplateProps = {
   /** Full crawlable link list rendered as a directory section (hub pages). */
   directory?: { eyebrow: string; title: string; links: LinkItem[] };
   faq?: FaqItem[];
+  /** Page-specific sections written for one location (city rewrites). Rendered after the hero. */
+  localSections?: LocalSection[];
+  /** Public sources the local sections rely on, listed under them. */
+  sources?: LinkItem[];
   ctaLabel?: string;
   finalCtaTitle?: string;
   finalCtaLead?: string;
