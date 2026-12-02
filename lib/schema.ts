@@ -1,24 +1,115 @@
 import { SITE_URL } from '@/lib/site-url';
+import { siteData } from '@/lib/site-data';
 
-/** Stable @id so other JSON-LD nodes (WebSite publisher, Article author/publisher) can reference the business. */
+/** Stable @id so other JSON-LD nodes (WebSite publisher, Service provider, Article author/publisher) can reference the business. */
 export const ORG_ID = `${SITE_URL}/#organization`;
 
 /** Square 512x512 logo; Google requires at least 112x112 and rejects a 16px favicon. */
 export const LOGO_URL = `${SITE_URL}/images/logo/logo-512.png`;
 
+export const BUSINESS_NAME = 'Cash4HomeFL';
 export const BUSINESS_PHONE = '+15612209399';
 export const BUSINESS_EMAIL = 'hello@cash4homefl.com';
+export const BUSINESS_DESCRIPTION =
+  'Private cash home buyer for Palm Beach County and Broward County, Florida. We buy houses as-is — no repairs, no fees, no commissions. Not a licensed real estate broker.';
 
-/** Plain Organization (not a LocalBusiness subtype, so no address is required) for `publisher` / `author` fields. */
+/** What the business does, used as `serviceType` on every Service node. */
+const SERVICE_TYPE = 'Cash home buying';
+
+/**
+ * Plain Organization reference for `publisher` / `author` / `provider` fields.
+ * Organization (not a LocalBusiness or RealEstateAgent subtype) because the business is a
+ * service-area business with no public street address, and a private buyer rather than a broker.
+ */
 export const ORG_REF = {
   '@type': 'Organization',
-  name: 'Cash4HomeFL',
+  '@id': ORG_ID,
+  name: BUSINESS_NAME,
   url: SITE_URL,
   logo: { '@type': 'ImageObject', url: LOGO_URL, width: 512, height: 512 },
 } as const;
 
 /** Date the pages and blog posts were first published (they carry no per-page dates yet). */
 export const PUBLISHED_DATE = '2026-06-09';
+
+type Place = Record<string, unknown>;
+
+const FLORIDA = { '@type': 'State', name: 'Florida' } as const;
+
+export function countyPlace(countyName: string): Place {
+  return { '@type': 'AdministrativeArea', name: `${countyName}, Florida`, containedInPlace: FLORIDA };
+}
+
+export function cityPlace(cityName: string, countyName: string): Place {
+  return { '@type': 'City', name: `${cityName}, Florida`, containedInPlace: countyPlace(countyName) };
+}
+
+export function zipPlace(zip: string, cityName: string, countyName: string): Place {
+  return {
+    '@type': 'Place',
+    name: `${cityName}, FL ${zip}`,
+    address: {
+      '@type': 'PostalAddress',
+      postalCode: zip,
+      addressLocality: cityName,
+      addressRegion: 'FL',
+      addressCountry: 'US',
+    },
+    containedInPlace: countyPlace(countyName),
+  };
+}
+
+/** The whole service area: both counties, each listing the cities the site has pages for. */
+export function allServiceAreas(): Place[] {
+  return siteData.counties.map((county) => ({
+    ...countyPlace(county.name),
+    containsPlace: county.cities.map((city) => ({ '@type': 'City', name: `${city.name}, Florida` })),
+  }));
+}
+
+/** Sitewide business node. No address, geo pin or opening hours: none are published, and there is no physical office. */
+export function buildOrganizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    ...ORG_REF,
+    description: BUSINESS_DESCRIPTION,
+    image: `${SITE_URL}/images/social-card.jpg`,
+    telephone: BUSINESS_PHONE,
+    email: BUSINESS_EMAIL,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: BUSINESS_PHONE,
+      email: BUSINESS_EMAIL,
+      contactType: 'sales',
+      areaServed: 'US-FL',
+      availableLanguage: 'English',
+    },
+    areaServed: allServiceAreas(),
+  };
+}
+
+export type ServiceSchemaInput = {
+  /** Site-relative path of the page the service is described on. */
+  path: string;
+  name: string;
+  description: string;
+  areaServed: Place | Place[];
+};
+
+export function buildServiceSchema({ path, name, description, areaServed }: ServiceSchemaInput) {
+  const url = `${SITE_URL}${path === '/' ? '' : path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name,
+    serviceType: SERVICE_TYPE,
+    description,
+    url,
+    provider: ORG_REF,
+    areaServed,
+  };
+}
 
 type ArticleSchemaInput = {
   type?: 'Article' | 'BlogPosting';

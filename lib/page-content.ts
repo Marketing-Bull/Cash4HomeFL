@@ -19,6 +19,7 @@ import {
   siteData,
   toLink,
 } from '@/lib/site-data';
+import { allServiceAreas, cityPlace, countyPlace, zipPlace } from '@/lib/schema';
 
 const commonSteps = [
   {
@@ -162,6 +163,12 @@ export function buildHomepageProps(): PageTemplateProps {
       toLink('Contact', '/contact'),
     ],
     faq: buildFaqItems('South Florida'),
+    service: {
+      path: '/',
+      name: 'Sell your house for cash in Palm Beach County and Broward',
+      description: 'Cash offers for houses in Palm Beach County and Broward County, Florida, bought as-is with no repairs, fees or commissions.',
+      areaServed: allServiceAreas(),
+    },
     finalCtaTitle: 'Get your South Florida cash offer today',
     finalCtaLead: 'Request a no-obligation review and see if your property is a fit.',
     ctaLabel: 'Request Offer',
@@ -216,6 +223,12 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
             links: getAllZipPages().map((zip) => toLink(`${zip.zip} — ${zip.primaryCity}`, `/sell-my-house-fast/${zip.zip}`)),
           },
     faq: buildFaqItems('Florida'),
+    service: {
+      path: `/${kind}`,
+      name: title,
+      description: metaDescription,
+      areaServed: allServiceAreas(),
+    },
     finalCtaTitle: 'Request a Florida cash offer',
     finalCtaLead: 'Tell us about the property and we will review it quickly.',
     ctaLabel: 'Get My Cash Offer',
@@ -252,6 +265,12 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
       toLink('Contact', '/contact'),
     ],
     faq: buildFaqItems(county.name),
+    service: {
+      path: `/${county.slug}`,
+      name: `We buy houses for cash in ${county.name}`,
+      description: `Cash offers for houses in ${county.name}, Florida, bought as-is with no repairs, fees or commissions.`,
+      areaServed: countyPlace(county.name),
+    },
     finalCtaTitle: `Request a ${county.name} cash offer`,
     finalCtaLead: `Start with the address and we will take it from there.`,
     ctaLabel: 'Request Offer',
@@ -388,6 +407,12 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
       toLink('Contact', '/contact'),
     ],
     faq: buildFaqItems(city.name),
+    service: {
+      path: `/we-buy-houses/${city.slug}`,
+      name: `We buy houses for cash in ${city.name}, Florida`,
+      description: `Cash offers for houses in ${city.name}, ${city.countyName}, bought as-is with no repairs, fees or commissions.`,
+      areaServed: cityPlace(city.name, city.countyName),
+    },
     finalCtaTitle: `Ready to sell your ${city.name} house?`,
     finalCtaLead: `Request a no-obligation cash review and see whether the property is a fit.`,
     ctaLabel: 'Get Cash Offer',
@@ -428,6 +453,12 @@ export function buildZipPageProps(zipValue: string): PageTemplateProps | undefin
       toLink('Contact', '/contact'),
     ],
     faq: buildFaqItems(zip.zip),
+    service: {
+      path: `/sell-my-house-fast/${zip.zip}`,
+      name: `Sell your house fast for cash in ${zip.primaryCity}, FL ${zip.zip}`,
+      description: `Cash offers for houses in the ${zip.zip} zip code (${zip.primaryCity}, ${zip.county}), bought as-is with no repairs, fees or commissions.`,
+      areaServed: zipPlace(zip.zip, zip.primaryCity, zip.county),
+    },
     finalCtaTitle: `Ready to sell in ${zip.zip}?`,
     finalCtaLead: `Request a cash offer for your ${zip.primaryCity} property and we'll review it quickly.`,
     ctaLabel: 'Request Offer',
@@ -506,6 +537,12 @@ export function buildSituationPageProps(slug: string): PageTemplateProps | undef
     areas: buildAreaPillsFromList(['Palm Beach County', 'Broward County', 'West Palm Beach', 'Fort Lauderdale', 'Boca Raton', 'Hollywood'], 8),
     nearbyLinks: relatedLinks,
     faq: buildFaqItems(sentenceCase(situation.title)),
+    service: {
+      path: `/we-buy-houses-${slug}`,
+      name: `Cash home buying for ${situation.title.toLowerCase()} situations`,
+      description: `No-obligation cash offers for South Florida houses in ${situation.title.toLowerCase()} situations, bought as-is in Palm Beach County and Broward.`,
+      areaServed: allServiceAreas(),
+    },
     finalCtaTitle: `Request a cash offer for your ${situation.title.toLowerCase()} property`,
     finalCtaLead: 'Send the address and a few details; we will review it quickly.',
     ctaLabel: 'Get Help Now',
