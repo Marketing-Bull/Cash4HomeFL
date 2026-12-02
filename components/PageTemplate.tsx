@@ -207,6 +207,8 @@ export function PageTemplate({
   nearbyLinks,
   directory,
   faq,
+  localSections,
+  sources,
   ctaLabel,
   finalCtaTitle,
   finalCtaLead,
@@ -268,6 +270,34 @@ export function PageTemplate({
 
       {/* ── Stats Band ── */}
       <StatsBand />
+
+      {/* ── Location-specific sections (city rewrites) ── */}
+      {localSections?.length ? (
+        <section className="section">
+          <div className="container local-sections">
+            {localSections.map((section) => (
+              <article className="local-section" key={section.heading}>
+                <h2 className="section-title">{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </article>
+            ))}
+            {sources?.length ? (
+              <aside className="local-sources" aria-label="Sources">
+                <p className="eyebrow">Sources</p>
+                <ul>
+                  {sources.map((source) => (
+                    <li key={source.href}>
+                      <a href={source.href} rel="noopener" target="_blank">{source.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       {/* ── How It Works with illustrations ── */}
       {steps?.length ? (
