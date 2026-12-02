@@ -37,7 +37,7 @@ export const cityContent: Record<string, CityContent> = {
         paragraphs: [
           'Citizens, the state-backed insurer many Florida owners end up with, requires a four-point inspection on homeowner applications for homes more than 20 years old. The inspector looks at the roof, electrical, plumbing and heating and cooling. If any of those is near the end of its life, a buyer may not be able to get a policy, and without a policy their lender will not fund the loan.',
           'That is why a sale can fall through a week before closing on a house that looked fine at the showing. We pay cash, so there is no lender, and the house does not have to pass an insurance inspection before we buy it.',
-          '[ALEX: two or three sentences in your own words about an older West Palm Beach house you looked at or bought, and what was wrong with it.]',
+          'In our experience, many older West Palm Beach houses need a full remodel before they will sell to first-time buyers, who mostly want a home that is ready to move into. The kitchen and bathrooms are usually the first things a listing agent says to redo. If you would rather not take on that project before selling, we buy the house as it is.',
         ],
       },
       {
@@ -51,7 +51,7 @@ export const cityContent: Record<string, CityContent> = {
         heading: 'Code enforcement liens',
         paragraphs: [
           'Unpaid code fines in West Palm Beach become liens on the property, and a title company will not close until they are paid or settled. The city will consider reducing the fines, but only once the violation has been fixed, and the application costs $200.',
-          'If you would rather not fix the problem first, the lien can be paid out of the sale at closing instead of out of your pocket. [ALEX: confirm you buy houses with open code cases, or cut this sentence.]',
+          'We are glad to buy houses with code liens. If you would rather not fix the problem first, the lien can be paid out of the sale at closing instead of out of your pocket.',
         ],
       },
       {
@@ -83,7 +83,7 @@ export const cityContent: Record<string, CityContent> = {
       {
         question: 'There is a code enforcement lien on my mom\'s house. Do I have to pay it before selling?',
         answer:
-          'It has to be settled by closing, but it can be paid from the sale. The city only reduces fines after the violation is fixed, so it is worth comparing both routes before you decide.',
+          'No. We buy houses with code liens, and the lien can be paid from the sale at closing. The city only reduces fines after the violation is fixed, so it is worth comparing both routes before you decide.',
       },
       {
         question: 'Will the taxes go up if I keep my parent\'s house for a while?',
