@@ -57,7 +57,7 @@ export const cityContent: Record<string, CityContent> = {
       {
         heading: 'Inherited houses and probate',
         paragraphs: [
-          'When a house changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. A parent\'s homestead exemption and its 3% cap on assessment increases do not pass to the heirs, so the tax bill on an inherited house can jump the year after you take it over.',
+          'When a house changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead exemption and its 3% cap on assessment increases do not pass to adult children who inherit, so the tax bill can jump the year after you take the house over. Florida law makes exceptions, including for a surviving spouse, a minor child, or a dependent who lived in the home, so check with the Property Appraiser before you decide.',
           'Since July 1, 2026, Florida allows the shorter summary administration process when the estate, minus property that is exempt from creditors, is worth $150,000 or less, or when the person died more than two years ago. Before that date the limit was $75,000. We can agree on a price while probate is still open and close once the person with authority to sell is in place.',
         ],
       },
@@ -88,7 +88,7 @@ export const cityContent: Record<string, CityContent> = {
       {
         question: 'Will the taxes go up if I keep my parent\'s house for a while?',
         answer:
-          'Usually. The Palm Beach County Property Appraiser reassesses a house at market value on the January 1 after it changes owners, and the parent\'s homestead cap does not carry over.',
+          'Usually, if you are an adult child who does not live there. The Palm Beach County Property Appraiser reassesses a house at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
       },
     ],
     sources: [
@@ -105,6 +105,7 @@ export const cityContent: Record<string, CityContent> = {
         href: 'https://www.wpb.org/Departments/Housing-Community-Development/Code-Enforcement/Lien-Reduction',
       },
       { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
       { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
       { label: 'Redfin: West Palm Beach housing market', href: 'https://www.redfin.com/city/19373/FL/West-Palm-Beach/housing-market' },
     ],
