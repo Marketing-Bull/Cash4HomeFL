@@ -275,16 +275,6 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
 
 // City-specific copy overrides for top cities — unique, non-generic content
 const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
-  'fort-lauderdale': {
-    lead: 'Fort Lauderdale\'s waterfront appeal draws buyers from everywhere — but the local market still has the same old problem: the house that doesn\'t fit the picture-perfect listing. Maybe it\'s a dated condo on the Intracoastal that\'s been sitting for 90 days, or a single-family home in Victoria Park with deferred maintenance the owner can\'t afford to address. The Fort Lauderdale cash market moves when the traditional market stalls. We buy houses as-is, no realtor fees, no repair requirements, no waiting on financed buyers to clear.',
-    bullets: [
-      'Cash offers for Fort Lauderdale homes in Las Olas, Victoria Park, Rio Vista, and Coral Ridge',
-      'Sell your Fort Lauderdale investment property without a long listing runway',
-      'Inherited homes and probate situations in Fort Lauderdale — we work with the estate directly',
-      'Close in days, not months — cash buyers, no financing delays',
-      'No repair requirements — sell your Fort Lauderdale house exactly as it is today',
-    ],
-  },
   'boca-raton': {
     lead: 'Boca Raton attracts buyers looking for South Florida at its most refined — but sellers know the other side of that market. When a property doesn\'t fit the profile, it can sit for months. Whether it\'s a house inherited from a parent, a condo that\'s outlived its appeal, or a second home that\'s become a liability, a traditional listing in Boca Raton is often where it stalls. Cash buyers cut through the HOA rules and seasonality that scare off financed buyers, closing on a timeline that actually works for sellers.',
     bullets: [
