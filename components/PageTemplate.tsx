@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import type { PageTemplateProps, FaqItem, LinkItem } from '@/lib/page-types';
 import { LeadForm } from '@/components/LeadForm';
 import { ScrollToFormLink } from '@/components/ScrollToFormLink';
+import { BenefitChecklist } from '@/components/BenefitChecklist';
+import { SellerBenefits } from '@/components/SellerBenefits';
 import { buildArticleSchema, buildServiceSchema, type ServiceSchemaInput } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site-url';
 
@@ -72,8 +74,8 @@ function ServiceSchema({ service }: { service?: ServiceSchemaInput }) {
 /* ── Trust Bar ── */
 const trustItems = [
   'No repairs needed',
-  'No realtor commissions',
-  'Close in 7–30 days',
+  'No agent commission',
+  'Close in about 7 to 30 days',
   'Local South Florida buyer',
 ];
 
@@ -92,29 +94,6 @@ function TrustBar() {
             )}
           </span>
         ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Stats Band ── */
-function StatsBand() {
-  const stats = [
-    { value: 'As-is', label: 'Sell in any condition' },
-    { value: '$0', label: 'Commissions or hidden fees' },
-    { value: 'Your date', label: 'You choose the closing day' },
-  ];
-  return (
-    <div className="stats-band">
-      <div className="container">
-        <div className="stats-band__grid">
-          {stats.map((s) => (
-            <div className="stats-band__item" key={s.label}>
-              <strong>{s.value}</strong>
-              <span>{s.label}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );
@@ -268,8 +247,8 @@ export function PageTemplate({
       {/* ── Trust Bar ── */}
       <TrustBar />
 
-      {/* ── Stats Band ── */}
-      <StatsBand />
+      {/* ── Seller benefits: the main reasons to sell for cash, high on every page ── */}
+      <SellerBenefits />
 
       {/* ── Location-specific sections (city rewrites) ── */}
       {localSections?.length ? (
@@ -420,6 +399,7 @@ export function PageTemplate({
             <p className="eyebrow">Ready to move?</p>
             <h2>{finalCtaTitle ?? 'Get your cash offer today'}</h2>
             <p className="lead lead--compact">{finalCtaLead ?? lead}</p>
+            <BenefitChecklist tone="dark" />
           </div>
           <div className="cta-actions">
             <ScrollToFormLink className="button button--lg">
