@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { FormDefaults } from '@/lib/page-types';
+import { BenefitChecklist } from '@/components/BenefitChecklist';
 import { AddressAutocomplete } from '@/components/AddressAutocomplete';
 
 // Require at least one char, @, domain, dot, 2+ char TLD.
@@ -127,7 +128,8 @@ export function LeadForm({ defaults }: LeadFormProps) {
         Get My Cash Offer &rarr;
       </button>
 
-      <p className="form-note">&#128274; No obligation &middot; No repairs &middot; No commissions &middot; 100% private</p>
+      <BenefitChecklist />
+      <p className="form-note">No obligation &middot; 100% private</p>
     </form>
   );
 }

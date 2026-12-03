@@ -143,7 +143,7 @@ export function buildHomepageProps(): PageTemplateProps {
     lead: 'No repairs. No fees. Close on your timeline.',
     metaDescription: 'Sell your Florida house for cash in Palm Beach County or Broward. No repairs, no fees, close on your timeline. Request a free, no-obligation offer.',
     steps: commonSteps,
-    bullets: buildCoreMoneyBulletList(),
+    // No `bullets` here: the seller benefits band already covers them near the top.
     comparison: commonComparison,
     areas: buildAreaPillsFromList([...featuredCities, ...counties], 10),
     nearbyLinks: [

@@ -603,34 +603,125 @@ a { color: inherit; }
 
 .testimonial-meta { font-size: 0.8rem; color: var(--muted); }
 
-/* ── Stats Band ── */
-.stats-band {
+/* ── Seller benefits band ── */
+.benefits-band {
   background: var(--accent-dark);
   color: white;
-  padding: 3.5rem 0;
+  padding: 4rem 0;
 }
 
-.stats-band__grid {
+.benefits-band__head { max-width: 720px; margin-bottom: 2.25rem; }
+.benefits-band__head .eyebrow { color: #93c5fd; }
+.benefits-band__head .eyebrow::before { background: #93c5fd; }
+
+.benefits-band__head h2 {
+  color: white;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.benefits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  text-align: center;
+  gap: 2rem 2.5rem;
 }
 
-.stats-band__item strong {
+.benefits-list__item {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 1.1rem;
+}
+
+.benefits-list__num {
   display: block;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 900;
-  letter-spacing: -0.05em;
+  font-size: 0.85rem;
+  font-weight: 800;
   color: #93c5fd;
-  line-height: 1;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
 }
 
-.stats-band__item span {
+.benefits-list__item h3 {
+  color: white;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+}
+
+.benefits-list__item p {
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.benefits-list__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.6rem !important;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 0.35rem;
-  display: block;
+}
+
+.benefits-list__links a {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.benefits-band__foot {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem 3rem;
+  align-items: center;
+}
+
+.benefits-band__tradeoff {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 640px;
+}
+
+.benefits-band__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.benefits-band__actions .button--ghost { color: white; border-color: rgba(255, 255, 255, 0.35); }
+.benefits-band__actions .button--ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: white; }
+
+/* ── Compact benefit checklist (form + final CTA) ── */
+.benefit-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.benefit-checklist li { display: flex; gap: 0.45rem; align-items: baseline; }
+.benefit-checklist li::before { content: '\2713'; font-weight: 800; }
+.benefit-checklist--light { color: var(--text); }
+.benefit-checklist--light li::before { color: var(--green); }
+.benefit-checklist--dark { color: white; margin-top: 1.25rem; max-width: 520px; }
+.benefit-checklist--dark li::before { color: #86efac; }
+
+@media (max-width: 980px) {
+  .benefits-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefits-band__foot { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .benefits-band { padding: 3rem 0; }
+  .benefits-list { grid-template-columns: 1fr; gap: 1.5rem; }
+  .benefits-band__actions .button { width: 100%; }
 }
 
 /* ── Split Section ── */
@@ -1634,7 +1725,6 @@ a { color: inherit; }
   .comparison-grid__row { gap: 0.65rem; }
   .step-grid::before { display: none; }
   .split-section--reverse { direction: ltr; }
-  .stats-band__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
   .bullet-list { grid-template-columns: 1fr; }
 }
@@ -1642,7 +1732,6 @@ a { color: inherit; }
 @media (max-width: 680px) {
   .container { width: min(1120px, calc(100% - 1.2rem)); }
   .brand__logo { width: 180px; height: 42px; }
-  .stats-band__grid { grid-template-columns: 1fr; }
   .topbar__inner { flex-wrap: wrap; }
   .phone-link { width: 100%; order: 3; text-align: center; }
   .section { padding: 3rem 0; }
