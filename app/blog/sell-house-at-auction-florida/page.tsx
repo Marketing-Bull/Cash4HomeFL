@@ -41,7 +41,6 @@ const auctionBenefits = [
  * Nov 2026). Alex confirmed the 2010 Bid Calling Champion title on Dec 4, 2026.
  */
 const kcPoints = [
-  'Licensed Florida auctioneer and Florida real estate broker associate, the license Florida requires to auction a home.',
   'Has called real estate auctions across the Treasure Coast: lakefront homes in Port St. Lucie, a Monterey Yacht & Country Club condo, 56.9 acres of development land in Fort Pierce and commercial lots in St. Lucie West.',
   'Named Florida Bid Calling Champion by the Florida Auctioneers Association in 2010.',
   'Based in Stuart and works across the Treasure Coast and South Florida.',
@@ -246,7 +245,7 @@ export default function AuctionGuidePage() {
                     Every auction needs an auctioneer. <em>And a backup.</em>
                   </h2>
                   <p>
-                    Thinking about auctioning your house? Auction Station is where to find a licensed Florida auctioneer and
+                    Thinking about auctioning your house? Auction Station is where to find a Florida auctioneer and
                     learn how auctions really work before you sign anything.
                   </p>
                   <div className="as-promo__actions">
@@ -282,7 +281,7 @@ export default function AuctionGuidePage() {
                     ))}
                   </ul>
                   <a className="as-promo__link" href={KC_PROFILE} target="_blank" rel="noopener">
-                    See KC&apos;s profile and licenses →
+                    See KC&apos;s profile →
                   </a>
                 </div>
               </div>
