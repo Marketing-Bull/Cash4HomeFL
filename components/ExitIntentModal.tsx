@@ -129,7 +129,7 @@ export function ExitIntentModal() {
           }}
           style={{
             display: 'block',
-            background: '#1d4ed8',
+            background: '#2f7a52',
             color: '#fff',
             padding: '0.75rem 1.5rem',
             borderRadius: '0.5rem',
