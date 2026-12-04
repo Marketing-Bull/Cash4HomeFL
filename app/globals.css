@@ -1801,6 +1801,64 @@ a { color: inherit; }
 .local-sources ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
 .local-sources a { color: var(--muted); }
 
+/* ── Comparison table (auction guide) ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.compare-table-wrap { margin: 1.25rem 0 1.5rem; }
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--text);
+}
+
+.compare-table thead th:nth-child(2) { color: var(--accent); }
+.compare-table tbody th { font-weight: 700; width: 18%; }
+.compare-table td { color: var(--muted); }
+.compare-table td:nth-of-type(1) { color: var(--text); background: var(--accent-light); }
+
+@media (max-width: 720px) {
+  .compare-table thead { display: none; }
+  .compare-table tr { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+  .compare-table tbody th { display: block; width: auto; padding: 0 0 0.4rem; border: 0; }
+  .compare-table td { display: block; padding: 0.35rem 0; border: 0; background: none; }
+  .compare-table td:nth-of-type(1) { background: none; }
+  .compare-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: 700;
+    color: var(--text);
+  }
+}
+
+.source-list { margin: 0.5rem 0 1rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+.source-list a { color: var(--accent); }
 /* ── Owner facts still missing (About / how-we-price drafts) ── */
 .placeholder { display: inline-block; border: 2px dashed var(--gold); background: var(--gold-light); color: #92400e; border-radius: 8px; padding: 0.35rem 0.6rem; font-size: 0.95rem; font-weight: 600; }
 .placeholder--block { display: grid; place-items: center; min-height: 320px; text-align: center; padding: 1.5rem; }
