@@ -213,8 +213,9 @@ export function PageTemplate({
   articlePath,
   service,
   metaDescription,
+  imagePath,
 }: PageTemplateProps) {
-  const pagePath = breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
+  const pagePath = imagePath ?? breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
   const images = getPageImages(pagePath);
   const ctaPhoto = [photos.palmStreet, photos.tileRoofStreet, photos.pinkTreeHouse].find(
     (p) => p !== images.hero && p !== images.band,

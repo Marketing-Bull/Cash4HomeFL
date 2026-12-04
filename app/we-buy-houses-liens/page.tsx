@@ -12,5 +12,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function LiensPage() {
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/we-buy-houses-liens" />;
 }
