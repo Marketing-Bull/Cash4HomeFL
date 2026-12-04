@@ -9,6 +9,18 @@ import { SellerBenefits } from '@/components/SellerBenefits';
 import { buildArticleSchema, buildServiceSchema, type ServiceSchemaInput } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site-url';
 
+/* Lets a long email wrap cleanly before the @ and dots instead of running off its card. */
+function breakableEmail(email: string): ReactNode[] {
+  return email.split(/(?=[@.])/).map((part, i) => (
+    <span key={i}>{i > 0 ? <wbr /> : null}{part}</span>
+  ));
+}
+
+/* Keeps "220-9399" together so a phone number wraps only at the space after the area code. */
+function noBreakPhoneHyphen(value: string): string {
+  return /^\(\d{3}\) \d{3}-\d{4}$/.test(value) ? value.replace('-', '\u2011') : value;
+}
+
 /* ── Schema Markup ── */
 function BreadcrumbSchema({ items }: { items: LinkItem[] }) {
   if (!items?.length) return null;
@@ -234,7 +246,11 @@ export function PageTemplate({
                 {stats.map((stat) => (
                   <div className="card card--stat" key={stat.label}>
                     <span className="card__label">{stat.label}</span>
-                    <strong>{stat.value}</strong>
+                    {stat.value.includes('@') ? (
+                      <strong className="stat-value--email">{breakableEmail(stat.value)}</strong>
+                    ) : (
+                      <strong>{noBreakPhoneHyphen(stat.value)}</strong>
+                    )}
                   </div>
                 ))}
               </div>

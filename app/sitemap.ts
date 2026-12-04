@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { blogPosts, customGuides, getBlogParams } from '@/lib/page-content';
 import { getAllCities, getAllCounties, getSituationParams, isCityIndexed, isCountyIndexed } from '@/lib/site-data';
 import { SITE_URL } from '@/lib/site-url';
+import { OWNER_FACTS_READY } from '@/lib/owner';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
@@ -11,11 +12,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/sell-my-house-fast`, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${base}/faq`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/contact`, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${base}/about`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${base}/terms`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${base}/blog`, changeFrequency: 'weekly', priority: 0.6 },
   ];
+
+  // About and how-we-price stay noindex and out of the sitemap until the owner's facts are in.
+  if (OWNER_FACTS_READY) {
+    urls.push(
+      { url: `${base}/about`, changeFrequency: 'monthly', priority: 0.7 },
+      { url: `${base}/how-we-price`, changeFrequency: 'monthly', priority: 0.7 },
+    );
+  }
 
   for (const county of getAllCounties().filter(isCountyIndexed)) {
     urls.push({ url: `${base}/${county.slug}`, changeFrequency: 'weekly', priority: 0.85 });

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { TrackConversion } from '@/components/TrackConversion';
+import { PropertyQuestionnaire } from '@/components/PropertyQuestionnaire';
 
 export const metadata: Metadata = {
   title: 'Thank You — We Got Your Request | Cash4HomeFL',
@@ -106,6 +107,9 @@ export default function ThankYouPage() {
           </div>
         </div>
       </section>
+
+      {/* Optional: only shows right after a cash offer submission. The lead is already sent. */}
+      <PropertyQuestionnaire />
 
       <section className="section" style={{ paddingTop: '1rem', paddingBottom: '4rem' }}>
         <div className="container" style={{ maxWidth: '680px' }}>
