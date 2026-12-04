@@ -56,11 +56,17 @@ export function trackGaLead() {
   ensureGtag()?.('event', 'generate_lead', { form_name: 'cash_offer' });
 }
 
+/** One switch for every tracking tool that sets cookies: GA4 and the Meta Pixel. */
 export function setAnalyticsOptOut(optOut: boolean) {
   const maxAge = optOut ? 60 * 60 * 24 * 365 : 0;
   document.cookie = `${OPTOUT_COOKIE}=1; Max-Age=${maxAge}; Path=/; SameSite=Lax`;
   if (optOut && GA_ID) {
     // Google's documented kill switch for the current page.
     (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
+  }
+  if (optOut) {
+    // Stop the Meta Pixel for the rest of this page view; it won't load on the next one.
+    const fbq = (window as Window & { fbq?: (...a: unknown[]) => void }).fbq;
+    fbq?.('consent', 'revoke');
   }
 }

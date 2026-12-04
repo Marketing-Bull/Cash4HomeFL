@@ -18,7 +18,7 @@ export function AnalyticsOptOut() {
   if (gpc) {
     return (
       <p className="analytics-optout" role="status">
-        Your browser sends a Global Privacy Control signal, so Google Analytics is already off for you on this site.
+        Your browser sends a Global Privacy Control signal, so Google Analytics and the Meta Pixel are already off for you on this site.
       </p>
     );
   }
@@ -26,7 +26,7 @@ export function AnalyticsOptOut() {
   return (
     <div className="analytics-optout">
       <p role="status">
-        Google Analytics is <strong>{optedOut ? 'off' : 'on'}</strong> for you on this browser.
+        Google Analytics and the Meta Pixel are <strong>{optedOut ? 'off' : 'on'}</strong> for you on this browser.
       </p>
       <button
         type="button"
@@ -36,7 +36,7 @@ export function AnalyticsOptOut() {
           setOptedOut(!optedOut);
         }}
       >
-        {optedOut ? 'Turn analytics back on' : 'Turn off analytics'}
+        {optedOut ? 'Turn tracking back on' : 'Turn off tracking'}
       </button>
     </div>
   );

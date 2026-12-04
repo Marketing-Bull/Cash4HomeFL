@@ -5,6 +5,7 @@ import './globals.css';
 import { SiteFrame } from '@/components/SiteFrame';
 import { DeferredAnalytics } from '@/components/DeferredAnalytics';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import { MetaPixel } from '@/components/MetaPixel';
 import Script from 'next/script';
 import { ExitIntentModal } from '@/components/ExitIntentModal';
 import { SITE_URL } from '@/lib/site-url';
@@ -72,6 +73,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <DeferredAnalytics />
         {/* GA4: renders nothing until NEXT_PUBLIC_GA_ID is set, and never for visitors who opted out. */}
         <GoogleAnalytics />
+        {/* Meta Pixel: same rules as GA4 (env var set, visitor not opted out). */}
+        <MetaPixel />
         {/* lazyOnload: injected after the window load event, once the page is idle, so it can't delay rendering. */}
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
