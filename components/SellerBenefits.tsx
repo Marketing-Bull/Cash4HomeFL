@@ -28,7 +28,9 @@ export function SellerBenefits() {
           ))}
         </ol>
         <div className="benefits-band__foot">
-          <p className="benefits-band__tradeoff">{sellerBenefitTradeoff}</p>
+          <p className="benefits-band__tradeoff">
+            {sellerBenefitTradeoff} <Link href="/how-we-price">See how we price an offer</Link>.
+          </p>
           <div className="benefits-band__actions">
             <ScrollToFormLink className="button">Get My Cash Offer</ScrollToFormLink>
             <a className="button button--ghost" href="tel:+15612209399">Call (561) 220-9399</a>
