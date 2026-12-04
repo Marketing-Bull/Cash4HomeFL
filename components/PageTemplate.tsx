@@ -16,6 +16,11 @@ function breakableEmail(email: string): ReactNode[] {
   ));
 }
 
+/* Keeps "220-9399" together so a phone number wraps only at the space after the area code. */
+function noBreakPhoneHyphen(value: string): string {
+  return /^\(\d{3}\) \d{3}-\d{4}$/.test(value) ? value.replace('-', '\u2011') : value;
+}
+
 /* ── Schema Markup ── */
 function BreadcrumbSchema({ items }: { items: LinkItem[] }) {
   if (!items?.length) return null;
@@ -244,7 +249,7 @@ export function PageTemplate({
                     {stat.value.includes('@') ? (
                       <strong className="stat-value--email">{breakableEmail(stat.value)}</strong>
                     ) : (
-                      <strong>{stat.value}</strong>
+                      <strong>{noBreakPhoneHyphen(stat.value)}</strong>
                     )}
                   </div>
                 ))}
