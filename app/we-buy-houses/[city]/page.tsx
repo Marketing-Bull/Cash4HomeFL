@@ -33,5 +33,5 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const page = buildCityPageProps(city);
   if (!page) notFound();
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath={`/we-buy-houses/${city}`} />;
 }

@@ -8,6 +8,7 @@ import { BenefitChecklist } from '@/components/BenefitChecklist';
 import { SellerBenefits } from '@/components/SellerBenefits';
 import { buildArticleSchema, buildServiceSchema, type ServiceSchemaInput } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site-url';
+import { owner } from '@/lib/owner';
 import { getPageImages, photos, type PagePhoto } from '@/lib/page-images';
 
 /* Lets a long email wrap cleanly before the @ and dots instead of running off its card. */
@@ -213,8 +214,9 @@ export function PageTemplate({
   articlePath,
   service,
   metaDescription,
+  imagePath,
 }: PageTemplateProps) {
-  const pagePath = breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
+  const pagePath = imagePath ?? breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
   const images = getPageImages(pagePath);
   const ctaPhoto = [photos.palmStreet, photos.tileRoofStreet, photos.pinkTreeHouse].find(
     (p) => p !== images.hero && p !== images.band,
@@ -452,6 +454,21 @@ export function PageTemplate({
             <p className="lead lead--compact">{finalCtaLead ?? lead}</p>
             <BenefitChecklist tone="dark" />
           </div>
+          {owner.photo ? (
+            <figure className="cta-face">
+              <Image
+                src={owner.photo}
+                alt={`${owner.name}, ${owner.role.toLowerCase()} of Cash4HomeFL`}
+                width={owner.photoSize.width}
+                height={owner.photoSize.height}
+                sizes="160px"
+              />
+              <figcaption>
+                <strong>{owner.name}</strong>
+                <span>{owner.role}, Cash4HomeFL</span>
+              </figcaption>
+            </figure>
+          ) : null}
           <div className="cta-actions">
             <ScrollToFormLink className="button button--lg">
               {ctaLabel ?? 'Get My Cash Offer'}

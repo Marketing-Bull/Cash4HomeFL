@@ -19,5 +19,5 @@ export const metadata: Metadata = isCountyIndexed(county)
   : { ...baseMetadata, robots: { index: false, follow: true } };
 
 export default function MartinCountyPage() {
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/martin-county" />;
 }
