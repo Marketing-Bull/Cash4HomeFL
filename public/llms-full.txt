@@ -38,7 +38,7 @@ Examples of city pages:
 - Fort Lauderdale: https://cash4homefl.com/we-buy-houses/fort-lauderdale
 - Coral Springs: https://cash4homefl.com/we-buy-houses/coral-springs
 
-The sitemap lists additional city and ZIP-code pages: https://cash4homefl.com/sitemap.xml
+The sitemap lists every public page: https://cash4homefl.com/sitemap.xml
 
 ## Situations described by the website
 
@@ -53,7 +53,6 @@ Rental property: https://cash4homefl.com/we-buy-houses-rental
 ## Other resources
 
 Seller guides: https://cash4homefl.com/blog
-Business-published seller stories: https://cash4homefl.com/reviews
 Privacy policy: https://cash4homefl.com/privacy
 Terms: https://cash4homefl.com/terms
 Concise reference: https://cash4homefl.com/llms.txt
