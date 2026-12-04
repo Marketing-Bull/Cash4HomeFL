@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { blogPosts, getBlogParams } from '@/lib/page-content';
+import { blogPosts, customGuides, getBlogParams } from '@/lib/page-content';
 import { getAllCities, getAllCounties, getSituationParams, isCityIndexed } from '@/lib/site-data';
 import { SITE_URL } from '@/lib/site-url';
 
@@ -28,6 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const params of getSituationParams()) {
     urls.push({ url: `${base}/we-buy-houses-${params.slug}`, changeFrequency: 'monthly', priority: 0.65 });
+  }
+
+  for (const guide of customGuides) {
+    urls.push({ url: `${base}/blog/${guide.slug}`, changeFrequency: 'monthly', priority: 0.6 });
   }
 
   for (const post of blogPosts) {

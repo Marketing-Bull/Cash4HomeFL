@@ -757,6 +757,20 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
+/**
+ * Guides that have their own route under /blog (richer layout than ArticleTemplate).
+ * Listed with the blog posts on /blog and in the sitemap.
+ */
+export const auctionGuide = {
+  slug: 'sell-house-at-auction-florida',
+  title: 'Selling a House at Auction in Florida',
+  description: 'How a home auction works, what it costs and how long it takes, compared with a cash offer and a regular listing.',
+  metaDescription:
+    "Thinking of selling your Florida house at auction? See how home auctions work, buyer's premiums and fees, the 60 to 90 day timeline, and how it compares with a cash offer.",
+};
+
+export const customGuides: Array<{ slug: string; title: string; description: string }> = [auctionGuide];
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
