@@ -1,4 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { getArticlePhoto } from '@/lib/page-images';
 import type { ArticleTemplateProps } from '@/lib/page-types';
 
 export function ArticleTemplate({
@@ -18,6 +20,17 @@ export function ArticleTemplate({
           {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
           <h1>{title}</h1>
           <p className="lead">{description}</p>
+
+          <figure className="photo-strip article-photo">
+            <Image
+              src={getArticlePhoto(title).src}
+              alt={getArticlePhoto(title).alt}
+              width={1600}
+              height={1067}
+              priority
+              sizes="(max-width: 1120px) 100vw, 1120px"
+            />
+          </figure>
 
           <div className="article-body">
             {paragraphs.map((paragraph) => (

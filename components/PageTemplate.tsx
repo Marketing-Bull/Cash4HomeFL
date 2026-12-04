@@ -8,6 +8,7 @@ import { BenefitChecklist } from '@/components/BenefitChecklist';
 import { SellerBenefits } from '@/components/SellerBenefits';
 import { buildArticleSchema, buildServiceSchema, type ServiceSchemaInput } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site-url';
+import { getPageImages, photos, type PagePhoto } from '@/lib/page-images';
 
 /* Lets a long email wrap cleanly before the @ and dots instead of running off its card. */
 function breakableEmail(email: string): ReactNode[] {
@@ -112,15 +113,15 @@ function TrustBar() {
 }
 
 /* ── Social Proof Split Section ── */
-function SocialProofSection() {
+function SocialProofSection({ photo }: { photo: PagePhoto }) {
   return (
-    <section className="section">
+    <section className="section section--mint">
       <div className="container">
         <div className="split-section">
           <div className="split-image">
             <Image
-              src="/images/hero/happy-sellers-v2.jpg"
-              alt="Happy South Florida homeowners after selling their house for cash to Cash4HomeFL"
+              src={photo.src}
+              alt={photo.alt}
               width={800}
               height={600}
               sizes="(max-width: 900px) 100vw, 600px"
@@ -158,14 +159,17 @@ function Section({
   title,
   children,
   alt,
+  tone,
 }: {
   eyebrow?: string;
   title: string;
   children: ReactNode;
   alt?: boolean;
+  tone?: 'mint' | 'sand' | 'sky';
 }) {
+  const toneClass = tone ? ` section--${tone}` : alt ? ' section--alt' : '';
   return (
-    <section className={`section${alt ? ' section--alt' : ''}`}>
+    <section className={`section${toneClass}`}>
       <div className="container">
         <div className="section-header">
           {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
@@ -210,6 +214,11 @@ export function PageTemplate({
   service,
   metaDescription,
 }: PageTemplateProps) {
+  const pagePath = breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
+  const images = getPageImages(pagePath);
+  const ctaPhoto = [photos.palmStreet, photos.tileRoofStreet, photos.pinkTreeHouse].find(
+    (p) => p !== images.hero && p !== images.band,
+  ) ?? photos.palmStreet;
   return (
     <main className="page-shell">
       <BreadcrumbSchema items={breadcrumbs ?? []} />
@@ -221,7 +230,7 @@ export function PageTemplate({
       <section className="section--hero">
         <div className="hero-bg" aria-hidden="true">
           <Image
-            src="/images/hero/hero-home-v2.jpg"
+            src={images.hero.src}
             alt=""
             fill
             priority
@@ -270,13 +279,26 @@ export function PageTemplate({
       {localSections?.length ? (
         <section className="section">
           <div className="container local-sections">
-            {localSections.map((section) => (
-              <article className="local-section" key={section.heading}>
-                <h2 className="section-title">{section.heading}</h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </article>
+            {localSections.map((section, index) => (
+              <div className="local-section-wrap" key={section.heading}>
+                <article className="local-section">
+                  <h2 className="section-title">{section.heading}</h2>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </article>
+                {index === 0 && localSections.length > 1 ? (
+                  <figure className="photo-strip">
+                    <Image
+                      src={images.band.src}
+                      alt={images.band.alt}
+                      width={1600}
+                      height={1067}
+                      sizes="(max-width: 1120px) 100vw, 1120px"
+                    />
+                  </figure>
+                ) : null}
+              </div>
             ))}
             {sources?.length ? (
               <aside className="local-sources" aria-label="Sources">
@@ -296,7 +318,7 @@ export function PageTemplate({
 
       {/* ── How It Works with illustrations ── */}
       {steps?.length ? (
-        <Section eyebrow="Simple process" title="How it works — 3 easy steps">
+        <Section eyebrow="Simple process" title="How it works — 3 easy steps" tone="sky">
           <div className="step-grid">
             {steps.map((step, index) => (
               <article className="card card--step" key={step.title}>
@@ -319,7 +341,7 @@ export function PageTemplate({
       ) : null}
 
       {/* ── Social Proof Split Section ── */}
-      <SocialProofSection />
+      <SocialProofSection photo={images.feature} />
 
 
       {/* ── What You Get (Bullets) ── */}
@@ -357,7 +379,7 @@ export function PageTemplate({
 
       {/* ── Areas ── */}
       {areas?.length ? (
-        <Section eyebrow="Local focus" title="Areas we serve">
+        <Section eyebrow="Local focus" title="Areas we serve" tone="sand">
           <div className="pill-grid">
             {areas.map((area) => (
               <span className="pill pill--soft" key={area}>{area}</span>
@@ -372,7 +394,12 @@ export function PageTemplate({
           <div className="link-grid">
             {nearbyLinks.map((link) => (
               <Link className="card card--link" href={link.href} key={link.href}>
-                <span>{link.label}</span>
+                <span className="card__label-row">
+                  <span className="card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" /></svg>
+                  </span>
+                  <span>{link.label}</span>
+                </span>
                 <span className="card__arrow">→</span>
               </Link>
             ))}
@@ -386,7 +413,12 @@ export function PageTemplate({
           <div className="link-grid">
             {directory.links.map((link) => (
               <Link className="card card--link" href={link.href} key={link.href}>
-                <span>{link.label}</span>
+                <span className="card__label-row">
+                  <span className="card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" /></svg>
+                  </span>
+                  <span>{link.label}</span>
+                </span>
                 <span className="card__arrow">→</span>
               </Link>
             ))}
@@ -396,7 +428,7 @@ export function PageTemplate({
 
       {/* ── FAQ ── */}
       {faq?.length ? (
-        <Section eyebrow="FAQ" title="Common seller questions">
+        <Section eyebrow="FAQ" title="Common seller questions" tone="mint">
           <div className="faq-list">
             {faq.map((item) => (
               <details className="faq-item" key={item.question}>
@@ -410,6 +442,9 @@ export function PageTemplate({
 
       {/* ── Final CTA ── */}
       <section className="section--cta">
+        <div className="cta-bg" aria-hidden="true">
+          <Image src={ctaPhoto.src} alt="" fill sizes="100vw" quality={60} />
+        </div>
         <div className="container cta-grid">
           <div>
             <p className="eyebrow">Ready to move?</p>
