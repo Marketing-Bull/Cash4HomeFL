@@ -41,9 +41,11 @@ const reassurances = [
   'Local South Florida buyer',
 ];
 
-export default function ThankYouPage() {
+export default function ThankYouPage({ searchParams }: { searchParams?: { pq?: string } }) {
   // Set by /api/lead on a real submission; read here so the page renders the right state with no flash.
-  const showQuestionnaire = cookies().get(LEAD_FLAG_COOKIE)?.value === '1';
+  const showQuestionnaire =
+    cookies().get(LEAD_FLAG_COOKIE)?.value === '1' ||
+    (process.env.VERCEL_ENV === 'preview' && searchParams?.pq === '1'); // TEMP screenshot branch, never merged
 
   const hero = (
     <section
