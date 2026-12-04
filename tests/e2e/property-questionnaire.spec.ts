@@ -69,8 +69,11 @@ test.describe('Property questionnaire on /thank-you', () => {
       return route.fulfill({ status: 200, body: '{"ok":true}' });
     });
     await page.goto('/thank-you');
-    await page.getByRole('button', { name: 'Skip' }).click();
+    // The questionnaire comes first; the thank-you hero shows once they skip.
+    await expect(page.getByRole('heading', { level: 1, name: /tell us about the home/i })).toBeVisible();
+    await page.getByRole('button', { name: /skip/i }).click();
     await expect(page.getByRole('heading', { name: /no problem/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /thank you/i })).toBeVisible();
     expect(calls).toBe(0);
   });
 });
