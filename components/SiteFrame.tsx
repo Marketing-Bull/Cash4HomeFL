@@ -44,7 +44,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
           ))}
         </div>
         <div className="container footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Cash4HomeFL. All rights reserved. We are a private cash buyer, not a licensed real estate broker.</p>
+          <p>&copy; {new Date().getFullYear()} Cash4HomeFL. All rights reserved. We are a private cash buyer.</p>
           <nav aria-label="Legal and site links">
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms</Link>

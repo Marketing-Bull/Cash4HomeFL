@@ -11,7 +11,7 @@ export const BUSINESS_NAME = 'Cash4HomeFL';
 export const BUSINESS_PHONE = '+15612209399';
 export const BUSINESS_EMAIL = 'hello@cash4homefl.com';
 export const BUSINESS_DESCRIPTION =
-  'Private cash home buyer for Palm Beach, Broward and Martin counties, Florida. We buy houses as-is — no repairs, no fees, no commissions. Not a licensed real estate broker.';
+  'Private cash home buyer for Palm Beach, Broward and Martin counties, Florida. We buy houses as-is — no repairs, no fees, no commissions.';
 
 /** What the business does, used as `serviceType` on every Service node. */
 const SERVICE_TYPE = 'Cash home buying';

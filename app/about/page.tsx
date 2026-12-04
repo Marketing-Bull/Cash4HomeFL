@@ -92,10 +92,10 @@ export default function AboutPage() {
               <Image
                 src={owner.photo}
                 alt={`${owner.name}, owner of Cash4HomeFL`}
-                width={680}
-                height={820}
-                sizes="(max-width: 800px) 100vw, 340px"
-                style={{ width: '100%', height: 'auto' }}
+                width={owner.photoSize.width}
+                height={owner.photoSize.height}
+                sizes="300px"
+                style={{ width: '100%', maxWidth: owner.photoSize.width, height: 'auto' }}
                 priority
               />
             ) : (
@@ -124,30 +124,19 @@ export default function AboutPage() {
               on the date you pick. We don&rsquo;t list houses and we don&rsquo;t represent sellers, so we
               aren&rsquo;t your agent. You&rsquo;re free to have your own agent or attorney look over our offer.
             </p>
-            <p>
-              {owner.legalEntity ? (
-                <>
-                  Cash4HomeFL is owned by {owner.legalEntity}, a Florida company. You can look it up on the
-                  state&rsquo;s{' '}
-                  {owner.sunbizUrl ? (
-                    <a href={owner.sunbizUrl} rel="noopener" target="_blank">
-                      Sunbiz business registry
-                    </a>
-                  ) : (
-                    'Sunbiz business registry'
-                  )}
-                  .
-                </>
-              ) : (
-                <Placeholder need="the legal name of the LLC that buys the houses, so we can link its Sunbiz record." />
-              )}
-            </p>
-            {owner.licenseDisclosure === null ? (
+            {owner.legalEntity ? (
               <p>
-                <Placeholder need="license disclosure. If you hold a Florida real estate license, the page has to say so." />
+                Cash4HomeFL is owned by {owner.legalEntity}, a Florida company. You can look it up on the
+                state&rsquo;s{' '}
+                {owner.sunbizUrl ? (
+                  <a href={owner.sunbizUrl} rel="noopener" target="_blank">
+                    Sunbiz business registry
+                  </a>
+                ) : (
+                  'Sunbiz business registry'
+                )}
+                .
               </p>
-            ) : owner.licenseDisclosure ? (
-              <p>{owner.licenseDisclosure}</p>
             ) : null}
           </article>
 
@@ -177,18 +166,16 @@ export default function AboutPage() {
                 <strong>Office</strong>
                 <span>We don&rsquo;t have a storefront office, so there&rsquo;s no street address on this site.</span>
               </li>
-              <li>
-                <strong>State registration</strong>
-                <span>
-                  {owner.sunbizUrl ? (
+              {owner.sunbizUrl ? (
+                <li>
+                  <strong>State registration</strong>
+                  <span>
                     <a href={owner.sunbizUrl} rel="noopener" target="_blank">
                       {owner.legalEntity} on Sunbiz
                     </a>
-                  ) : (
-                    <Placeholder need="Sunbiz link" />
-                  )}
-                </span>
-              </li>
+                  </span>
+                </li>
+              ) : null}
               {owner.closingAgent ? (
                 <li>
                   <strong>Closings</strong>
