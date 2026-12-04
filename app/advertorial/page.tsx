@@ -233,7 +233,7 @@ export default function AdvertorialPage() {
             alt="Palm Beach County Florida neighborhood aerial view"
           />
           <figcaption>
-            Cash home buyers cover all of Palm Beach County and Broward County — from West Palm Beach to Fort Lauderdale, Boca Raton to Hollywood.
+            Cash home buyers cover all of Palm Beach, Broward and Martin counties — from Stuart to Fort Lauderdale, West Palm Beach to Hollywood.
           </figcaption>
         </figure>
 
@@ -261,6 +261,7 @@ export default function AdvertorialPage() {
             <Link href="/we-buy-houses/fort-lauderdale">Fort Lauderdale</Link>
             <Link href="/we-buy-houses/boynton-beach">Boynton Beach</Link>
             <Link href="/broward-county">Broward County</Link>
+            <Link href="/martin-county">Martin County</Link>
           </div>
         </div>
       </div>

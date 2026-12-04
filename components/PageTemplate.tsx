@@ -120,7 +120,7 @@ function SocialProofSection() {
             <h2 className="section-title">A straightforward process, no surprises</h2>
             <p className="lead">
               We are a local South Florida cash buyer — not a national chain or iBuyer algorithm.
-              When you call, you speak with someone who knows Palm Beach County and Broward County.
+              When you call, you speak with someone who knows Palm Beach, Broward and Martin counties.
             </p>
             <ul className="bullet-list" style={{ gridTemplateColumns: '1fr' }}>
               <li>Direct buyer — no middlemen or assignment fees</li>

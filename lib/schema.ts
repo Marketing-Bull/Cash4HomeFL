@@ -11,7 +11,7 @@ export const BUSINESS_NAME = 'Cash4HomeFL';
 export const BUSINESS_PHONE = '+15612209399';
 export const BUSINESS_EMAIL = 'hello@cash4homefl.com';
 export const BUSINESS_DESCRIPTION =
-  'Private cash home buyer for Palm Beach County and Broward County, Florida. We buy houses as-is — no repairs, no fees, no commissions. Not a licensed real estate broker.';
+  'Private cash home buyer for Palm Beach, Broward and Martin counties, Florida. We buy houses as-is — no repairs, no fees, no commissions. Not a licensed real estate broker.';
 
 /** What the business does, used as `serviceType` on every Service node. */
 const SERVICE_TYPE = 'Cash home buying';
@@ -59,11 +59,14 @@ export function zipPlace(zip: string, cityName: string, countyName: string): Pla
   };
 }
 
-/** The whole service area: both counties, each listing the cities the site has pages for. */
+/** The whole service area: every county, each listing its cities with pages and any towns its county page covers. */
 export function allServiceAreas(): Place[] {
   return siteData.counties.map((county) => ({
     ...countyPlace(county.name),
-    containsPlace: county.cities.map((city) => ({ '@type': 'City', name: `${city.name}, Florida` })),
+    containsPlace: [...county.cities.map((city) => city.name), ...(county.towns ?? [])].map((name) => ({
+      '@type': 'City',
+      name: `${name}, Florida`,
+    })),
   }));
 }
 
