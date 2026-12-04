@@ -60,13 +60,12 @@ export function trackGaLead() {
 export function setAnalyticsOptOut(optOut: boolean) {
   const maxAge = optOut ? 60 * 60 * 24 * 365 : 0;
   document.cookie = `${OPTOUT_COOKIE}=1; Max-Age=${maxAge}; Path=/; SameSite=Lax`;
-  if (optOut && GA_ID) {
-    // Google's documented kill switch for the current page.
-    (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
+  if (GA_ID) {
+    // Google's documented kill switch for the current page; cleared again when the visitor opts back in.
+    (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = optOut;
   }
-  if (optOut) {
-    // Stop the Meta Pixel for the rest of this page view; it won't load on the next one.
-    const fbq = (window as Window & { fbq?: (...a: unknown[]) => void }).fbq;
-    fbq?.('consent', 'revoke');
-  }
+  // Meta Pixel: revoke stops it sending for the rest of this visit; grant resumes it if it was loaded.
+  // (If the pixel never loaded because the visitor had opted out, it loads on the next page.)
+  const fbq = (window as Window & { fbq?: (...a: unknown[]) => void }).fbq;
+  fbq?.('consent', optOut ? 'revoke' : 'grant');
 }
