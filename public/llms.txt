@@ -35,8 +35,7 @@ Email: hello@cash4homefl.com
 ## Optional
 
 - [Seller guides](https://cash4homefl.com/blog): Articles about selling Florida real estate.
-- [Seller stories](https://cash4homefl.com/reviews): Testimonials published by the business.
 - [Extended reference](https://cash4homefl.com/llms-full.txt): Business details and seller-process summary.
-- [Sitemap](https://cash4homefl.com/sitemap.xml): Complete directory of public pages, including city and ZIP pages.
+- [Sitemap](https://cash4homefl.com/sitemap.xml): Complete directory of public pages.
 - [Privacy policy](https://cash4homefl.com/privacy)
 - [Terms](https://cash4homefl.com/terms)
