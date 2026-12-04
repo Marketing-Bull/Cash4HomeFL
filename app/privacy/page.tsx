@@ -10,7 +10,7 @@ import { buildPageMetadata } from '@/lib/seo';
  * cookies (lib/lead-token.ts, ExitIntentModal.tsx, lib/ga.ts) and third-party scripts (app/layout.tsx,
  * AddressAutocomplete.tsx). Change the policy in the same pull request as any of those.
  */
-const UPDATED = 'December 4, 2026';
+const UPDATED = 'December 4, 2026'; // Meta Pixel added the same day
 const EMAIL = 'hello@cash4homefl.com';
 const PHONE = '(561) 220-9399';
 
@@ -69,6 +69,7 @@ export default function PrivacyPage() {
             <li>If you accept an offer, to prepare the contract and close the sale.</li>
             <li>To answer your questions and keep a record of what we discussed and agreed.</li>
             <li>To understand how people use the site and improve it.</li>
+            <li>To measure and improve our own ads on Facebook and Instagram.</li>
             <li>To keep the site secure, stop spam and meet our legal obligations.</li>
           </ul>
 
@@ -98,6 +99,11 @@ export default function PrivacyPage() {
               suggest matching addresses.
             </li>
             <li>
+              <strong>Meta (Facebook and Instagram):</strong> the Meta Pixel tells Meta which pages you visit and whether
+              you sent our form, so we can measure our ads and show them to people likely to need them. It does not
+              receive what you type into our forms. See &ldquo;Cookies and analytics&rdquo; below.
+            </li>
+            <li>
               <strong>People who help close a sale:</strong> the title company or closing attorney, inspectors and
               contractors who look at the house, and lenders or partners who fund the purchase.
             </li>
@@ -111,10 +117,13 @@ export default function PrivacyPage() {
               rights or someone&rsquo;s safety.
             </li>
           </ul>
-          <p>We don&rsquo;t sell your personal information, and we don&rsquo;t share it for anyone else&rsquo;s advertising.</p>
+          <p>
+            We don&rsquo;t sell your personal information, and we never give what you type into our forms to anyone for
+            their own advertising.
+          </p>
 
           <h2 id="cookies">Cookies and analytics</h2>
-          <p>We use a few small cookies and three analytics tools:</p>
+          <p>We use a few small cookies, three analytics tools and one advertising tool:</p>
           <ul>
             <li>
               <strong>c4h_lead and c4h_q:</strong> set when you send the cash offer form, so the questionnaire on the
@@ -135,13 +144,23 @@ export default function PrivacyPage() {
               .
             </li>
             <li>
+              <strong>Meta Pixel:</strong> sets a cookie (named _fbp, kept up to 90 days) and tells Meta about page views
+              and form submissions on this site, so we can measure our Facebook and Instagram ads and build ad audiences.
+              It doesn&rsquo;t receive what you type into our forms. Meta may connect this to your Facebook or Instagram
+              account and uses it as its own{' '}
+              <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer">
+                privacy policy
+              </a>{' '}
+              describes. You can also manage ad settings in your Facebook or Instagram account.
+            </li>
+            <li>
               <strong>Vercel Web Analytics and Ahrefs Web Analytics:</strong> count page views and visits without cookies
               and without identifying you.
             </li>
           </ul>
           <p>
-            <strong>Your choice:</strong> you can turn off Google Analytics for this site below. We also treat a Global
-            Privacy Control signal from your browser as a request to turn it off. Blocking cookies in your browser
+            <strong>Your choice:</strong> you can turn off Google Analytics and the Meta Pixel for this site below. We also
+            treat a Global Privacy Control signal from your browser as a request to turn both off. Blocking cookies in your browser
             settings works too, and the site works without them.
           </p>
           <AnalyticsOptOut />
@@ -164,7 +183,7 @@ export default function PrivacyPage() {
           <ul>
             <li>Ask what information we have about you, and ask us to correct it.</li>
             <li>Ask us to delete it, or to stop contacting you.</li>
-            <li>Turn off analytics, as described above.</li>
+            <li>Turn off Google Analytics and the Meta Pixel, as described above.</li>
           </ul>
           <p>
             Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call or text {PHONE}. We&rsquo;ll answer within 30 days, and
