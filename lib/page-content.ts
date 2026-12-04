@@ -78,7 +78,7 @@ function buildFaqItems(locationLabel: string): FaqItem[] {
       case 'Are there any fees or commissions?':
         return {
           question,
-          answer: `The goal is to keep the process simple and direct, so you do not deal with a traditional listing commission or a long chain of buyers.`,
+          answer: `No. You do not pay a realtor commission or any fees to us, and we cover the seller's closing costs.`,
         };
       case 'How do you determine the offer?':
         return {
