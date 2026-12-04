@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { TrackConversion } from '@/components/TrackConversion';
-import { PropertyQuestionnaire } from '@/components/PropertyQuestionnaire';
+import { cookies } from 'next/headers';
+import { ThankYouFlow } from '@/components/ThankYouFlow';
+import { LEAD_FLAG_COOKIE } from '@/lib/lead-token';
 
 export const metadata: Metadata = {
   title: 'Thank You — We Got Your Request | Cash4HomeFL',
@@ -40,76 +42,81 @@ const reassurances = [
 ];
 
 export default function ThankYouPage() {
+  // Set by /api/lead on a real submission; read here so the page renders the right state with no flash.
+  const showQuestionnaire = cookies().get(LEAD_FLAG_COOKIE)?.value === '1';
+
+  const hero = (
+    <section
+      style={{
+        background: 'linear-gradient(180deg, var(--green-light) 0%, #ffffff 100%)',
+        padding: '4.5rem 0 3rem',
+      }}
+    >
+      <div className="container" style={{ maxWidth: '680px', textAlign: 'center' }}>
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '84px',
+            height: '84px',
+            borderRadius: '50%',
+            background: 'var(--green)',
+            boxShadow: '0 0 0 10px rgba(22, 163, 74, 0.12)',
+            marginBottom: '1.5rem',
+          }}
+        >
+          <svg
+            width="42"
+            height="42"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+
+        <p className="eyebrow" style={{ justifyContent: 'center' }}>
+          You&rsquo;re in good hands
+        </p>
+        <h1 style={{ fontSize: 'clamp(2.1rem, 4vw, 3rem)', margin: '0.25rem 0 1rem' }}>
+          Thank you — we&rsquo;ve got it from here
+        </h1>
+        <p className="lead" style={{ margin: '0 auto 1.5rem' }}>
+          We know reaching out about your home is a big step, and we don&rsquo;t take that lightly.
+          Your request is in, and a real person from our South Florida team will be in touch
+          within <strong>24 hours</strong> — often much sooner.
+        </p>
+
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.5rem',
+            justifyContent: 'center',
+          }}
+        >
+          {reassurances.map((item) => (
+            <span className="pill pill--soft" key={item}>
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <main className="page-shell">
       <TrackConversion />
-      {/* ── Warm welcome hero ── */}
-      <section
-        style={{
-          background: 'linear-gradient(180deg, var(--green-light) 0%, #ffffff 100%)',
-          padding: '4.5rem 0 3rem',
-        }}
-      >
-        <div className="container" style={{ maxWidth: '680px', textAlign: 'center' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '84px',
-              height: '84px',
-              borderRadius: '50%',
-              background: 'var(--green)',
-              boxShadow: '0 0 0 10px rgba(22, 163, 74, 0.12)',
-              marginBottom: '1.5rem',
-            }}
-          >
-            <svg
-              width="42"
-              height="42"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </div>
-
-          <p className="eyebrow" style={{ justifyContent: 'center' }}>
-            You&rsquo;re in good hands
-          </p>
-          <h1 style={{ fontSize: 'clamp(2.1rem, 4vw, 3rem)', margin: '0.25rem 0 1rem' }}>
-            Thank you — we&rsquo;ve got it from here
-          </h1>
-          <p className="lead" style={{ margin: '0 auto 1.5rem' }}>
-            We know reaching out about your home is a big step, and we don&rsquo;t take that lightly.
-            Your request is in, and a real person from our South Florida team will be in touch
-            within <strong>24 hours</strong> — often much sooner.
-          </p>
-
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '0.5rem',
-              justifyContent: 'center',
-            }}
-          >
-            {reassurances.map((item) => (
-              <span className="pill pill--soft" key={item}>
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Optional: only shows right after a cash offer submission. The lead is already sent. */}
-      <PropertyQuestionnaire />
+      {/* Right after a cash offer submission the property questionnaire comes first; the
+          warm thank-you hero shows once it is done or skipped, and for any other visitor. */}
+      <ThankYouFlow showQuestionnaire={showQuestionnaire} hero={hero} />
 
       <section className="section" style={{ paddingTop: '1rem', paddingBottom: '4rem' }}>
         <div className="container" style={{ maxWidth: '680px' }}>

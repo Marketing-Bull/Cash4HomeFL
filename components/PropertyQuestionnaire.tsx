@@ -14,17 +14,15 @@ import styles from './PropertyQuestionnaire.module.css';
 
 const FLAG_COOKIE = 'c4h_q';
 const PHOTO_STEP = questionnaireSteps.length; // the last step, after the question steps
-const TOTAL_STEPS = questionnaireSteps.length + 1;
+// The progress bar opens with the contact step already done, so sellers start part-way in.
+const SEGMENTS = ['Contact', ...questionnaireSteps.map((s) => s.title), 'Photos'];
 // Leave room in the request for the answers and multipart overhead.
 const PHOTO_BUDGET = MAX_UPLOAD_BYTES - 150_000;
 
 type Answers = Record<string, string | string[]>;
 type Photo = { id: string; blob: Blob; url: string; name: string };
-type Status = 'hidden' | 'open' | 'sending' | 'done' | 'skipped' | 'error';
-
-function hasFlag(): boolean {
-  return document.cookie.split(';').some((c) => c.trim().startsWith(`${FLAG_COOKIE}=1`));
-}
+type Status = 'open' | 'sending' | 'error';
+export type QuestionnaireResult = { kind: 'done' | 'skipped'; answered: boolean; photos: number };
 
 function clearFlag() {
   document.cookie = `${FLAG_COOKIE}=; path=/; max-age=0`;
@@ -63,28 +61,20 @@ async function shrink(file: File, maxEdge: number, quality: number): Promise<Blo
   }
 }
 
-export function PropertyQuestionnaire() {
-  const [status, setStatus] = useState<Status>('hidden');
+export function PropertyQuestionnaire({ onFinish }: { onFinish: (result: QuestionnaireResult) => void }) {
+  const [status, setStatus] = useState<Status>('open');
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [notes, setNotes] = useState('');
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [photoNote, setPhotoNote] = useState('');
   const [processing, setProcessing] = useState(false);
-  const [skippedAt, setSkippedAt] = useState('');
   const rootRef = useRef<HTMLElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const photosRef = useRef<Photo[]>([]);
   photosRef.current = photos;
 
-  // Only offer the questionnaire right after a real cash offer submission.
-  useEffect(() => {
-    if (hasFlag()) setStatus('open');
-  }, []);
-
   useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
-
-  if (status === 'hidden') return null;
 
   const answeredCount =
     Object.values(answers).filter((v) => (Array.isArray(v) ? v.length : String(v).trim())).length +
@@ -93,6 +83,12 @@ export function PropertyQuestionnaire() {
 
   function scrollToTop() {
     rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function finish(kind: 'done' | 'skipped') {
+    clearFlag();
+    onFinish({ kind, answered: answeredCount > 0, photos: photos.length });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function pick(q: Question, option: string) {
@@ -170,31 +166,26 @@ export function PropertyQuestionnaire() {
       const res = await fetch('/api/questionnaire', { method: 'POST', body });
       if (res.status === 401) {
         // The lead cookie expired; the lead itself is already in, so just thank them.
-        clearFlag();
-        setStatus(stoppedAt ? 'skipped' : 'done');
+        finish(stoppedAt ? 'skipped' : 'done');
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
-      clearFlag();
       track(stoppedAt ? 'Questionnaire Partial' : 'Questionnaire Complete', { photos: photos.length });
-      setStatus(stoppedAt ? 'skipped' : 'done');
+      finish(stoppedAt ? 'skipped' : 'done');
     } catch {
       setStatus('error');
+      scrollToTop();
     }
-    scrollToTop();
   }
 
   function skip() {
     const where = step < PHOTO_STEP ? questionnaireSteps[step].title : 'Photos';
-    setSkippedAt(where);
     if (answeredCount > 0) {
       void send(where);
       return;
     }
-    clearFlag();
     track('Questionnaire Skip', { step: where });
-    setStatus('skipped');
-    scrollToTop();
+    finish('skipped');
   }
 
   function next() {
@@ -207,54 +198,48 @@ export function PropertyQuestionnaire() {
     scrollToTop();
   }
 
-  if (status === 'done' || status === 'skipped') {
-    return (
-      <section ref={rootRef} className={styles.wrap} aria-live="polite">
-        <div className={`${styles.card} ${styles.finish}`}>
-          <h2 className={styles.finishTitle}>
-            {status === 'done' ? 'Thanks, that really helps' : 'No problem'}
-          </h2>
-          <p className={styles.finishBody}>
-            {status === 'done'
-              ? `We've added your answers${photos.length ? ' and photos' : ''} to your request, so we can come back with a sharper offer, faster.`
-              : answeredCount > 0
-                ? "We've saved what you shared. Your request is in, and we'll cover anything else when we call."
-                : "Your request is already in. We'll cover anything we need when we call."}
-          </p>
-        </div>
-      </section>
-    );
-  }
-
-  const progress = Math.round(((step + 1) / TOTAL_STEPS) * 100);
   const isPhotoStep = step === PHOTO_STEP;
-  const stepTitle = isPhotoStep ? 'Photos & anything else' : questionnaireSteps[step].title;
+  const stepTitle = isPhotoStep ? 'Photos' : questionnaireSteps[step].title;
+  const nextTitle = step + 1 === PHOTO_STEP ? 'Photos' : questionnaireSteps[step + 1]?.title;
+  // Short nudges that grow as the seller gets closer to the end.
+  const nudge = [
+    'Your contact info is done. This step is about 5 taps.',
+    'Nice. Condition is what moves your offer the most.',
+    'Almost there. A few last taps.',
+    'Last step. Photos help us price it most accurately.',
+  ][Math.min(step, 3)];
 
   return (
     <section ref={rootRef} className={styles.wrap} aria-labelledby="pq-title">
       <div className={styles.card}>
         <div className={styles.head}>
-          <p className={styles.kicker}>Optional · about 2 minutes</p>
-          <h2 id="pq-title" className={styles.title}>
-            Want a faster, more accurate offer?
-          </h2>
-          <p className={styles.intro}>
-            Your request is already in. A few quick taps about the home help us price it before we call.
-            Skip any question, or all of them.
+          <p className={styles.received}>
+            <span aria-hidden="true">&#10003;</span> Request received
           </p>
+          <h1 id="pq-title" className={styles.title}>
+            Want your offer faster? Tell us about the home.
+          </h1>
+          <p className={styles.intro}>
+            A few quick taps now let us price the home before we call, so the call is about your offer,
+            not a list of questions.
+          </p>
+          <p className={styles.meta}>Optional &middot; about 2 minutes &middot; mostly taps</p>
         </div>
 
         <div className={styles.progressRow}>
           <span>
-            Step {step + 1} of {TOTAL_STEPS}: <strong>{stepTitle}</strong>
+            Step {step + 2} of {SEGMENTS.length}: <strong>{stepTitle}</strong>
           </span>
-          <button type="button" className={styles.skip} onClick={skip} disabled={status === 'sending'}>
-            {answeredCount > 0 ? 'Send what I have' : 'Skip'}
-          </button>
         </div>
-        <div className={styles.bar} aria-hidden="true">
-          <span style={{ width: `${progress}%` }} />
-        </div>
+        <ol className={styles.segments} aria-hidden="true">
+          {SEGMENTS.map((label, i) => (
+            <li
+              key={label}
+              className={i === 0 ? styles.segDone : i <= step ? styles.segPast : i === step + 1 ? styles.segNow : ''}
+            />
+          ))}
+        </ol>
+        <p className={styles.nudge}>{nudge}</p>
 
         {!isPhotoStep &&
           questionnaireSteps[step].questions.map((q) => (
@@ -362,11 +347,17 @@ export function PropertyQuestionnaire() {
             </button>
           ) : (
             <button type="button" className="button" onClick={next}>
-              Next &rarr;
+              Next: {nextTitle} &rarr;
             </button>
           )}
         </div>
-        {skippedAt && status === 'sending' && <p className={styles.hint}>Sending what you&rsquo;ve shared…</p>}
+        {!(isPhotoStep && answeredCount > 0) && (
+          <p className={styles.skipRow}>
+            <button type="button" className={styles.skip} onClick={skip} disabled={status === 'sending'}>
+              {answeredCount > 0 ? 'Stop here and send what I have' : "Skip, I'll answer on the call"}
+            </button>
+          </p>
+        )}
       </div>
     </section>
   );
