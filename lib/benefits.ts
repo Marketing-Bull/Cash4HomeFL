@@ -5,8 +5,9 @@ import type { LinkItem } from '@/lib/page-types';
  * the lead form and the final call to action never contradict each other.
  *
  * Only claims the business already makes elsewhere on the site, or that are true of
- * any cash sale. Do not add "we pay closing costs", a guaranteed day count or a
- * "leave anything behind" promise without the owner's confirmation.
+ * any cash sale, plus what the owner has confirmed (Dec 4, 2026: we pay the seller's
+ * closing costs). Do not add a guaranteed day count or a "leave anything behind"
+ * promise without the owner's confirmation.
  */
 export type SellerBenefit = {
   title: string;
@@ -22,6 +23,10 @@ export const sellerBenefits: SellerBenefit[] = [
   {
     title: 'No commission',
     body: "There's no agent commission to pay, and no hidden fees taken out of your offer at closing.",
+  },
+  {
+    title: 'We pay your closing costs',
+    body: "We cover the seller's closing costs, so they don't come out of your offer. A mortgage or lien on the house is still paid off from the sale.",
   },
   {
     title: 'Close in about 7 to 30 days',
@@ -53,6 +58,7 @@ export const sellerBenefits: SellerBenefit[] = [
 export const sellerBenefitChecklist = [
   'No repairs',
   'No commission',
+  'We pay closing costs',
   'Close in about 7 to 30 days',
   'You pick the closing date',
 ];
