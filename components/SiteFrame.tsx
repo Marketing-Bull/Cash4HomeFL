@@ -11,7 +11,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       <header className="topbar">
         <div className="container topbar__inner">
           <Link className="brand" href="/" aria-label="Cash4HomeFL — Home">
-            <Image src="/images/logo/logo-primary.png" alt="Cash4HomeFL" width={210} height={48} priority className="brand__logo" sizes="(max-width: 680px) 180px, 210px" />
+            <Image src="/images/logo/logo-primary.png" alt="Cash4HomeFL" width={230} height={37} priority className="brand__logo" sizes="(max-width: 680px) 190px, 230px" />
           </Link>
           <nav className="nav" aria-label="Primary navigation">
             {navigationItems.map(item => 'children' in item ? (
@@ -27,7 +27,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
         <div className="container footer__grid">
           <div>
             <Link className="brand brand--footer" href="/" aria-label="Cash4HomeFL — Home">
-              <Image src="/images/logo/logo-white.png" alt="Cash4HomeFL" width={210} height={48} className="brand__logo" sizes="(max-width: 680px) 180px, 210px" />
+              <Image src="/images/logo/logo-white.png" alt="Cash4HomeFL" width={230} height={37} className="brand__logo" sizes="(max-width: 680px) 190px, 230px" />
             </Link>
             <p className="muted">A South Florida cash home buyer focused on Palm Beach, Broward and Martin counties. We buy houses as-is — no repairs, no commissions, no hassle.</p>
             <div className="footer__contact">

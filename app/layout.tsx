@@ -22,6 +22,13 @@ export const metadata: Metadata = {
     siteName: 'Cash4HomeFL',
     images: [socialImage],
   },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   twitter: {
     card: 'summary_large_image',
     site: '@cash4homefl',
