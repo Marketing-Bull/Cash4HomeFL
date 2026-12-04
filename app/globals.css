@@ -337,11 +337,21 @@ a { color: inherit; }
 
 .card--stat .card__label { color: rgba(255, 255, 255, 0.7); }
 
+.card--stat { min-width: 0; }
+
 .card--stat strong {
+  display: block;
   color: white;
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.card--stat strong.stat-value--email {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .card__label {
