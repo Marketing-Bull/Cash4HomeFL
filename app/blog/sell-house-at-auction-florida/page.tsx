@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
@@ -13,9 +14,36 @@ import { auctionGuide } from '@/lib/page-content';
 
 const path = `/blog/${auctionGuide.slug}`;
 
-/** Auction Station (KC's auction site). UTM tags so referrals show up in its analytics. */
-const AUCTION_STATION_URL =
-  'https://auction-station.vercel.app/guides/?utm_source=cash4homefl&utm_medium=referral&utm_campaign=auction-vs-cash-guide&utm_content=learn-more-link';
+/**
+ * Auction Station (KC Daniel's auction site). Every link carries UTM tags so referrals from
+ * this page show up in its analytics; utm_content tells the three links apart.
+ * Update the host when Auction Station gets its own domain.
+ */
+const AUCTION_STATION_HOST = 'https://auction-station.vercel.app';
+const utm = (content: string) =>
+  `utm_source=cash4homefl&utm_medium=referral&utm_campaign=auction-vs-cash-guide&utm_content=${content}`;
+const AUCTION_STATION_HOME = `${AUCTION_STATION_HOST}/?${utm('promo-home')}`;
+const AUCTION_STATION_GUIDES = `${AUCTION_STATION_HOST}/guides/?${utm('promo-guides')}`;
+const KC_PROFILE = `${AUCTION_STATION_HOST}/directory/kc-daniel/?${utm('promo-kc-profile')}`;
+
+/** Why a seller might pick an auction. Each point matches what this page says above. */
+const auctionBenefits = [
+  { title: 'A set sale date', body: 'You know the day the house sells, weeks ahead.' },
+  { title: 'Bidding sets the price', body: 'Buyers compete in the open, so the market names the number.' },
+  { title: 'Sold as-is', body: 'No repairs, no staging, no back-and-forth over inspection lists.' },
+  { title: 'Buyers ready to close', body: 'Bidders register with proof of funds or a pre-approval and a deposit.' },
+  { title: 'A quick close after', body: 'Closing usually follows 15 to 30 days after auction day.' },
+];
+
+/**
+ * KC Daniel's credentials, as published on his Auction Station directory profile (checked
+ * Nov 2026). The 2010 Bid Calling Champion title is left out until KC confirms it.
+ */
+const kcPoints = [
+  'Licensed Florida auctioneer and Florida real estate broker associate, the license Florida requires to auction a home.',
+  'Has called real estate auctions across the Treasure Coast: lakefront homes in Port St. Lucie, a Monterey Yacht & Country Club condo, 56.9 acres of development land in Fort Pierce and commercial lots in St. Lucie West.',
+  'Based in Stuart and works across the Treasure Coast and South Florida.',
+];
 
 export const metadata: Metadata = buildPageMetadata({
   path,
@@ -199,18 +227,63 @@ export default function AuctionGuidePage() {
               offer usually comes out ahead.
             </p>
 
-            <div className="card card--panel article-panel">
-              <h2 className="section-title section-title--small">Learn more about auctions</h2>
-              <p>
-                Auction Station has plain-English guides to auction types, buyer&apos;s premiums and hiring a licensed Florida
-                auctioneer.
-              </p>
-              <p>
-                <a href={AUCTION_STATION_URL} target="_blank" rel="noopener">
-                  Read the auction guides at Auction Station →
-                </a>
-              </p>
-            </div>
+            <section className="as-promo" aria-labelledby="as-promo-title">
+              <div className="as-promo__hero">
+                <Image
+                  className="as-promo__bg"
+                  src="/images/partners/auction-station-hero.jpg"
+                  alt="An auctioneer at a wooden podium calls bids, gavel in hand, as bidders raise numbered paddles"
+                  fill
+                  sizes="(max-width: 800px) 100vw, 760px"
+                />
+                <span className="as-promo__note">Illustrative image</span>
+                <div className="as-promo__hero-copy">
+                  <p className="as-promo__eyebrow">Auction Station · All things auctions</p>
+                  <h2 id="as-promo-title">
+                    Every auction needs an auctioneer. <em>And a backup.</em>
+                  </h2>
+                  <p>
+                    Thinking about auctioning your house? Auction Station is where to find a licensed Florida auctioneer and
+                    learn how auctions really work before you sign anything.
+                  </p>
+                  <div className="as-promo__actions">
+                    <a className="as-promo__btn as-promo__btn--primary" href={AUCTION_STATION_HOME} target="_blank" rel="noopener">
+                      Visit Auction Station →
+                    </a>
+                    <a className="as-promo__btn" href={AUCTION_STATION_GUIDES} target="_blank" rel="noopener">
+                      Read the auction guides
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="as-promo__body">
+                <div>
+                  <h3>Why sellers choose an auction</h3>
+                  <ul className="as-promo__checks">
+                    {auctionBenefits.map((benefit) => (
+                      <li key={benefit.title}>
+                        <strong>{benefit.title}.</strong> {benefit.body}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="as-promo__kc">
+                  <h3>Why Auction Station: KC Daniel</h3>
+                  <p className="as-promo__kc-lead">
+                    Auction Station is run by KC Daniel of Associate Auctions in Stuart, an auctioneer who also knows real estate.
+                  </p>
+                  <ul className="as-promo__points">
+                    {kcPoints.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <a className="as-promo__link" href={KC_PROFILE} target="_blank" rel="noopener">
+                    See KC&apos;s profile and licenses →
+                  </a>
+                </div>
+              </div>
+            </section>
 
             <h2>Common questions</h2>
             <div className="faq-list">
