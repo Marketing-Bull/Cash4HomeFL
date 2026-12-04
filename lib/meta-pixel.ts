@@ -18,8 +18,6 @@ type Fbq = ((...args: unknown[]) => void) & {
   loaded?: boolean;
   version?: string;
   push?: unknown;
-  /** Stops fbevents.js from sending its own PageView on history.pushState; MetaPixel.tsx sends them. */
-  disablePushState?: boolean;
 };
 type FbWindow = Window & { fbq?: Fbq; _fbq?: Fbq };
 
@@ -43,7 +41,6 @@ export function ensureFbq(): Fbq | null {
     n.loaded = true;
     n.version = '2.0';
     n.queue = [];
-    n.disablePushState = true;
     w.fbq = n;
     if (!w._fbq) w._fbq = n;
   }
