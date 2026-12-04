@@ -427,7 +427,6 @@
       "name": "Martin County",
       "slug": "martin-county",
       "priority": 2,
-      "indexed": false,
       "towns": [
         "Stuart",
         "Palm City",

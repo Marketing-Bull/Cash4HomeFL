@@ -15,9 +15,9 @@ export const countyContent: Record<string, CountyContent> = {
     reviewed: '2026-12-04',
     metaTitle: 'We Buy Houses in Stuart & Martin County, FL',
     lead:
-      'If your Martin County house is still on septic, took on water in the November flooding, or is tied up in probate, a regular listing can stall for months. We buy houses in Stuart, Palm City, Jensen Beach, Hobe Sound and the rest of the county as they are.',
+      'If your Martin County house is still on septic, has a code lien, or is tied up in probate, a regular listing can stall for months. We look at houses in Stuart, Palm City, Jensen Beach, Hobe Sound and the rest of the county as they are, with no fees or commissions charged to you.',
     metaDescription:
-      'Sell your Stuart, Palm City or Jensen Beach house as-is for cash. Septic, flood damage, code liens or probate: we buy across Martin County, Florida.',
+      'Sell your Stuart, Palm City or Jensen Beach house as-is for cash. Septic, code liens or probate: we review every house case by case across Martin County.',
     stats: [
       { label: 'Median sale price', value: '$444K (3 months to Oct 2026, Redfin)' },
       { label: 'Median days on market', value: '68 days (Redfin)' },
@@ -36,14 +36,14 @@ export const countyContent: Record<string, CountyContent> = {
         paragraphs: [
           'In November 2026, floodwater rose as high as 3 feet inside some Jensen Beach homes, and late that month Martin County was included in a federal major disaster declaration that opened FEMA aid to residents. If your house was hit, file your insurance claim and your FEMA application first. The county\'s recovery page lists both, along with temporary housing and repair help.',
           'If the house is in a FEMA flood zone and isn\'t built to today\'s flood elevation, there is a catch. When repairs would cost 50% or more of what the house was worth before the flood, FEMA counts it as substantially damaged, and the county requires it to be brought up to its floodplain rules and the Florida Building Code. That can turn a repair job into a rebuild.',
-          'If you would rather not take that on, we buy flood-damaged houses as they are. Ask your insurer how a sale affects an open claim before you sign anything with anyone, including us.',
+          'If you are weighing a sale instead of a rebuild, we can look at the house as it is and tell you whether it fits, case by case. Ask your insurer how a sale affects an open claim before you sign anything with anyone, including us.',
         ],
       },
       {
         heading: 'Septic, sewer and Connect to Protect',
         paragraphs: [
           'Martin County is moving homes off septic and onto county sewer through its Connect to Protect program, to cut what reaches the St. Lucie River and the Indian River Lagoon. In neighborhoods getting a grinder system, the county charges $10,000 to connect, or $8,000 if the owner connects within 365 days of the new line being available. In neighborhoods getting a vacuum system, the cost goes on the property tax bill as a special assessment spread over 20 years.',
-          'Buyers and their inspectors ask about this, and an old drain field or an assessment nobody mentioned can come up late in a sale. We buy houses on septic. The county lets owners pay off a sewer assessment at any time, so a balance can be settled from the sale at closing.',
+          'Buyers and their inspectors ask about this, and an old drain field or an assessment nobody mentioned can come up late in a sale. Selling as-is covers the septic system too, and we review each house case by case. The county lets owners pay off a sewer assessment at any time, so a balance can be settled from the sale at closing.',
         ],
       },
       {
@@ -64,20 +64,20 @@ export const countyContent: Record<string, CountyContent> = {
         heading: 'When listing makes more sense',
         paragraphs: [
           'Over the three months to October 2026, the median Martin County home sold for about $444,000 after 68 days on the market, according to Redfin. A year earlier it took 93 days. If your house is in good shape and you can wait two or three months, listing with an agent may get you more.',
-          'A cash sale makes sense when flood damage, a septic problem, a lien or a probate case stands in the way, or when you need a firm closing date.',
+          'A cash sale makes sense when a septic problem, a lien or a probate case stands in the way, or when you need a firm closing date.',
         ],
       },
     ],
     faq: [
       {
-        question: 'My Jensen Beach house flooded in November. Can I sell it before it is repaired?',
+        question: 'My Jensen Beach house flooded in November. Where do I start?',
         answer:
-          'Yes. We buy flood-damaged houses as they are. File your insurance claim and FEMA application first, and ask your insurer how a sale affects the claim before you sign a contract.',
+          'With your insurance claim and a FEMA application. The county\'s recovery page lists both, plus temporary housing and repair help. If you later want a cash offer, we can review the house as it is, and you should ask your insurer how a sale affects the claim first.',
       },
       {
         question: 'My house is still on septic. Do I have to connect to sewer before selling to you?',
         answer:
-          'No. We buy houses on septic. If the county has already put a sewer assessment on your tax bill, the balance can be paid off from the sale at closing.',
+          'No. We review houses as they are, septic included. If the county has already put a sewer assessment on your tax bill, the balance can be paid off from the sale at closing.',
       },
       {
         question: 'Does Martin County\'s lien reduction rule apply in Stuart?',
