@@ -38,7 +38,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <ArticleTemplate {...post} />
+      <ArticleTemplate {...post} disclaimerTopic="Florida laws, deadlines and taxes" />
     </>
   );
 }

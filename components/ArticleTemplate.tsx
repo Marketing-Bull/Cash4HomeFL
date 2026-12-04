@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { InfoDisclaimer } from '@/components/InfoDisclaimer';
 import { getArticlePhoto } from '@/lib/page-images';
 import type { ArticleTemplateProps } from '@/lib/page-types';
 
@@ -12,6 +13,7 @@ export function ArticleTemplate({
   relatedLinks,
   ctaLabel,
   ctaHref,
+  disclaimerTopic,
 }: ArticleTemplateProps) {
   return (
     <main className="page-shell">
@@ -31,6 +33,8 @@ export function ArticleTemplate({
               sizes="(max-width: 1120px) 100vw, 1120px"
             />
           </figure>
+
+          {disclaimerTopic ? <InfoDisclaimer topic={disclaimerTopic} /> : null}
 
           <div className="article-body">
             {paragraphs.map((paragraph) => (

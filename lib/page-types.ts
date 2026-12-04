@@ -36,6 +36,8 @@ export type LocalSection = {
 };
 
 export type PageTemplateProps = {
+  /** When set, shows an "information only" disclaimer about this topic (laws, auctions, licenses). */
+  disclaimerTopic?: string;
   /** Site path used to pick this page's photos (lib/page-images.ts). */
   imagePath?: string;
   eyebrow?: string;
@@ -77,6 +79,8 @@ export type PageTemplateProps = {
 };
 
 export type ArticleTemplateProps = {
+  /** When set, shows an "information only" disclaimer about this topic. */
+  disclaimerTopic?: string;
   eyebrow?: string;
   title: string;
   description: string;
