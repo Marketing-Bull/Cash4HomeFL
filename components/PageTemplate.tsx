@@ -216,7 +216,7 @@ export function PageTemplate({
 }: PageTemplateProps) {
   const pagePath = breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
   const images = getPageImages(pagePath);
-  const ctaPhoto = [photos.palmStreet, photos.tileRoofStreet, photos.palmDrive].find(
+  const ctaPhoto = [photos.palmStreet, photos.tileRoofStreet, photos.pinkTreeHouse].find(
     (p) => p !== images.hero && p !== images.band,
   ) ?? photos.palmStreet;
   return (

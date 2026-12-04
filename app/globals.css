@@ -1916,9 +1916,9 @@ a { color: inherit; }
 .hero-bg::after {
   background: linear-gradient(
     105deg,
-    rgba(15, 42, 68, 0.82) 0%,
-    rgba(15, 42, 68, 0.55) 48%,
-    rgba(31, 90, 59, 0.12) 100%
+    rgba(15, 42, 68, 0.80) 0%,
+    rgba(15, 42, 68, 0.42) 50%,
+    rgba(15, 42, 68, 0.05) 100%
   );
 }
 .hero-copy .eyebrow { color: #9be3b8; }
@@ -1996,3 +1996,13 @@ a { color: inherit; }
 .cta-grid { position: relative; }
 .cta-grid .eyebrow { color: #9be3b8; }
 .cta-grid .eyebrow::before { background: var(--sun); }
+@media (max-width: 900px) {
+  .hero-bg::after {
+    background: linear-gradient(180deg, rgba(15, 42, 68, 0.78) 0%, rgba(15, 42, 68, 0.7) 60%, rgba(15, 42, 68, 0.6) 100%);
+  }
+}
+
+/* Article and trust-page headers get a soft mint-to-sky wash. */
+.trust-hero { background: linear-gradient(135deg, var(--mint) 0%, var(--sky) 100%); border-bottom: 1px solid var(--mint-border); }
+.section--article { background: linear-gradient(180deg, var(--mint) 0, #ffffff 420px); }
+.article-photo { margin: 1.5rem 0 2rem; }

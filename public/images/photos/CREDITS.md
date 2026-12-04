@@ -3,7 +3,6 @@
 Photos in this folder are from Unsplash, used under the Unsplash License (free for commercial use). They are decorative stock photos, not houses Cash4HomeFL bought.
 
 - tile-roof-street.webp: FilterGrade (https://unsplash.com/photos/suburban-street-with-houses-and-palms-4T4AcGJvARQ)
-- palm-drive.webp: Scott Wyden Kivowitz (https://unsplash.com/photos/a-palm-tree-lined-driveway-leading-to-a-house-wwaPIZfYtVY)
 - palm-street.webp: Zoshua Colah (https://unsplash.com/photos/a-street-lined-with-palm-trees-and-parked-cars-zh9LAc3vynE) - Venetian Islands, Miami Beach, FL, USA
 - two-story-homes.webp: E Mens (https://unsplash.com/photos/white-and-brown-house-near-green-trees-under-blue-sky-during-daytime-SBeSUc7X00o) - Orlando, FL, USA
 - ranch-house-oaks.webp: Ethan Walsweer (https://unsplash.com/photos/a-house-with-trees-and-grass-K4ExuidaVSg) - Dunedin, FL, USA

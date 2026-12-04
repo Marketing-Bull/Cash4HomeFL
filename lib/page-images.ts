@@ -10,7 +10,6 @@ const P = (name: string, alt: string): PagePhoto => ({ src: `/images/photos/${na
 
 export const photos = {
   tileRoofStreet: P('tile-roof-street', 'A South Florida street of tile-roof houses with palm trees'),
-  palmDrive: P('palm-drive', 'A palm-lined drive leading to a Florida home'),
   palmStreet: P('palm-street', 'A sunny residential street lined with palm trees'),
   twoStoryHomes: P('two-story-homes', 'A row of two-story Florida homes'),
   ranchHouseOaks: P('ranch-house-oaks', 'An older ranch house under oak trees'),
@@ -30,7 +29,7 @@ type PageImages = { hero: PagePhoto; feature: PagePhoto; band: PagePhoto };
 const byPath: Record<string, Partial<PageImages>> = {
   '/': { hero: photos.tileRoofStreet, feature: photos.keysAtDoor, band: photos.palmStreet },
   '/we-buy-houses': { hero: photos.palmStreet, feature: photos.bluePorch },
-  '/sell-my-house-fast': { hero: photos.palmDrive, feature: photos.keysAtDoor },
+  '/sell-my-house-fast': { hero: photos.palmStreet, feature: photos.keysAtDoor },
   '/palm-beach-county': { hero: photos.waterfrontAerial, feature: photos.pinkTreeHouse },
   '/broward-county': { hero: photos.fortLauderdaleCanal, feature: photos.tileRoofStreet },
   '/martin-county': { hero: photos.waterfrontNeighborhood, feature: photos.ranchHouseOaks },
@@ -42,9 +41,9 @@ const byPath: Record<string, Partial<PageImages>> = {
   '/we-buy-houses-liens': { hero: photos.twoStoryHomes, feature: photos.bluePorch },
   '/we-buy-houses-rental': { hero: photos.twoStoryHomes, feature: photos.keysAtDoor },
   '/faq': { hero: photos.bluePorch, feature: photos.keysAtDoor },
-  '/contact': { hero: photos.palmDrive, feature: photos.bluePorch },
+  '/contact': { hero: photos.pinkTreeHouse, feature: photos.bluePorch },
   '/we-buy-houses/fort-lauderdale': { hero: photos.fortLauderdaleCanal, feature: photos.palmStreet },
-  '/we-buy-houses/west-palm-beach': { hero: photos.palmDrive, feature: photos.yellowBungalow },
+  '/we-buy-houses/west-palm-beach': { hero: photos.tileRoofStreet, feature: photos.yellowBungalow },
   '/we-buy-houses/boca-raton': { hero: photos.whiteStuccoHouse, feature: photos.tileRoofStreet },
   '/we-buy-houses/boynton-beach': { hero: photos.pinkTreeHouse, feature: photos.bluePorch },
   '/we-buy-houses/delray-beach': { hero: photos.palmStreet, feature: photos.whiteStuccoHouse },
@@ -57,7 +56,6 @@ const cityRotation = [
   photos.palmStreet,
   photos.pinkTreeHouse,
   photos.whiteStuccoHouse,
-  photos.palmDrive,
   photos.twoStoryHomes,
   photos.ranchHouseOaks,
 ];
@@ -77,7 +75,23 @@ export function getPageImages(path: string): PageImages {
       : photos.tileRoofStreet;
   }
   const feature = set.feature ?? (hero === photos.keysAtDoor ? photos.bluePorch : photos.keysAtDoor);
-  const bandPool = [photos.palmStreet, photos.tileRoofStreet, photos.waterfrontAerial, photos.palmDrive];
+  const bandPool = [photos.palmStreet, photos.tileRoofStreet, photos.waterfrontAerial, photos.pinkTreeHouse];
   const band = set.band ?? bandPool.find((p) => p !== hero && p !== feature) ?? photos.palmStreet;
   return { hero, feature, band };
+}
+
+/* Blog articles: one house or street photo each, picked from the title so it stays stable. */
+const articleRotation = [
+  photos.bluePorch,
+  photos.yellowBungalow,
+  photos.tileRoofStreet,
+  photos.pinkTreeHouse,
+  photos.whiteStuccoHouse,
+  photos.ranchHouseOaks,
+  photos.twoStoryHomes,
+  photos.palmStreet,
+];
+
+export function getArticlePhoto(title: string): PagePhoto {
+  return articleRotation[hash(title) % articleRotation.length];
 }
