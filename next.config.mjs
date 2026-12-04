@@ -43,6 +43,8 @@ const nextConfig = {
       { source: '/we-buy-houses-damaged-house', destination: '/we-buy-houses-damaged', permanent: true },
       // Seller stories page removed (Oct 2026): the reviews on it were placeholders, not real sellers.
       { source: '/reviews', destination: '/', permanent: true },
+      // Advertorial removed (Dec 2026): its seller story was not a real deal.
+      { source: '/advertorial', destination: '/', permanent: true },
       ...zipRedirects(),
     ];
   },
