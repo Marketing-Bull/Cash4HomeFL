@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { InfoDisclaimer } from '@/components/InfoDisclaimer';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { PageTemplateProps, FaqItem, LinkItem } from '@/lib/page-types';
@@ -215,6 +216,7 @@ export function PageTemplate({
   service,
   metaDescription,
   imagePath,
+  disclaimerTopic,
 }: PageTemplateProps) {
   const pagePath = imagePath ?? breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
   const images = getPageImages(pagePath);
@@ -440,6 +442,14 @@ export function PageTemplate({
             ))}
           </div>
         </Section>
+      ) : null}
+
+      {disclaimerTopic ? (
+        <section className="section--disclaimer">
+          <div className="container">
+            <InfoDisclaimer topic={disclaimerTopic} className="info-disclaimer--band" />
+          </div>
+        </section>
       ) : null}
 
       {/* ── Final CTA ── */}

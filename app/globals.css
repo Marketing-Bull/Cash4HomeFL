@@ -2053,3 +2053,19 @@ a { color: inherit; }
 .trust-hero { background: linear-gradient(135deg, var(--mint) 0%, var(--sky) 100%); border-bottom: 1px solid var(--mint-border); }
 .section--article { background: linear-gradient(180deg, var(--mint) 0, #ffffff 420px); }
 .article-photo { margin: 1.5rem 0 2rem; }
+
+/* ── Information-only disclaimer ── */
+.info-disclaimer {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid #377b56;
+  background: #f3f7f4;
+  border-radius: 8px;
+  color: #33413a;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.info-disclaimer p { margin: 0; }
+.info-disclaimer strong { color: #1f2a44; }
+.info-disclaimer--band { margin: 0 auto; }
+.section--disclaimer { padding: 1.5rem 0 2.5rem; }

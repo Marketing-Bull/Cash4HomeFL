@@ -249,6 +249,7 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
     .map((entry) => toLink(entry.name, `/${entry.slug}`));
 
   return {
+    disclaimerTopic: 'liens, probate, permits and other Florida rules',
     eyebrow: county.name,
     title: `We Buy Houses in ${county.name}${local ? ', Florida' : ''}`,
     metaTitle: local?.metaTitle,
@@ -385,6 +386,7 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
   const local = cityContent[citySlug];
 
   return {
+    disclaimerTopic: 'liens, probate, permits and other Florida rules',
     eyebrow: city.countyName,
     title: `We Buy Houses in ${city.name}, Florida`,
     lead: local?.lead ?? copyOverride?.lead ?? `Sell your ${city.name} house as-is for cash. We buy inherited homes, rentals, condos, and properties that need work.`,
@@ -435,6 +437,16 @@ const situationMetaTitles: Record<string, string> = {
   rental: 'Sell a Tenant-Occupied House for Cash in Florida',
 };
 
+const situationDisclaimerTopics: Record<string, string> = {
+  foreclosure: 'foreclosure and Florida law',
+  probate: 'probate, inherited property and Florida law',
+  divorce: 'divorce, property division and Florida law',
+  damaged: 'damaged property, permits and Florida law',
+  liens: 'liens, debt, title and Florida law',
+  rental: 'tenants, leases and Florida law',
+  'as-is': 'as-is sales, disclosures and Florida law',
+};
+
 export function buildSituationPageProps(slug: string): PageTemplateProps | undefined {
   const situation = getSituationBySlug(slug);
   if (!situation) return undefined;
@@ -460,6 +472,7 @@ export function buildSituationPageProps(slug: string): PageTemplateProps | undef
   ];
 
   return {
+    disclaimerTopic: situationDisclaimerTopics[slug] ?? 'Florida law',
     eyebrow: 'Seller situation',
     title: `Sell Your House for Cash When Facing ${situation.title}`,
     metaTitle: situationMetaTitles[slug],

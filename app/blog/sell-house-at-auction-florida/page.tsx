@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { InfoDisclaimer } from '@/components/InfoDisclaimer';
 import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
 import { buildArticleSchema } from '@/lib/schema';
@@ -144,6 +145,7 @@ export default function AuctionGuidePage() {
             <p className="eyebrow">Seller guide</p>
             <h1>{auctionGuide.title}</h1>
             <p className="lead">{auctionGuide.description}</p>
+            <InfoDisclaimer topic="auctions, auction licenses and Florida law" />
 
             <div className="article-body">
               <p>

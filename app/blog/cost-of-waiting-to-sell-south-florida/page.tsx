@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { InfoDisclaimer } from '@/components/InfoDisclaimer';
 import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
 import { buildArticleSchema } from '@/lib/schema';
@@ -100,6 +101,7 @@ export default function HoldingCostGuidePage() {
             <p className="eyebrow">Market data · {DATA_MONTH}</p>
             <h1>{holdingCostGuide.title}</h1>
             <p className="lead">{holdingCostGuide.description}</p>
+            <InfoDisclaimer topic="taxes, insurance, foreclosure and Florida law" />
 
             <div className="article-body">
               <p>
