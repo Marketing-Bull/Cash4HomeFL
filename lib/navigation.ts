@@ -15,6 +15,7 @@ export const sellerLinks: NavigationLink[] = [
 export const areaLinks: NavigationLink[] = [
   { label: 'Palm Beach County', href: '/palm-beach-county' },
   { label: 'Broward County', href: '/broward-county' },
+  { label: 'Martin County', href: '/martin-county' },
   { label: 'West Palm Beach', href: '/we-buy-houses/west-palm-beach' },
   { label: 'Fort Lauderdale', href: '/we-buy-houses/fort-lauderdale' },
   { label: 'Boca Raton', href: '/we-buy-houses/boca-raton' },

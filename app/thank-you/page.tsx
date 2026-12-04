@@ -142,7 +142,7 @@ export default function ThankYouPage() {
             <p style={{ margin: 0, fontWeight: 600, color: 'var(--text)' }}>
               — The Cash4HomeFL Team
               <span style={{ display: 'block', fontWeight: 400, color: 'var(--muted)', fontSize: '0.9rem' }}>
-                Proudly serving Palm Beach County &amp; Broward
+                Proudly serving Palm Beach, Broward &amp; Martin counties
               </span>
             </p>
           </div>

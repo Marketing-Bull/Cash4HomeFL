@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { blogPosts, getBlogParams } from '@/lib/page-content';
-import { getAllCities, getAllCounties, getSituationParams, isCityIndexed } from '@/lib/site-data';
+import { getAllCities, getAllCounties, getSituationParams, isCityIndexed, isCountyIndexed } from '@/lib/site-data';
 import { SITE_URL } from '@/lib/site-url';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/blog`, changeFrequency: 'weekly', priority: 0.6 },
   ];
 
-  for (const county of getAllCounties()) {
+  for (const county of getAllCounties().filter(isCountyIndexed)) {
     urls.push({ url: `${base}/${county.slug}`, changeFrequency: 'weekly', priority: 0.85 });
   }
 
