@@ -37,11 +37,12 @@ const auctionBenefits = [
 
 /**
  * KC Daniel's credentials, as published on his Auction Station directory profile (checked
- * Nov 2026). The 2010 Bid Calling Champion title is left out until KC confirms it.
+ * Nov 2026). Alex confirmed the 2010 Bid Calling Champion title on Dec 4, 2026.
  */
 const kcPoints = [
   'Licensed Florida auctioneer and Florida real estate broker associate, the license Florida requires to auction a home.',
   'Has called real estate auctions across the Treasure Coast: lakefront homes in Port St. Lucie, a Monterey Yacht & Country Club condo, 56.9 acres of development land in Fort Pierce and commercial lots in St. Lucie West.',
+  'Named Florida Bid Calling Champion by the Florida Auctioneers Association in 2010.',
   'Based in Stuart and works across the Treasure Coast and South Florida.',
 ];
 
