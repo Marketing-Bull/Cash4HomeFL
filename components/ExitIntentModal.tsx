@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 
 const COOKIE_KEY = 'c4hfl_exit_seen';
@@ -55,6 +55,24 @@ export function ExitIntentModal() {
     };
   }, [dismissed]);
 
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Keyboard access: focus the dialog when it opens, close it with Escape.
+  useEffect(() => {
+    if (!visible) return;
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') dismiss();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      previous?.focus?.();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
+
   const dismiss = () => {
     setCookie(COOKIE_KEY, '1', 7); // suppress for 7 days after first view
     setVisible(false);
@@ -96,6 +114,7 @@ export function ExitIntentModal() {
       >
         {/* Close (×) button */}
         <button
+          ref={closeRef}
           onClick={dismiss}
           aria-label="Close"
           style={{

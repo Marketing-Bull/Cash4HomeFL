@@ -595,50 +595,6 @@ export function buildAboutArticle(): ArticleTemplateProps {
   };
 }
 
-export function buildPrivacyArticle(): ArticleTemplateProps {
-  return {
-    eyebrow: 'Legal',
-    title: 'Privacy policy scaffold',
-    description: 'Replace this scaffold with attorney-reviewed privacy policy copy before launch.',
-    metaDescription: 'How Cash4HomeFL collects, uses and protects the information you share when requesting a cash offer for your Palm Beach, Broward or Martin County home.',
-    paragraphs: [
-      'This page should explain what information is collected from the contact form, how it is used, and how a homeowner can request removal or updates.',
-      'The final privacy policy should be reviewed by counsel and aligned with any CRM, email, or analytics tools you later add.',
-      'For the scaffold, keep the page live but do not treat it as final legal advice or a complete policy.',
-    ],
-    bullets: ['Data collection notice', 'Contact form usage', 'Analytics disclosure', 'Removal request instructions'],
-    relatedLinks: [
-      toLink('Home', '/'),
-      toLink('Contact', '/contact'),
-      toLink('Terms', '/terms'),
-    ],
-    ctaLabel: 'Contact Us',
-    ctaHref: '/contact',
-  };
-}
-
-export function buildTermsArticle(): ArticleTemplateProps {
-  return {
-    eyebrow: 'Legal',
-    title: 'Terms of service scaffold',
-    description: 'Replace this scaffold with final terms after legal review.',
-    metaDescription: 'Terms of service for cash4homefl.com, covering use of the site, cash offer requests and contact forms for Palm Beach, Broward and Martin County sellers.',
-    paragraphs: [
-      'The terms page should set the basic rules for using the site, requesting an offer, and interacting with the forms or pages.',
-      'Any final version should be reviewed with counsel so the language reflects the actual business, data handling, and contact flow.',
-      'For now, this scaffold gives the site a complete route structure without pretending to be a final legal document.',
-    ],
-    bullets: ['Site usage rules', 'Contact expectations', 'Limitation of liability', 'Legal review required'],
-    relatedLinks: [
-      toLink('Home', '/'),
-      toLink('Contact', '/contact'),
-      toLink('Privacy', '/privacy'),
-    ],
-    ctaLabel: 'Contact Us',
-    ctaHref: '/contact',
-  };
-}
-
 export type BlogPost = ArticleTemplateProps & {
   slug: string;
 };

@@ -36,7 +36,7 @@ const steps = [
 
 const reassurances = [
   'No obligation, ever',
-  '100% private',
+  'We never sell your info',
   'No fees or repairs',
   'Local South Florida buyer',
 ];
