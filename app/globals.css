@@ -2069,3 +2069,17 @@ a { color: inherit; }
 .info-disclaimer strong { color: #1f2a44; }
 .info-disclaimer--band { margin: 0 auto; }
 .section--disclaimer { padding: 1.5rem 0 2.5rem; }
+
+/* Lead form consent + legal line (compliance, Dec 2026) */
+.consent-check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.8rem; line-height: 1.45; color: var(--muted); margin: 0.25rem 0 0.9rem; cursor: pointer; }
+.consent-check input { width: 1.05rem; height: 1.05rem; margin-top: 0.12rem; flex: 0 0 auto; accent-color: var(--green, #2f7a52); }
+.form-legal { font-size: 0.75rem; line-height: 1.45; color: var(--muted); margin: 0.6rem 0 0; text-align: center; }
+.form-legal a { color: inherit; text-decoration: underline; }
+
+/* Privacy policy + terms */
+.legal-doc h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; }
+.legal-doc p, .legal-doc li { color: var(--muted); line-height: 1.75; }
+.legal-doc ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.legal-doc .legal-updated { font-size: 0.9rem; }
+.analytics-optout { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0.75rem 0 0; }
+.analytics-optout p { margin: 0; }

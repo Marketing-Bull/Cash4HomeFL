@@ -2,15 +2,18 @@
 
 import { useEffect } from 'react';
 import { track } from '@vercel/analytics';
+import { trackGaLead } from '@/lib/ga';
 
 /**
- * Fires a Vercel Analytics custom event when the thank-you page mounts.
- * Drop this into any page that represents a conversion — no GA4, no Measurement ID needed.
- * Visible in Vercel Dashboard → Analytics → Events tab.
+ * Fires the conversion when the thank-you page mounts:
+ * - Vercel Analytics custom event "Lead Form Submit" (Vercel Dashboard → Analytics → Events)
+ * - GA4 `generate_lead`, only when GA4 is configured and the visitor hasn't opted out
+ * Neither event carries anything the seller typed.
  */
 export function TrackConversion() {
   useEffect(() => {
     track('Lead Form Submit');
+    trackGaLead();
   }, []);
   return null;
 }

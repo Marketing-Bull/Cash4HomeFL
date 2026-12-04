@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { FormDefaults } from '@/lib/page-types';
 import { BenefitChecklist } from '@/components/BenefitChecklist';
 import { AddressAutocomplete } from '@/components/AddressAutocomplete';
+import { SMS_CONSENT_TEXT } from '@/lib/consent';
 
 // Require at least one char, @, domain, dot, 2+ char TLD.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -124,12 +125,21 @@ export function LeadForm({ defaults }: LeadFormProps) {
         <input name="company" tabIndex={-1} autoComplete="off" />
       </label>
 
+      <label className="consent-check">
+        <input type="checkbox" name="sms_consent" value="yes" />
+        <span>{SMS_CONSENT_TEXT}</span>
+      </label>
+
       <button className="button button--block" type="submit">
         Get My Cash Offer &rarr;
       </button>
 
       <BenefitChecklist />
-      <p className="form-note">No obligation &middot; 100% private</p>
+      <p className="form-note">No obligation &middot; We never sell your info</p>
+      <p className="form-legal">
+        By submitting, you agree we may contact you by phone, text or email about this property. Your
+        information is handled as our <a href="/privacy">Privacy Policy</a> describes. See our <a href="/terms">Terms</a>.
+      </p>
     </form>
   );
 }
