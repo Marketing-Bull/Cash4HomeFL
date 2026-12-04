@@ -138,7 +138,7 @@ function SocialProofSection({ photo }: { photo: PagePhoto }) {
               When you call, you speak with someone who knows Palm Beach, Broward and Martin counties.
             </p>
             <ul className="bullet-list" style={{ gridTemplateColumns: '1fr' }}>
-              <li>Direct buyer — no middlemen or assignment fees</li>
+              <li>No fees or commissions charged to you</li>
               <li>Sell in any condition — no repairs, cleaning, or staging</li>
               <li>Choose your closing date — we work on your timeline</li>
               <li>No open houses or strangers walking through your home</li>

@@ -52,7 +52,7 @@ const commonComparison = [
   {
     label: 'Certainty',
     traditional: 'Buyer financing, inspections, and re-negotiation add risk.',
-    cash: 'Clear offer, direct buyer, fewer moving parts.',
+    cash: 'Clear offer, no lender, fewer moving parts.',
   },
 ];
 
@@ -456,7 +456,7 @@ export function buildSituationPageProps(slug: string): PageTemplateProps | undef
     probate: ['Coordinate with heirs and title work', 'Simplify an inherited property sale', 'Close when the estate is ready'],
     divorce: ['Reduce pressure during a life transition', 'Choose a timeline that fits both sides', 'Sell without a listing ordeal'],
     damaged: ['Fire, mold, code issues, or storm damage', 'Sell as-is without repair spending', 'Avoid managing contractors and showings'],
-    liens: ['Tax liens, debt, or title complications', 'Review the property with a direct buyer', 'Work through the situation calmly'],
+    liens: ['Tax liens, debt, or title complications', 'Get a cash offer on the property', 'Work through the situation calmly'],
     rental: ['Problem tenants or vacant rentals', 'Less stress for landlords', 'Review the property without a full listing process'],
     'as-is': ['Skip repairs and cleanouts', 'Skip staging and open houses', 'Get a direct cash review'],
   };
@@ -668,7 +668,7 @@ export const blogPosts: BlogPost[] = [
     metaDescription: "Cash buyer or realtor in Florida? Compare speed, certainty, fees and repairs to decide the best way to sell your Palm Beach, Broward or Martin home.",
     paragraphs: [
       'A traditional listing can work well when the home is polished and the seller wants market exposure. A cash sale is usually about speed and simplicity.',
-      'If repairs, holding costs, vacancy, or tenant issues are part of the picture, a direct buyer can sometimes be the better business decision even if the headline price is lower.',
+      'If repairs, holding costs, vacancy, or tenant issues are part of the picture, a cash sale can sometimes be the better business decision even if the headline price is lower.',
       'The real question is not which method sounds best in theory — it is which method best matches the seller’s situation and timeline.',
     ],
     bullets: ['Speed', 'Certainty', 'Fees', 'Repair burden'],
@@ -684,7 +684,7 @@ export const blogPosts: BlogPost[] = [
     metaDescription: "Selling an inherited house in Florida? Learn how probate, heirs and title affect the sale, and how a cash buyer can close in Palm Beach, Broward or Martin.",
     paragraphs: [
       'Inherited properties often come with emotional context, multiple decision-makers, and title work that has to be handled carefully.',
-      'A direct cash buyer can be useful when the heirs want to simplify the sale, avoid repairs, or move the property on a faster timeline.',
+      'A cash buyer can be useful when the heirs want to simplify the sale, avoid repairs, or move the property on a faster timeline.',
       'The best process is usually the one that reduces friction for the family and keeps the paperwork manageable.',
     ],
     bullets: ['Multiple heirs', 'Probate readiness', 'Title cleanup', 'As-is sale'],
@@ -748,7 +748,7 @@ export const blogPosts: BlogPost[] = [
     metaDescription: "How to sell a condo fast in South Florida: HOA rules, paperwork and timelines, and when a cash offer in Palm Beach, Broward or Martin is the simpler route.",
     paragraphs: [
       'Condos often come with HOA rules, fees, and more paperwork than a simple single-family sale.',
-      'If the condo needs work, has rental issues, or needs to move quickly, a direct buyer can simplify the process and keep things moving.',
+      'If the condo needs work, has rental issues, or needs to move quickly, a cash buyer can simplify the process and keep things moving.',
       'In South Florida, condo sellers often value speed, certainty, and fewer showings just as much as headline price.',
     ],
     bullets: ['HOA considerations', 'Fewer showings', 'As-is potential', 'Quick timeline'],
@@ -764,7 +764,7 @@ export const blogPosts: BlogPost[] = [
     metaDescription: "Need to sell a house after divorce in Florida? See how a fast cash sale in Palm Beach, Broward or Martin can cut stress, delays and showings for both sides.",
     paragraphs: [
       'Divorce creates a need for clarity. A property sale can become a source of additional stress if the process is slow, public, or complicated.',
-      'A direct buyer can help reduce the number of decisions, shorten the timeline, and keep the sale focused on resolution rather than process.',
+      'A cash sale can help reduce the number of decisions, shorten the timeline, and keep the sale focused on resolution rather than process.',
       'When speed and simplicity matter, the best sale is often the one that gets both sides to the finish line with less friction.',
     ],
     bullets: ['Reduce pressure', 'Choose timeline', 'Simplify decision-making', 'Fewer surprises'],
