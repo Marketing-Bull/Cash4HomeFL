@@ -789,7 +789,16 @@ export const auctionGuide = {
     "Thinking of selling your Florida house at auction? See how home auctions work, buyer's premiums and fees, the 60 to 90 day timeline, and how it compares with a cash offer.",
 };
 
-export const customGuides: Array<{ slug: string; title: string; description: string }> = [auctionGuide];
+export const holdingCostGuide = {
+  slug: 'cost-of-waiting-to-sell-south-florida',
+  title: 'How Long It Takes to Sell a House in South Florida, and What Waiting Costs',
+  description:
+    'Sales volume, days to closing and the cost of holding a house in Palm Beach, Broward, Martin and St. Lucie counties, next to a cash close.',
+  metaDescription:
+    'October 2026 data: how many homes sold, how many days it took to close, and what taxes, insurance and HOA fees cost while you wait in Palm Beach, Broward, Martin and St. Lucie counties.',
+};
+
+export const customGuides: Array<{ slug: string; title: string; description: string }> = [holdingCostGuide, auctionGuide];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
