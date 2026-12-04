@@ -17,5 +17,5 @@ export default function ContactPage({
   searchParams: Record<string, string | string[] | undefined>;
 }) {
   const page = buildContactPageProps(searchParams);
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/contact" />;
 }

@@ -12,5 +12,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/" />;
 }

@@ -12,5 +12,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ProbatePage() {
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/we-buy-houses-probate" />;
 }

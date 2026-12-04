@@ -36,6 +36,8 @@ export type LocalSection = {
 };
 
 export type PageTemplateProps = {
+  /** Site path used to pick this page's photos (lib/page-images.ts). */
+  imagePath?: string;
   eyebrow?: string;
   title: string;
   lead: string;

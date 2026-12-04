@@ -12,5 +12,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function PalmBeachCountyPage() {
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/palm-beach-county" />;
 }
