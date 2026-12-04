@@ -12,10 +12,10 @@ import { BUSINESS_DESCRIPTION, ORG_REF, buildOrganizationSchema } from '@/lib/sc
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Cash4HomeFL — Cash Home Buyers in Palm Beach & Broward',
+    default: 'Cash4HomeFL — Cash Home Buyers in Palm Beach, Broward & Martin',
     template: '%s | Cash4HomeFL',
   },
-  description: 'Cash home buyers for Palm Beach County and Broward County, Florida. We buy houses as-is — no repairs, no fees, no commissions.',
+  description: 'Cash home buyers for Palm Beach, Broward and Martin counties, Florida. We buy houses as-is — no repairs, no fees, no commissions.',
   openGraph: {
     type: 'website',
     locale: 'en_US',

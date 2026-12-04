@@ -29,12 +29,12 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             <Link className="brand brand--footer" href="/" aria-label="Cash4HomeFL — Home">
               <Image src="/images/logo/logo-white.png" alt="Cash4HomeFL" width={210} height={48} className="brand__logo" sizes="(max-width: 680px) 180px, 210px" />
             </Link>
-            <p className="muted">A South Florida cash home buyer focused on Palm Beach County and Broward. We buy houses as-is — no repairs, no commissions, no hassle.</p>
+            <p className="muted">A South Florida cash home buyer focused on Palm Beach, Broward and Martin counties. We buy houses as-is — no repairs, no commissions, no hassle.</p>
             <div className="footer__contact">
               <a className="phone-link phone-link--footer" href="tel:+15612209399">(561) 220-9399</a>
               <a className="footer__email" href="mailto:hello@cash4homefl.com">hello@cash4homefl.com</a>
             </div>
-            <div className="footer__address">Serving Palm Beach County &amp; Broward County, Florida</div>
+            <div className="footer__address">Serving Palm Beach, Broward &amp; Martin counties, Florida</div>
           </div>
           {[{ title: 'Sell your house', links: sellerLinks }, { title: 'Areas we serve', links: areaLinks }, { title: 'Company', links: companyLinks }].map(group => (
             <nav key={group.title} aria-label={`Footer: ${group.title}`}>

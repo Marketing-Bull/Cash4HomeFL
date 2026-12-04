@@ -20,6 +20,12 @@ export type CountyData = {
   slug: string;
   priority: number;
   cities: CityData[];
+  /** Towns covered by the county page itself, for counties without city pages (Martin). */
+  towns?: string[];
+  /** ZIP codes the county page lists when it has no city pages to carry them. */
+  zips?: string[];
+  /** false keeps the county page live but out of Google until it has first-hand content. */
+  indexed?: boolean;
 };
 
 export type ZipPageData = {
@@ -118,6 +124,10 @@ export function isCityIndexed(city: Pick<CityData, 'indexed'>): boolean {
   return city.indexed !== false;
 }
 
+export function isCountyIndexed(county: Pick<CountyData, 'indexed'>): boolean {
+  return county.indexed !== false;
+}
+
 export function getZipParams(): Array<{ zip: string }> {
   return getAllZipPages().map((zip) => ({ zip: zip.zip }));
 }
@@ -167,6 +177,7 @@ export function getCoreLinks(): LinkItem[] {
     toLink('Sell My House Fast', '/sell-my-house-fast'),
     toLink('Palm Beach County', '/palm-beach-county'),
     toLink('Broward County', '/broward-county'),
+    toLink('Martin County', '/martin-county'),
     toLink('FAQ', '/faq'),
     toLink('Contact', '/contact'),
   ];
