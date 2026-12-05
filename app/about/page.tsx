@@ -7,6 +7,7 @@ import { OWNER_FACTS_READY, owner } from '@/lib/owner';
 import { BUSINESS_EMAIL, BUSINESS_PHONE, ORG_ID, ORG_REF } from '@/lib/schema';
 import { buildPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site-url';
+import { visibleTeam } from '@/lib/team';
 
 const PATH = '/about';
 const TITLE = 'About Cash4HomeFL: who buys your house and how to check us';
@@ -69,6 +70,7 @@ function AboutSchema() {
 }
 
 export default function AboutPage() {
+  const teamMembers = visibleTeam();
   return (
     <main className="page-shell trust-page">
       <AboutSchema />
@@ -114,6 +116,73 @@ export default function AboutPage() {
           </article>
         </div>
       </section>
+
+      {teamMembers.length ? (
+        <section className="section" aria-labelledby="team-heading">
+          <div className="container">
+            <h2 className="section-title" id="team-heading">
+              Who reviews every purchase
+            </h2>
+            {teamMembers.map((member) => {
+              const firstName = member.name.split(' ')[0];
+              return (
+                <div className="owner-split team-member" id={member.slug} key={member.slug}>
+                  <div className="owner-photo">
+                    {member.photo ? (
+                      <Image
+                        src={member.photo}
+                        alt={`${member.name}, Cash4HomeFL`}
+                        width={member.photoSize.width}
+                        height={member.photoSize.height}
+                        sizes="300px"
+                        style={{ width: '100%', maxWidth: member.photoSize.width, height: 'auto' }}
+                      />
+                    ) : (
+                      <Placeholder block need={`a photo ${member.name} supplied or approved. No stock image.`} />
+                    )}
+                  </div>
+                  <article className="local-section">
+                    <h3>{member.name}</h3>
+                    <p className="eyebrow">{member.role}</p>
+                    {member.bio.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    {member.ownWords ? (
+                      <blockquote className="team-quote">&ldquo;{member.ownWords}&rdquo;</blockquote>
+                    ) : (
+                      <p>
+                        <Placeholder need={`one or two lines in ${firstName}'s own words (optional).`} />
+                      </p>
+                    )}
+                    <ul className="fact-list">
+                      {member.facts.map((fact) => (
+                        <li key={fact.label}>
+                          <strong>{fact.label}</strong>
+                          <span>{fact.value}</span>
+                        </li>
+                      ))}
+                      <li>
+                        <strong>Mortgage</strong>
+                        <span>
+                          {member.nmlsId ? (
+                            `Mortgage loan originator, NMLS #${member.nmlsId}`
+                          ) : (
+                            <Placeholder need={`${firstName}'s NMLS ID, or drop the mortgage mention.`} />
+                          )}
+                        </span>
+                      </li>
+                    </ul>
+                    <p>
+                      {firstName} works on Cash4HomeFL&rsquo;s side of the deal, not as your agent. You&rsquo;re
+                      welcome to have your own agent or attorney review any offer.
+                    </p>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <section className="section section--alt">
         <div className="container local-sections">
