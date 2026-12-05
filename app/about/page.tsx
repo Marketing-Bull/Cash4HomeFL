@@ -149,7 +149,7 @@ export default function AboutPage() {
                     ))}
                     {member.ownWords ? (
                       <blockquote className="team-quote">&ldquo;{member.ownWords}&rdquo;</blockquote>
-                    ) : (
+                    ) : member.signedOff ? null : (
                       <p>
                         <Placeholder need={`one or two lines in ${firstName}'s own words (optional).`} />
                       </p>
