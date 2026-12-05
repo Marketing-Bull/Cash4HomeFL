@@ -110,4 +110,95 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Redfin: West Palm Beach housing market', href: 'https://www.redfin.com/city/19373/FL/West-Palm-Beach/housing-market' },
     ],
   },
+  'fort-lauderdale': {
+    reviewed: '2026-12-02',
+    lead:
+      'Much of Fort Lauderdale sits in or near a flood zone, and that decides what a buyer can finance and how much a repair is allowed to cost. We buy Fort Lauderdale houses as they are, so the flood rules, the permits and the repair bill stay with us.',
+    metaDescription:
+      'Flood-zone rules, older condo buildings and code liens slow down a lot of Fort Lauderdale sales. We buy as-is for cash and close on your date.',
+    stats: [
+      { label: 'Median sale price', value: '$599K (3 months to Oct 2026, Redfin)' },
+      { label: 'Median days on market', value: '102 days (Redfin)' },
+      { label: 'ZIP codes we cover', value: '33301 • 33304 • 33305 • 33308 • 33312' },
+    ],
+    sections: [
+      {
+        heading: 'Flood zones and the 50% rule',
+        paragraphs: [
+          'The City of Fort Lauderdale says many residents live in or near a Special Flood Hazard Area. A buyer using most federally backed mortgages there has to carry flood insurance, which adds to their monthly cost and shrinks what they can offer.',
+          'Repairs are capped too. If the work on a house over any two-year period adds up to 50% or more of the building\'s market value, not counting the land, the city treats it as a substantial improvement and the whole house has to meet the flood rules for new construction. On an older, low-lying house, that can turn a remodel into a far bigger job, and some plans stop at the permit desk.',
+          '[ALEX: 2 or 3 lines on the Fort Lauderdale houses and sellers you have seen. For example, the kind of house, what stopped the sale, or what the owner needed.]',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what you know and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Code liens and the city\'s amnesty program',
+        paragraphs: [
+          'From October 1, 2026 to September 30, 2027, Fort Lauderdale\'s Lien Amnesty program cuts eligible residential code liens by 50%. To qualify, every property you own in the city has to be brought into full compliance first. Repeat and nuisance violations only get 10% off.',
+          'We are glad to buy houses with code liens. If fixing every violation first is not realistic, the lien can be paid from the sale at closing instead.',
+        ],
+      },
+      {
+        heading: 'Inherited houses and probate',
+        paragraphs: [
+          'When a Fort Lauderdale house changes hands, the old owner\'s exemptions come off and the Broward County Property Appraiser values it again as of January 1. Adult children who inherit usually lose the parent\'s 3% cap on assessment increases, so the tax bill can rise. A surviving spouse, a minor child or a dependent who lived in the home may keep it.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price during probate and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'Redfin puts the median Fort Lauderdale sale at $599,000 over the three months to October 2026, up 12% on a year earlier, with homes taking a median of 102 days to sell. A house in good shape and outside the flood rules will usually do better on the open market.',
+          'A cash sale fits when a flood-zone repair limit, a lien, a condo assessment or an estate is holding things up, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'My house is in a flood zone. Will that stop you from buying it?',
+        answer:
+          'No. Flood insurance is something lenders require. We pay cash, so the flood zone affects the price, not whether we can buy.',
+      },
+      {
+        question: 'I started renovating and the city says it is a substantial improvement. Can I still sell?',
+        answer:
+          'Yes. We buy the house as it is, partly finished work included. The 50% rule then becomes our problem, not yours.',
+      },
+      {
+        question: 'Should I use the lien amnesty program before I sell?',
+        answer:
+          'It can save money if you can get every property you own in the city into compliance before September 30, 2027. If you cannot, we can buy with the lien in place and pay it from the sale.',
+      },
+      {
+        question: 'My condo building is over 30 years old. Can you still buy my unit?',
+        answer:
+          'Sometimes. It depends on where the milestone inspection and any repair assessment stand. Send us what the association has told you and we will give you a straight answer.',
+      },
+    ],
+    sources: [
+      {
+        label: 'City of Fort Lauderdale: Flood insurance',
+        href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance',
+      },
+      {
+        label: 'City of Fort Lauderdale: Substantial improvement and damage',
+        href: 'https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/permitting-services/substantial_improvement_substantial_damage_affadivits.pdf',
+      },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      {
+        label: 'City of Fort Lauderdale: Lien Amnesty Program',
+        href: 'https://www.fortlauderdale.gov/Government/Departments/Community-Services/Community-Enhancement-and-Compliance/Lien-Amnesty-Program',
+      },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Redfin: Fort Lauderdale housing market', href: 'https://www.redfin.com/city/6173/FL/Fort-Lauderdale/housing-market' },
+    ],
+  },
 };
