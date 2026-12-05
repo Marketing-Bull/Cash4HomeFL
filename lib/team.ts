@@ -38,14 +38,18 @@ export const team: TeamMember[] = [
       // New Path Title "Our Team" page: Title Manager. DBPR: sales associate SL3453650,
       // licensed Sep 27, 2019, employed by Gulfstream Real Estate Solutions Inc.
       // LinkedIn (self-reported): title and closing work since 2017, MBA from FAU.
-      'Taujhae Oladejo reviews every house Cash4HomeFL buys before we close. He knows a closing from every side of the table.',
-      "He's the Title Manager at New Path Title in West Palm Beach and has worked in title and closings since 2017. He's also a Florida real estate sales associate, licensed since 2019 and now with Gulfstream Real Estate Solutions.",
-      'Taujhae is an active real estate investor in Palm Beach County himself, and he holds an MBA from Florida Atlantic University.',
+      // MLS listings (Redfin, Keyes, Bex Realty): listed/sold 2234 SE Brekenridge Cir, Port St. Lucie
+      // (Sep 2025) and 4260 Village Dr B, Delray Beach (Mar 2026) with Gulfstream.
+      // Instagram @taujhae: "The Business Scientist", flip before-and-afters. Deal addresses and
+      // prices left out until Taujhae approves them.
+      'Taujhae Oladejo reviews every house Cash4HomeFL buys before we close. He works deals from every side of the table.',
+      "He's the Title Manager at New Path Title in West Palm Beach and has worked in title and closings since 2017. He's also a licensed Florida real estate agent with Gulfstream Real Estate Solutions, licensed since 2019, and has listed and sold homes from Port St. Lucie to Delray Beach.",
+      'Taujhae is an investor too. He buys, renovates and resells homes around West Palm Beach and shares the before-and-afters online as "The Business Scientist." His approach: buy, renovate, repeat. He holds an MBA from Florida Atlantic University.',
     ],
     facts: [
       { label: 'Title', value: 'Title Manager, New Path Title, West Palm Beach' },
-      { label: 'Real estate', value: 'Florida sales associate, Gulfstream Real Estate Solutions' },
-      { label: 'Investing', value: 'Active investor in Palm Beach County' },
+      { label: 'Real estate', value: 'Licensed Florida real estate agent, Gulfstream Real Estate Solutions' },
+      { label: 'Investing', value: 'Buys, renovates and resells homes around West Palm Beach' },
     ],
     ownWords: null,
     signedOff: false,
