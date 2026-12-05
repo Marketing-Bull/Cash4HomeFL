@@ -161,16 +161,6 @@ export default function AboutPage() {
                           <span>{fact.value}</span>
                         </li>
                       ))}
-                      <li>
-                        <strong>Mortgage</strong>
-                        <span>
-                          {member.nmlsId ? (
-                            `Mortgage loan originator, NMLS #${member.nmlsId}`
-                          ) : (
-                            <Placeholder need={`${firstName}'s NMLS ID, or drop the mortgage mention.`} />
-                          )}
-                        </span>
-                      </li>
                     </ul>
                     <p>
                       {firstName} works on Cash4HomeFL&rsquo;s side of the deal, not as your agent. You&rsquo;re
