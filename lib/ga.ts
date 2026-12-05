@@ -63,4 +63,6 @@ export function setAnalyticsOptOut(optOut: boolean) {
     // Google's documented kill switch for the current page.
     (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
   }
+  // Reset the page-level kill switch and rerun the loader with the updated cookie.
+  if (!optOut) window.location.reload();
 }
