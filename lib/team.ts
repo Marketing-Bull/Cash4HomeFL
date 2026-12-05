@@ -38,8 +38,9 @@ export const team: TeamMember[] = [
     slug: 'taujhae-oladejo',
     name: 'Taujhae Oladejo',
     role: 'Reviews every purchase',
-    photo: null,
-    photoSize: { width: 300, height: 300 },
+    // Headshot from the New Path Title team page, via Alex's Notion (Dec 5, 2026).
+    photo: '/images/team/taujhae/headshot.jpg',
+    photoSize: { width: 400, height: 400 },
     bio: [
       // Alex, Dec 5, 2026: title closer and real estate agent; reviews all the home purchases;
       // active real estate investor in Palm Beach County. Alex chose to leave the mortgage role out.
@@ -59,13 +60,16 @@ export const team: TeamMember[] = [
       { label: 'Real estate', value: 'Licensed Florida real estate agent, Gulfstream Real Estate Solutions' },
       { label: 'Investing', value: 'Buys, renovates and resells homes around West Palm Beach' },
     ],
-    // Screenshots of Taujhae's own Instagram before/after posts (Dec 5, 2026); sources in
-    // project files cash4homefl/taujhae-before-after/SOURCES.md. Swap in his originals when sent.
+    // From Taujhae's own Instagram before/after posts, full-size files via Alex's Notion
+    // (Dec 5, 2026). Sources in project files cash4homefl/taujhae-before-after/SOURCES.md.
+    // Skipped: exteriors (house numbers), virtually staged rooms, edited-looking skies.
     projects: [
-      { caption: 'Kitchen and living area', image: '/images/team/taujhae/kitchen-open-plan-before-after.jpg', width: 519, height: 451 },
-      { caption: 'Bedroom', image: '/images/team/taujhae/bedroom-before-after.jpg', width: 560, height: 451 },
-      { caption: 'Kitchen', image: '/images/team/taujhae/kitchen-before-after.jpg', width: 560, height: 212 },
-      { caption: 'Bathroom', image: '/images/team/taujhae/bathroom-before-after.jpg', width: 519, height: 408 },
+      { caption: 'Kitchen and living area', image: '/images/team/taujhae/01-kitchen-living.jpg', width: 1200, height: 900 },
+      { caption: 'Bedroom', image: '/images/team/taujhae/02-bedroom.jpg', width: 1200, height: 900 },
+      { caption: 'Bathroom', image: '/images/team/taujhae/03-bathroom.jpg', width: 1200, height: 900 },
+      { caption: 'Kitchen', image: '/images/team/taujhae/04-kitchen.jpg', width: 1200, height: 373 },
+      { caption: 'Laundry room', image: '/images/team/taujhae/05-laundry.jpg', width: 1200, height: 373 },
+      { caption: 'Bathroom', image: '/images/team/taujhae/06-bathroom.jpg', width: 1200, height: 781 },
     ],
     photosApproved: false,
     ownWords: null,

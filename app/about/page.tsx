@@ -175,7 +175,7 @@ export default function AboutPage() {
                                 height={project.height}
                                 sizes="(max-width: 800px) 100vw, 320px"
                               />
-                              <figcaption>{project.caption}</figcaption>
+                              <figcaption>{project.caption}: before (left), after (right)</figcaption>
                             </figure>
                           ))}
                         </div>
