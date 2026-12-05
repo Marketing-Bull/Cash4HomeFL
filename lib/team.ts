@@ -19,6 +19,12 @@ export type TeamMember = {
   bio: string[];
   /** Short facts shown as a list under the bio. */
   facts: { label: string; value: string }[];
+  /**
+   * Before-and-after photos of the person's own renovations, shown as trust, never with
+   * addresses or prices. A pair appears only once both photos are in /public. Photos must
+   * come from the person, not from Instagram or MLS listings.
+   */
+  projects: { caption: string; before: string | null; after: string | null }[];
   /** A line in the person's own words. Optional. */
   ownWords: string | null;
   /** True only after the person approves this exact bio. Gates the live site. */
@@ -50,6 +56,12 @@ export const team: TeamMember[] = [
       { label: 'Title', value: 'Title Manager, New Path Title, West Palm Beach' },
       { label: 'Real estate', value: 'Licensed Florida real estate agent, Gulfstream Real Estate Solutions' },
       { label: 'Investing', value: 'Buys, renovates and resells homes around West Palm Beach' },
+    ],
+    // Taujhae to supply the photos (Dec 5, 2026). Files go in public/images/team/taujhae/.
+    projects: [
+      { caption: 'West Palm Beach renovation', before: null, after: null },
+      { caption: 'West Palm Beach renovation', before: null, after: null },
+      { caption: 'West Palm Beach renovation', before: null, after: null },
     ],
     ownWords: null,
     signedOff: false,

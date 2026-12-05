@@ -162,6 +162,30 @@ export default function AboutPage() {
                         </li>
                       ))}
                     </ul>
+                    {(() => {
+                      const ready = member.projects.filter((project) => project.before && project.after);
+                      if (ready.length === 0 && member.signedOff) return null;
+                      return (
+                        <div className="team-projects">
+                          <h4>Before and after: a few of {firstName}&rsquo;s own renovations</h4>
+                          {ready.length ? (
+                            <div className="before-after-grid">
+                              {ready.map((project, index) => (
+                                <figure className="before-after" key={`${project.after}-${index}`}>
+                                  <div className="before-after__pair">
+                                    <Image src={project.before!} alt={`${project.caption}, before`} width={800} height={600} sizes="(max-width: 800px) 50vw, 240px" />
+                                    <Image src={project.after!} alt={`${project.caption}, after`} width={800} height={600} sizes="(max-width: 800px) 50vw, 240px" />
+                                  </div>
+                                  <figcaption>{project.caption}</figcaption>
+                                </figure>
+                              ))}
+                            </div>
+                          ) : (
+                            <Placeholder block need={`3 or 4 before-and-after photo pairs of ${firstName}'s own flips, sent by ${firstName}. No prices or addresses.`} />
+                          )}
+                        </div>
+                      );
+                    })()}
                     <p>
                       {firstName} works on Cash4HomeFL&rsquo;s side of the deal, not as your agent. You&rsquo;re
                       welcome to have your own agent or attorney review any offer.
