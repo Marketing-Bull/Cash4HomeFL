@@ -15,7 +15,7 @@ import {
   toLink,
 } from '@/lib/site-data';
 import { allServiceAreas, cityPlace, countyPlace } from '@/lib/schema';
-import { cityContent } from '@/lib/city-content';
+import { cityContent, type CityContent } from '@/lib/city-content';
 import { countyContent } from '@/lib/county-content';
 
 const commonSteps = [
@@ -235,6 +235,20 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
   };
 }
 
+/** Props that only rewritten local pages carry: a lean layout plus the checklist, numbers and dates. */
+function localExtras(local: CityContent | undefined, placeName: string): Partial<PageTemplateProps> {
+  if (!local) return {};
+  return {
+    compact: true,
+    placeName,
+    checklist: local.checklist,
+    keyFacts: local.keyFacts,
+    keyFactsNote: local.keyFactsNote,
+    dates: local.dates,
+    datesTitle: local.datesTitle,
+  };
+}
+
 export function buildCountyPageProps(countySlug: string): PageTemplateProps | undefined {
   const county = getCountyBySlug(countySlug);
   if (!county) return undefined;
@@ -265,6 +279,7 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
     ],
     localSections: local?.sections,
     sources: local?.sources,
+    ...localExtras(local, county.name),
     steps: commonSteps,
     bullets: buildCoreMoneyBulletList(),
     comparison: commonComparison,
@@ -402,6 +417,7 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
     ],
     localSections: local?.sections,
     sources: local?.sources,
+    ...localExtras(local, city.name),
     steps: commonSteps,
     bullets: copyOverride?.bullets ?? buildCoreMoneyBulletList(),
     comparison: commonComparison,

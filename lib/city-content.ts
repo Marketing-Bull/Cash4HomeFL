@@ -1,4 +1,5 @@
-import type { FaqItem, LinkItem, LocalSection, StatItem } from '@/lib/page-types';
+import type { ChecklistItem, DateItem, FaqItem, KeyFact, LinkItem, LocalSection, StatItem } from '@/lib/page-types';
+import { countyMarketFacts, taxCalendar } from '@/lib/local-facts';
 
 /**
  * Hand-written content for city pages that have been rewritten to be genuinely local.
@@ -17,13 +18,22 @@ export type CityContent = {
   sections: LocalSection[];
   faq: FaqItem[];
   sources: LinkItem[];
+  /** "Check these before you sell": the official offices that answer an owner's first questions. */
+  checklist?: ChecklistItem[];
+  /** Sourced numbers shown under the hero in place of the old stat cards. */
+  keyFacts?: KeyFact[];
+  keyFactsNote?: string;
+  dates?: DateItem[];
+  datesTitle?: string;
 };
+
+const palmBeachMarket = countyMarketFacts('palm-beach');
 
 export const cityContent: Record<string, CityContent> = {
   'west-palm-beach': {
-    reviewed: '2026-12-02',
+    reviewed: '2026-12-05',
     lead:
-      'A lot of West Palm Beach houses are old enough that an insurer wants a 4-point inspection before covering them, and that is where many regular sales fall apart. We buy West Palm Beach houses as they are, so the roof, the wiring and the insurance are not yours to fix before closing.',
+      'Older house that won\'t pass an insurance inspection, a code lien, or an estate to settle? We buy West Palm Beach houses as they are, with no fees or commissions charged to you.',
     metaDescription:
       'Older West Palm Beach homes often stall over insurance inspections, historic-district rules or probate. We buy as-is and close on the date you pick.',
     stats: [
@@ -31,6 +41,55 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Median days on market', value: '94 days (Redfin)' },
       { label: 'ZIP codes we cover', value: '33401 • 33405 • 33406 • 33407 • 33409' },
     ],
+    keyFacts: [
+      { value: '$450,000', label: 'Median West Palm Beach home sale, 3 months to Oct 2026', source: 'Redfin' },
+      { value: '94 days', label: 'Median days on the market in West Palm Beach', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the tax bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'City liens and unpaid utility bills',
+        body: 'West Palm Beach reports city code liens, utility balances and other money owed on a property through its lien search system. Title companies order this report before closing, so it is worth knowing what it will say.',
+        href: 'https://www.wpb.org/Departments/Finance/City-Lien-Search',
+        linkLabel: 'West Palm Beach City Lien Search',
+      },
+      {
+        title: 'Open or expired permits',
+        body: 'Work started under a permit that was never closed out can hold up a sale. Search the city\'s permit portal by address, or ask the Building Division what is still open.',
+        href: 'https://www.wpb.org/Departments/Development-Services/Building-Division/Permits-FAQ',
+        linkLabel: 'West Palm Beach permits FAQ',
+      },
+      {
+        title: 'Historic district rules',
+        body: 'If the house is in one of the city\'s 18 historic districts, outside changes need city approval first. That matters if you were planning to fix it up before listing.',
+        href: 'https://www.wpb.org/Departments/Development-Services/Planning-Division/Historic-Preservation',
+        linkLabel: 'West Palm Beach Historic Preservation',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a West Palm Beach house is filed with the Palm Beach County Clerk. The Clerk also runs foreclosure sales, online and generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
     sections: [
       {
         heading: 'Older houses and the 4-point inspection',
@@ -64,7 +123,7 @@ export const cityContent: Record<string, CityContent> = {
       {
         heading: 'When listing makes more sense',
         paragraphs: [
-          'Over the three months to October 2026, the median West Palm Beach home sold for $450,000 after 94 days on the market, according to Redfin. If your house is in good shape and you can wait that long, listing with an agent may get you more.',
+          'If your house is in good shape and you can wait the three months or so a West Palm Beach listing takes, listing with an agent may get you more.',
           'A cash sale makes sense when the house will not pass an insurance inspection, when there is a lien or a probate case in the way, or when you need a firm closing date.',
         ],
       },
@@ -108,6 +167,16 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
       { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
       { label: 'Redfin: West Palm Beach housing market', href: 'https://www.redfin.com/city/19373/FL/West-Palm-Beach/housing-market' },
+      { label: 'City of West Palm Beach: City Lien Search', href: 'https://www.wpb.org/Departments/Finance/City-Lien-Search' },
+      { label: 'City of West Palm Beach: Permits FAQ', href: 'https://www.wpb.org/Departments/Development-Services/Building-Division/Permits-FAQ' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County townhouses and condos, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Townhouses-and-Condos_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
     ],
   },
 };
