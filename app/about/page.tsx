@@ -7,7 +7,7 @@ import { OWNER_FACTS_READY, owner } from '@/lib/owner';
 import { BUSINESS_EMAIL, BUSINESS_PHONE, ORG_ID, ORG_REF } from '@/lib/schema';
 import { buildPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site-url';
-import { visibleTeam } from '@/lib/team';
+import { showProjects, visibleTeam } from '@/lib/team';
 
 const PATH = '/about';
 const TITLE = 'About Cash4HomeFL: who buys your house and how to check us';
@@ -162,30 +162,25 @@ export default function AboutPage() {
                         </li>
                       ))}
                     </ul>
-                    {(() => {
-                      const ready = member.projects.filter((project) => project.before && project.after);
-                      if (ready.length === 0 && member.signedOff) return null;
-                      return (
-                        <div className="team-projects">
-                          <h4>Before and after: a few of {firstName}&rsquo;s own renovations</h4>
-                          {ready.length ? (
-                            <div className="before-after-grid">
-                              {ready.map((project, index) => (
-                                <figure className="before-after" key={`${project.after}-${index}`}>
-                                  <div className="before-after__pair">
-                                    <Image src={project.before!} alt={`${project.caption}, before`} width={800} height={600} sizes="(max-width: 800px) 50vw, 240px" />
-                                    <Image src={project.after!} alt={`${project.caption}, after`} width={800} height={600} sizes="(max-width: 800px) 50vw, 240px" />
-                                  </div>
-                                  <figcaption>{project.caption}</figcaption>
-                                </figure>
-                              ))}
-                            </div>
-                          ) : (
-                            <Placeholder block need={`3 or 4 before-and-after photo pairs of ${firstName}'s own flips, sent by ${firstName}. No prices or addresses.`} />
-                          )}
+                    {showProjects(member) ? (
+                      <div className="team-projects">
+                        <h4>Before and after: a few of {firstName}&rsquo;s own renovations in West Palm Beach</h4>
+                        <div className="before-after-grid">
+                          {member.projects.map((project) => (
+                            <figure className="before-after" key={project.image}>
+                              <Image
+                                src={project.image}
+                                alt={`${project.caption} renovated by ${member.name}, before and after`}
+                                width={project.width}
+                                height={project.height}
+                                sizes="(max-width: 800px) 100vw, 320px"
+                              />
+                              <figcaption>{project.caption}</figcaption>
+                            </figure>
+                          ))}
                         </div>
-                      );
-                    })()}
+                      </div>
+                    ) : null}
                     <p>
                       {firstName} works on Cash4HomeFL&rsquo;s side of the deal, not as your agent. You&rsquo;re
                       welcome to have your own agent or attorney review any offer.

@@ -21,10 +21,12 @@ export type TeamMember = {
   facts: { label: string; value: string }[];
   /**
    * Before-and-after photos of the person's own renovations, shown as trust, never with
-   * addresses or prices. A pair appears only once both photos are in /public. Photos must
-   * come from the person, not from Instagram or MLS listings.
+   * addresses or prices. Each image is one side-by-side before/after composite in /public.
+   * Photos must be the person's own, not MLS or listing photos.
    */
-  projects: { caption: string; before: string | null; after: string | null }[];
+  projects: { caption: string; image: string; width: number; height: number }[];
+  /** True only after the person says the site may use these photos. Gates the live site. */
+  photosApproved: boolean;
   /** A line in the person's own words. Optional. */
   ownWords: string | null;
   /** True only after the person approves this exact bio. Gates the live site. */
@@ -57,12 +59,15 @@ export const team: TeamMember[] = [
       { label: 'Real estate', value: 'Licensed Florida real estate agent, Gulfstream Real Estate Solutions' },
       { label: 'Investing', value: 'Buys, renovates and resells homes around West Palm Beach' },
     ],
-    // Taujhae to supply the photos (Dec 5, 2026). Files go in public/images/team/taujhae/.
+    // Screenshots of Taujhae's own Instagram before/after posts (Dec 5, 2026); sources in
+    // project files cash4homefl/taujhae-before-after/SOURCES.md. Swap in his originals when sent.
     projects: [
-      { caption: 'West Palm Beach renovation', before: null, after: null },
-      { caption: 'West Palm Beach renovation', before: null, after: null },
-      { caption: 'West Palm Beach renovation', before: null, after: null },
+      { caption: 'Kitchen and living area', image: '/images/team/taujhae/kitchen-open-plan-before-after.jpg', width: 519, height: 451 },
+      { caption: 'Bedroom', image: '/images/team/taujhae/bedroom-before-after.jpg', width: 560, height: 451 },
+      { caption: 'Kitchen', image: '/images/team/taujhae/kitchen-before-after.jpg', width: 560, height: 212 },
+      { caption: 'Bathroom', image: '/images/team/taujhae/bathroom-before-after.jpg', width: 519, height: 408 },
     ],
+    photosApproved: false,
     ownWords: null,
     signedOff: false,
   },
@@ -70,6 +75,14 @@ export const team: TeamMember[] = [
 
 /** Preview builds show unapproved members so Alex can review them; production never does. */
 export function visibleTeam(): TeamMember[] {
-  const isProduction = process.env.VERCEL_ENV === 'production';
-  return team.filter((member) => member.signedOff || !isProduction);
+  return team.filter((member) => member.signedOff || !isProduction());
+}
+
+/** Photos show on previews; on the live site only once the person approves them. */
+export function showProjects(member: TeamMember): boolean {
+  return member.projects.length > 0 && (member.photosApproved || !isProduction());
+}
+
+function isProduction(): boolean {
+  return process.env.VERCEL_ENV === 'production';
 }

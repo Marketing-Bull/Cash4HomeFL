@@ -1876,10 +1876,9 @@ a { color: inherit; }
 .team-member h3 { margin: 0 0 0.25rem; }
 .team-projects { margin: 1.5rem 0; }
 .team-projects h4 { margin: 0 0 0.75rem; font-size: 1rem; }
-.before-after-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.before-after-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
 .before-after { margin: 0; }
-.before-after__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; border-radius: var(--radius-lg); overflow: hidden; }
-.before-after__pair img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.before-after img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); }
 .before-after figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
 .team-quote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--border); max-width: 68ch; font-style: italic; }
 .fact-list { display: grid; gap: 0.75rem; max-width: 68ch; margin: 0 0 1rem; padding: 0; list-style: none; }
