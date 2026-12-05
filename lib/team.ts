@@ -71,9 +71,9 @@ export const team: TeamMember[] = [
       { caption: 'Laundry room', image: '/images/team/taujhae/05-laundry.jpg', width: 1200, height: 373 },
       { caption: 'Bathroom', image: '/images/team/taujhae/06-bathroom.jpg', width: 1200, height: 781 },
     ],
-    photosApproved: false,
+    photosApproved: true,
     ownWords: null,
-    signedOff: false,
+    signedOff: true,
   },
 ];
 
