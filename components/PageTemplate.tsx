@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { InfoDisclaimer } from '@/components/InfoDisclaimer';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { PageTemplateProps, FaqItem, LinkItem } from '@/lib/page-types';
+import type { PageTemplateProps, FaqItem, LinkItem, ChecklistItem, KeyFact, DateItem, StatItem } from '@/lib/page-types';
 import { LeadForm } from '@/components/LeadForm';
 import { ScrollToFormLink } from '@/components/ScrollToFormLink';
 import { BenefitChecklist } from '@/components/BenefitChecklist';
@@ -190,6 +190,94 @@ const stepIllustrations = [
   '/images/process/step-close-v2.png',
 ];
 
+/* ── Local pages: what to check, the numbers, the dates ── */
+function LocalChecklist({ placeName, items }: { placeName?: string; items: ChecklistItem[] }) {
+  return (
+    <section className="section local-check" aria-labelledby="local-check-title">
+      <div className="container">
+        <div className="section-header">
+          <p className="eyebrow">Before you sell{placeName ? ` in ${placeName}` : ''}</p>
+          <h2 className="section-title" id="local-check-title">
+            {items.length} things to check, and where to check them
+          </h2>
+          <p className="local-check__intro">
+            These are the records a title company pulls before any sale closes. Each one links to the official office.
+          </p>
+        </div>
+        <ol className="local-check__grid">
+          {items.map((item, index) => (
+            <li className="local-check__item" key={item.title}>
+              <span className="local-check__num" aria-hidden="true">{index + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <a href={item.href} rel="noopener" target="_blank">
+                {item.linkLabel} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function LocalNumbers({
+  placeName,
+  facts,
+  stats,
+  note,
+}: {
+  placeName?: string;
+  facts?: KeyFact[];
+  stats?: StatItem[];
+  note?: string;
+}) {
+  const rows = facts?.length
+    ? facts
+    : (stats ?? []).map((stat) => ({ value: stat.value, label: stat.label, source: '' }));
+  if (!rows.length) return null;
+  return (
+    <section className="section section--alt local-numbers" aria-labelledby="local-numbers-title">
+      <div className="container">
+        <div className="section-header">
+          <p className="eyebrow">By the numbers</p>
+          <h2 className="section-title" id="local-numbers-title">
+            Selling{placeName ? ` in ${placeName}` : ''} right now
+          </h2>
+        </div>
+        <dl className="local-numbers__grid">
+          {rows.map((row) => (
+            <div className="local-numbers__item" key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>
+                <strong>{noBreakPhoneHyphen(row.value)}</strong>
+                {row.source ? <span className="local-numbers__source">{row.source}</span> : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {note ? <p className="local-numbers__note">{note}</p> : null}
+      </div>
+    </section>
+  );
+}
+
+function LocalDates({ title, dates }: { title?: string; dates: DateItem[] }) {
+  return (
+    <article className="local-section local-dates">
+      <h2 className="section-title">{title ?? 'Key dates'}</h2>
+      <ol className="local-dates__list">
+        {dates.map((date) => (
+          <li key={date.when}>
+            <span className="local-dates__when">{date.when}</span>
+            <span className="local-dates__what">{date.what}</span>
+          </li>
+        ))}
+      </ol>
+    </article>
+  );
+}
+
 /* ── Main PageTemplate ── */
 export function PageTemplate({
   eyebrow,
@@ -217,6 +305,13 @@ export function PageTemplate({
   metaDescription,
   imagePath,
   disclaimerTopic,
+  compact,
+  placeName,
+  checklist,
+  keyFacts,
+  keyFactsNote,
+  dates,
+  datesTitle,
 }: PageTemplateProps) {
   const pagePath = imagePath ?? breadcrumbs?.at(-1)?.href ?? service?.path ?? articlePath ?? '/';
   const images = getPageImages(pagePath);
@@ -247,14 +342,14 @@ export function PageTemplate({
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             <h1>{title}</h1>
             <p className="lead">{lead}</p>
-            {trust?.length ? (
+            {!compact && trust?.length ? (
               <div className="trust-row" aria-label="Trust signals">
                 {trust.map((item) => (
                   <span className="pill" key={item}>{item}</span>
                 ))}
               </div>
             ) : null}
-            {stats?.length ? (
+            {!compact && stats?.length ? (
               <div className="stat-grid" aria-label="Page highlights">
                 {stats.map((stat) => (
                   <div className="card card--stat" key={stat.label}>
@@ -273,8 +368,16 @@ export function PageTemplate({
         </div>
       </section>
 
-      {/* ── Trust Bar ── */}
-      <TrustBar />
+      {compact ? (
+        <>
+          {/* ── Local pages: what to check first, then the numbers ── */}
+          {checklist?.length ? <LocalChecklist placeName={placeName} items={checklist} /> : null}
+          <LocalNumbers placeName={placeName} facts={keyFacts} stats={stats} note={keyFactsNote} />
+        </>
+      ) : (
+        /* ── Trust Bar ── */
+        <TrustBar />
+      )}
 
       {/* ── Seller benefits: the main reasons to sell for cash, high on every page ── */}
       <SellerBenefits />
@@ -304,6 +407,7 @@ export function PageTemplate({
                 ) : null}
               </div>
             ))}
+            {dates?.length ? <LocalDates title={datesTitle} dates={dates} /> : null}
             {sources?.length ? (
               <aside className="local-sources" aria-label="Sources">
                 <p className="eyebrow">Sources</p>
@@ -344,12 +448,12 @@ export function PageTemplate({
         </Section>
       ) : null}
 
-      {/* ── Social Proof Split Section ── */}
-      <SocialProofSection photo={images.feature} />
+      {/* ── Social Proof Split Section (generic; left off rewritten local pages) ── */}
+      {compact ? null : <SocialProofSection photo={images.feature} />}
 
 
       {/* ── What You Get (Bullets) ── */}
-      {bullets?.length ? (
+      {!compact && bullets?.length ? (
         <Section eyebrow="Your benefits" title="What you get with a cash sale">
           <div className="card card--panel">
             <ul className="bullet-list">
@@ -362,7 +466,7 @@ export function PageTemplate({
       ) : null}
 
       {/* ── Comparison ── */}
-      {comparison?.length ? (
+      {!compact && comparison?.length ? (
         <Section eyebrow="Side by side" title="Cash sale vs. traditional listing" alt>
           <div className="comparison-grid">
             <div className="comparison-grid__head">
@@ -382,7 +486,7 @@ export function PageTemplate({
       ) : null}
 
       {/* ── Areas ── */}
-      {areas?.length ? (
+      {!compact && areas?.length ? (
         <Section eyebrow="Local focus" title="Areas we serve" tone="sand">
           <div className="pill-grid">
             {areas.map((area) => (
