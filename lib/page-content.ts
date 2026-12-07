@@ -309,16 +309,6 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
 
 // City-specific copy overrides for top cities — unique, non-generic content
 const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
-  'delray-beach': {
-    lead: 'Delray Beach has always had a reputation for getting attention — the arts scene, the dining on Atlantic Avenue, the quiet neighborhoods a few blocks off the beach. But properties that don\'t fit the lifestyle profile of a typical Delray buyer can linger for months. A home that needs work in Lake Ida, an inherited property that\'s been sitting unused, or a condo that\'s outlived its appeal — these are the situations that drive sellers to the cash market. Delray Beach cash sales close in weeks, not months, and without the listing process.',
-    bullets: [
-      'Sell your Delray Beach home as-is — no repairs needed for properties in Lake Ida, Tropic Isle, or Delray Beach Village',
-      'Inherited homes in Delray Beach: we close without requiring you to fix anything first',
-      'Delray Beach landlords: cash offer on your rental without waiting for a tenant-vacated buyer',
-      'Fast closings in Delray Beach — often under three weeks once you\'ve accepted an offer',
-      'Direct, no-commission sale — what we quote is what lands in your pocket',
-    ],
-  },
   'hollywood': {
     lead: 'Hollywood\'s housing stock skews older, and that shows up in the sales that stall — a home in Hollywood Lakes with deferred maintenance, a rental in Hollywood Hills that\'s cost more in repairs than it brings in rent, or a family property in Emerald Hills tied up after a death in the family. The traditional listing process punishes exactly these situations, since financed buyers want move-in-ready homes. A cash sale in Hollywood means the condition of the house stops being the obstacle.',
     bullets: [
