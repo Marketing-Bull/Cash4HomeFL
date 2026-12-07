@@ -330,16 +330,7 @@ const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
       'No listing commissions — straightforward, no-obligation cash offers',
     ],
   },
-  'pompano-beach': {
-    lead: 'Pompano Beach has an older, investor-heavy housing stock along the coast, which means a lot of the properties that come up for sale need real work before they\'d pass a traditional buyer\'s inspection. For landlords sitting on a tired rental or owners of a coastal property that needs more than a fresh coat of paint, a cash sale in Pompano Beach removes the repair requirement and the financing wait entirely.',
-    bullets: [
-      'Cash offers for Pompano Beach homes and rentals — sold exactly as they are today',
-      'Investor and landlord exits in Pompano Beach — sell without a vacancy gap or repair bill',
-      'Coastal and older-stock properties in Pompano Beach that wouldn\'t qualify for buyer financing',
-      'Close in days or weeks, not months — no financing contingency',
-      'No commissions — the offer we make is what you keep',
-    ],
-  },
+
 };
 
 export function buildCityPageProps(citySlug: string): PageTemplateProps | undefined {
