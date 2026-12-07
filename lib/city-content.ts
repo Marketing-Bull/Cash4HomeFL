@@ -28,6 +28,7 @@ export type CityContent = {
 };
 
 const palmBeachMarket = countyMarketFacts('palm-beach');
+const browardMarket = countyMarketFacts('broward');
 
 export const cityContent: Record<string, CityContent> = {
   'west-palm-beach': {
@@ -177,6 +178,153 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
       { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+    ],
+  },
+  'fort-lauderdale': {
+    reviewed: '2026-12-07',
+    lead:
+      'Flood-zone repair limits, an older condo building, a code lien or an estate to settle? We buy Fort Lauderdale houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Flood-zone rules, older condo buildings and code liens slow down a lot of Fort Lauderdale sales. We buy as-is for cash and close on your date.',
+    stats: [],
+    keyFacts: [
+      { value: '$599,000', label: 'Median Fort Lauderdale home sale, 3 months to Oct 2026, up 12% on a year earlier', source: 'Redfin' },
+      { value: '102 days', label: 'Median days on the market in Fort Lauderdale', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens',
+        body: 'Fort Lauderdale reports the money the city claims against a property through its online lien search system, the same report a title company orders before closing. The city\'s code department also handles lien research and payoff requests.',
+        href: 'https://www.fortlauderdale.gov/Government/Departments/Finance/Lien-Search',
+        linkLabel: 'Fort Lauderdale Lien Search',
+      },
+      {
+        title: 'Open permits and code cases',
+        body: 'Anyone can search Fort Lauderdale\'s LauderBuild portal by address, with no account, to see building permits and code cases on a property. Work under a permit that was never closed out can hold up a sale.',
+        href: 'https://www.fortlauderdale.gov/Government/Departments/Development-Services/LauderBuild',
+        linkLabel: 'Fort Lauderdale LauderBuild',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the house on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, and the city\'s 50% rule limits how much can be spent fixing it up.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Fort Lauderdale house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'Flood zones and the 50% rule',
+        paragraphs: [
+          'The City of Fort Lauderdale says many residents live in or near a Special Flood Hazard Area. A buyer using most federally backed mortgages there has to carry flood insurance, which adds to their monthly cost and shrinks what they can offer.',
+          'Repairs are capped too. If the work on a house over any two-year period adds up to 50% or more of the building\'s market value, not counting the land, the city treats it as a substantial improvement and the whole house has to meet the flood rules for new construction. On an older, low-lying house, that can turn a remodel into a far bigger job, and some plans stop at the permit desk.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what you know and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Code liens and the city\'s amnesty program',
+        paragraphs: [
+          'From October 1, 2026 to September 30, 2027, Fort Lauderdale\'s Lien Amnesty program cuts eligible residential code liens by 50%. To qualify, every property you own in the city has to be brought into full compliance first. Repeat and nuisance violations only get 10% off.',
+          'We are glad to buy houses with code liens. If fixing every violation first is not realistic, the lien can be paid from the sale at closing instead.',
+        ],
+      },
+      {
+        heading: 'Inherited houses and probate',
+        paragraphs: [
+          'When a Fort Lauderdale house changes hands, the old owner\'s exemptions come off and the Broward County Property Appraiser values it again as of January 1. Adult children who inherit usually lose the parent\'s 3% cap on assessment increases, so the tax bill can rise. A surviving spouse, a minor child or a dependent who lived in the home may keep it.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price during probate and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'A house in good shape and outside the flood rules will usually do better on the open market, if you can wait the three months or so a Fort Lauderdale listing takes.',
+          'A cash sale fits when a flood-zone repair limit, a lien, a condo assessment or an estate is holding things up, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'My house is in a flood zone. Will that stop you from buying it?',
+        answer:
+          'No. Flood insurance is something lenders require. We pay cash, so the flood zone affects the price, not whether we can buy.',
+      },
+      {
+        question: 'I started renovating and the city says it is a substantial improvement. Can I still sell?',
+        answer:
+          'Yes. We buy the house as it is, partly finished work included. The 50% rule then becomes our problem, not yours.',
+      },
+      {
+        question: 'Should I use the lien amnesty program before I sell?',
+        answer:
+          'It can save money if you can get every property you own in the city into compliance before September 30, 2027. If you cannot, we can buy with the lien in place and pay it from the sale.',
+      },
+      {
+        question: 'My condo building is over 30 years old. Can you still buy my unit?',
+        answer:
+          'Sometimes. It depends on where the milestone inspection and any repair assessment stand. Send us what the association has told you and we will give you a straight answer.',
+      },
+    ],
+    sources: [
+      {
+        label: 'City of Fort Lauderdale: Flood insurance',
+        href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance',
+      },
+      {
+        label: 'City of Fort Lauderdale: Substantial improvement and damage',
+        href: 'https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/permitting-services/substantial_improvement_substantial_damage_affadivits.pdf',
+      },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      {
+        label: 'City of Fort Lauderdale: Lien Amnesty Program',
+        href: 'https://www.fortlauderdale.gov/Government/Departments/Community-Services/Community-Enhancement-and-Compliance/Lien-Amnesty-Program',
+      },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Redfin: Fort Lauderdale housing market', href: 'https://www.redfin.com/city/6173/FL/Fort-Lauderdale/housing-market' },
+      { label: 'City of Fort Lauderdale: Lien Search', href: 'https://www.fortlauderdale.gov/Government/Departments/Finance/Lien-Search' },
+      { label: 'City of Fort Lauderdale: Community Enhancement administrative services (lien research and payoffs)', href: 'https://www.fortlauderdale.gov/Government/Departments/Community-Services/Community-Enhancement-and-Compliance/Administrative-Services' },
+      { label: 'City of Fort Lauderdale: LauderBuild', href: 'https://www.fortlauderdale.gov/Government/Departments/Development-Services/LauderBuild' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
     ],
   },
 };
