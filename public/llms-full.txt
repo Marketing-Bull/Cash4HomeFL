@@ -2,7 +2,7 @@
 
 ## Business
 
-Cash4HomeFL buys residential property for cash in Palm Beach County and Broward County, Florida. Homeowners can request an offer for a home in its current condition. Cash4HomeFL describes itself as a private cash buyer, not a licensed real estate broker.
+Cash4HomeFL buys residential property for cash in Palm Beach, Broward and Martin counties, Florida. Homeowners can request an offer for a home in its current condition. Cash4HomeFL describes itself as a private cash buyer, not a licensed real estate broker.
 
 Website: https://cash4homefl.com
 Phone: (561) 220-9399
@@ -28,6 +28,7 @@ Frequently asked questions: https://cash4homefl.com/faq
 Primary counties:
 - Palm Beach County: https://cash4homefl.com/palm-beach-county
 - Broward County: https://cash4homefl.com/broward-county
+- Martin County: https://cash4homefl.com/martin-county
 
 Examples of city pages:
 - West Palm Beach: https://cash4homefl.com/we-buy-houses/west-palm-beach
@@ -37,7 +38,7 @@ Examples of city pages:
 - Fort Lauderdale: https://cash4homefl.com/we-buy-houses/fort-lauderdale
 - Coral Springs: https://cash4homefl.com/we-buy-houses/coral-springs
 
-The sitemap lists additional city and ZIP-code pages: https://cash4homefl.com/sitemap.xml
+The sitemap lists every public page: https://cash4homefl.com/sitemap.xml
 
 ## Situations described by the website
 
@@ -52,7 +53,6 @@ Rental property: https://cash4homefl.com/we-buy-houses-rental
 ## Other resources
 
 Seller guides: https://cash4homefl.com/blog
-Business-published seller stories: https://cash4homefl.com/reviews
 Privacy policy: https://cash4homefl.com/privacy
 Terms: https://cash4homefl.com/terms
 Concise reference: https://cash4homefl.com/llms.txt

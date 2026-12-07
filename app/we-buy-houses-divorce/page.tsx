@@ -12,5 +12,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function DivorcePage() {
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/we-buy-houses-divorce" />;
 }

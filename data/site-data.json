@@ -422,6 +422,30 @@
           "indexed": false
         }
       ]
+    },
+    {
+      "name": "Martin County",
+      "slug": "martin-county",
+      "priority": 2,
+      "towns": [
+        "Stuart",
+        "Palm City",
+        "Jensen Beach",
+        "Hobe Sound",
+        "Port Salerno",
+        "Indiantown",
+        "Sewall's Point"
+      ],
+      "zips": [
+        "34994",
+        "34996",
+        "34997",
+        "34990",
+        "34957",
+        "33455",
+        "34956"
+      ],
+      "cities": []
     }
   ],
   "zipPages": [

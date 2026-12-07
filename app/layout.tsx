@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import './globals.css';
 import { SiteFrame } from '@/components/SiteFrame';
 import { DeferredAnalytics } from '@/components/DeferredAnalytics';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import { MetaPixel } from '@/components/MetaPixel';
 import Script from 'next/script';
 import { ExitIntentModal } from '@/components/ExitIntentModal';
 import { SITE_URL } from '@/lib/site-url';
@@ -12,15 +14,22 @@ import { BUSINESS_DESCRIPTION, ORG_REF, buildOrganizationSchema } from '@/lib/sc
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Cash4HomeFL — Cash Home Buyers in Palm Beach & Broward',
+    default: 'Cash4HomeFL — Cash Home Buyers in Palm Beach, Broward & Martin',
     template: '%s | Cash4HomeFL',
   },
-  description: 'Cash home buyers for Palm Beach County and Broward County, Florida. We buy houses as-is — no repairs, no fees, no commissions.',
+  description: 'Cash home buyers for Palm Beach, Broward and Martin counties, Florida. We buy houses as-is — no repairs, no fees, no commissions.',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: 'Cash4HomeFL',
     images: [socialImage],
+  },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
   twitter: {
     card: 'summary_large_image',
@@ -62,6 +71,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteFrame>{children}</SiteFrame>
         <ExitIntentModal />
         <DeferredAnalytics />
+        {/* GA4: renders nothing until NEXT_PUBLIC_GA_ID is set, and never for visitors who opted out. */}
+        <GoogleAnalytics />
+        {/* Meta Pixel: same rules as GA4 (env var set, visitor not opted out). */}
+        <MetaPixel />
         {/* lazyOnload: injected after the window load event, once the page is idle, so it can't delay rendering. */}
         <Script
           src="https://analytics.ahrefs.com/analytics.js"

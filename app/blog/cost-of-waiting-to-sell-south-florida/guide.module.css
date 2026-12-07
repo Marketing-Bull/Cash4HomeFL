@@ -1,0 +1,140 @@
+/* Styles scoped to the cost-of-waiting guide. Uses the site's CSS variables only. */
+
+.tableWrap {
+  margin: 1rem 0 0.5rem;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--text);
+  white-space: normal;
+}
+
+.table tbody th { font-weight: 700; }
+.table td { color: var(--muted); }
+.table .highlight { color: var(--text); background: var(--accent-light); font-weight: 700; }
+.table .num { text-align: right; }
+
+.tableNote {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+
+.mathList {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.mathList strong { color: var(--text); }
+
+.calc {
+  margin: 1rem 0 1.5rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+}
+
+.calcGrid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  .calcGrid { grid-template-columns: 1fr 1fr; }
+}
+
+.calcField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.calcField label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.calcField input,
+.calcField select {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.calcField input:focus,
+.calcField select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.calcField small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.calcResult {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .calcResult { grid-template-columns: repeat(4, 1fr); }
+}
+
+.calcResult div {
+  background: var(--accent-light);
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calcResult span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.calcResult strong {
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.calcNote {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0.9rem 0 0;
+}

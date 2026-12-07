@@ -15,7 +15,8 @@ import {
   toLink,
 } from '@/lib/site-data';
 import { allServiceAreas, cityPlace, countyPlace } from '@/lib/schema';
-import { cityContent } from '@/lib/city-content';
+import { cityContent, type CityContent } from '@/lib/city-content';
+import { countyContent } from '@/lib/county-content';
 
 const commonSteps = [
   {
@@ -51,7 +52,7 @@ const commonComparison = [
   {
     label: 'Certainty',
     traditional: 'Buyer financing, inspections, and re-negotiation add risk.',
-    cash: 'Clear offer, direct buyer, fewer moving parts.',
+    cash: 'Clear offer, no lender, fewer moving parts.',
   },
 ];
 
@@ -77,7 +78,7 @@ function buildFaqItems(locationLabel: string): FaqItem[] {
       case 'Are there any fees or commissions?':
         return {
           question,
-          answer: `The goal is to keep the process simple and direct, so you do not deal with a traditional listing commission or a long chain of buyers.`,
+          answer: `No. You do not pay a realtor commission or any fees to us, and we cover the seller's closing costs.`,
         };
       case 'How do you determine the offer?':
         return {
@@ -138,18 +139,18 @@ export function buildHomepageProps(): PageTemplateProps {
   const featuredCities = getTopCities(6).map((city) => city.name);
 
   return {
-    eyebrow: 'Palm Beach County + Broward',
+    eyebrow: 'Palm Beach, Broward + Martin counties',
     title: 'Sell your Florida house for cash',
     lead: 'No repairs. No fees. Close on your timeline.',
-    metaDescription: 'Sell your Florida house for cash in Palm Beach County or Broward. No repairs, no fees, close on your timeline. Request a free, no-obligation offer.',
+    metaDescription: 'Sell your Florida house for cash in Palm Beach, Broward or Martin County. No repairs, no fees, close on your timeline. Get a free, no-obligation offer.',
     steps: commonSteps,
-    bullets: buildCoreMoneyBulletList(),
+    // No `bullets` here: the seller benefits band already covers them near the top.
     comparison: commonComparison,
     areas: buildAreaPillsFromList([...featuredCities, ...counties], 10),
     nearbyLinks: [
       toLink('We Buy Houses', '/we-buy-houses'),
       toLink('Sell My House Fast', '/sell-my-house-fast'),
-      ...getCountyLinks(2),
+      ...getCountyLinks(3),
       ...getFeaturedCityLinks(4),
       toLink('FAQ', '/faq'),
       toLink('Contact', '/contact'),
@@ -157,8 +158,8 @@ export function buildHomepageProps(): PageTemplateProps {
     faq: buildFaqItems('South Florida'),
     service: {
       path: '/',
-      name: 'Sell your house for cash in Palm Beach County and Broward',
-      description: 'Cash offers for houses in Palm Beach County and Broward County, Florida, bought as-is with no repairs, fees or commissions.',
+      name: 'Sell your house for cash in Palm Beach, Broward and Martin counties',
+      description: 'Cash offers for houses in Palm Beach, Broward and Martin counties, Florida, bought as-is with no repairs, fees or commissions.',
       areaServed: allServiceAreas(),
     },
     finalCtaTitle: 'Get your South Florida cash offer today',
@@ -172,13 +173,13 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
   const title = kind === 'we-buy-houses' ? 'We Buy Houses in Florida for Cash' : 'Sell My House Fast in Florida';
   const lead =
     kind === 'we-buy-houses'
-      ? 'Serving Palm Beach County, Broward, and the surrounding South Florida market with simple as-is cash offers.'
+      ? 'Serving Palm Beach County, Broward and Martin County with simple as-is cash offers.'
       : 'Need speed and certainty? Sell your Florida house for cash without repairs, commissions, or showings.';
 
   const metaDescription =
     kind === 'we-buy-houses'
-      ? 'We buy houses for cash across Palm Beach County and Broward, Florida. Sell as-is with no repairs, fees or commissions. Browse the cities we serve.'
-      : 'Need to sell your Florida house fast? Get a no-obligation cash offer in Palm Beach County or Broward. No repairs, no commissions. Find your city.';
+      ? 'We buy houses for cash across Palm Beach, Broward and Martin counties, Florida. Sell as-is with no repairs, fees or commissions. See where we buy.'
+      : 'Need to sell your Florida house fast? Get a no-obligation cash offer in Palm Beach, Broward or Martin County. No repairs, no commissions.';
 
   return {
     eyebrow: 'Florida service area',
@@ -198,6 +199,7 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
     nearbyLinks: [
       toLink('Palm Beach County', '/palm-beach-county'),
       toLink('Broward County', '/broward-county'),
+      toLink('Martin County', '/martin-county'),
       ...getFeaturedCityLinks(5),
       toLink('FAQ', '/faq'),
     ],
@@ -206,12 +208,18 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
         ? {
             eyebrow: 'Areas we serve',
             title: 'We buy houses in these South Florida cities',
-            links: getAllCities().map((city) => toLink(city.name, `/we-buy-houses/${city.slug}`)),
+            links: [
+              ...getAllCities().map((city) => toLink(city.name, `/we-buy-houses/${city.slug}`)),
+              toLink('Stuart & Martin County', '/martin-county'),
+            ],
           }
         : {
             eyebrow: 'Areas we serve',
             title: 'Sell my house fast in these South Florida cities',
-            links: getAllCities().map((city) => toLink(city.name, `/we-buy-houses/${city.slug}`)),
+            links: [
+              ...getAllCities().map((city) => toLink(city.name, `/we-buy-houses/${city.slug}`)),
+              toLink('Stuart & Martin County', '/martin-county'),
+            ],
           },
     faq: buildFaqItems('Florida'),
     service: {
@@ -227,49 +235,75 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
   };
 }
 
+/** Props that only rewritten local pages carry: a lean layout plus the checklist, numbers and dates. */
+function localExtras(local: CityContent | undefined, placeName: string): Partial<PageTemplateProps> {
+  if (!local) return {};
+  return {
+    compact: true,
+    placeName,
+    checklist: local.checklist,
+    keyFacts: local.keyFacts,
+    keyFactsNote: local.keyFactsNote,
+    dates: local.dates,
+    datesTitle: local.datesTitle,
+  };
+}
+
 export function buildCountyPageProps(countySlug: string): PageTemplateProps | undefined {
   const county = getCountyBySlug(countySlug);
   if (!county) return undefined;
 
+  const local = countyContent[countySlug];
   const cities = getCountyCities(countySlug, 6);
-  const cityNames = cities.map((city) => city.name);
-  const zipNames = cities.flatMap((city) => city.zips).slice(0, 8);
+  const towns = county.towns ?? [];
+  const placeNames = cities.length ? cities.map((city) => city.name) : towns;
+  const zipNames = (cities.length ? cities.flatMap((city) => city.zips) : county.zips ?? []).slice(0, 8);
+  const otherCounties = getAllCounties()
+    .filter((entry) => entry.slug !== county.slug)
+    .map((entry) => toLink(entry.name, `/${entry.slug}`));
 
   return {
+    disclaimerTopic: 'liens, probate, permits and other Florida rules',
     eyebrow: county.name,
-    title: `We Buy Houses in ${county.name}`,
-    lead: `Sell your ${county.name} house as-is for cash. We help homeowners move fast without repairs, commissions, or the usual listing stress.`,
+    title: `We Buy Houses in ${county.name}${local ? ', Florida' : ''}`,
+    metaTitle: local?.metaTitle,
+    lead:
+      local?.lead ??
+      `Sell your ${county.name} house as-is for cash. We help homeowners move fast without repairs, commissions, or the usual listing stress.`,
+    metaDescription: local?.metaDescription,
     trust: [county.name, 'As-is sales', 'No fees', 'Fast closings'],
-    stats: [
-      { label: 'Cities covered', value: cityNames.join(' • ') },
+    stats: local?.stats ?? [
+      { label: 'Cities covered', value: placeNames.join(' • ') },
       { label: 'Sample zip codes', value: zipNames.join(' • ') },
       { label: 'Best fit', value: 'Homes, condos, rentals, inherited property, and distressed situations' },
     ],
+    localSections: local?.sections,
+    sources: local?.sources,
+    ...localExtras(local, county.name),
     steps: commonSteps,
     bullets: buildCoreMoneyBulletList(),
     comparison: commonComparison,
-    areas: buildAreaPillsFromList(cityNames.length ? cityNames : [county.name]),
+    areas: buildAreaPillsFromList(placeNames.length ? placeNames : [county.name]),
     nearbyLinks: [
       ...getCountyCityLinks(countySlug, county.cities.length),
+      ...otherCounties,
       toLink('Home', '/'),
       toLink('FAQ', '/faq'),
       toLink('Contact', '/contact'),
     ],
-    faq: buildFaqItems(county.name),
+    // Rewritten counties carry only their own questions; the generic ones live on /faq.
+    faq: local?.faq ?? buildFaqItems(county.name),
     service: {
       path: `/${county.slug}`,
       name: `We buy houses for cash in ${county.name}`,
       description: `Cash offers for houses in ${county.name}, Florida, bought as-is with no repairs, fees or commissions.`,
-      areaServed: countyPlace(county.name),
+      areaServed: allServiceAreas().find((area) => area.name === `${county.name}, Florida`) ?? countyPlace(county.name),
     },
     finalCtaTitle: `Request a ${county.name} cash offer`,
     finalCtaLead: `Start with the address and we will take it from there.`,
     ctaLabel: 'Request Offer',
     contactHref: '/contact',
-    breadcrumbs: [
-      toLink('Home', '/'),
-      toLink(county.name, county.slug === 'palm-beach-county' ? '/palm-beach-county' : '/broward-county'),
-    ],
+    breadcrumbs: [toLink('Home', '/'), toLink(county.name, `/${county.slug}`)],
   };
 }
 
@@ -357,6 +391,7 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
   const local = cityContent[citySlug];
 
   return {
+    disclaimerTopic: 'liens, probate, permits and other Florida rules',
     eyebrow: city.countyName,
     title: `We Buy Houses in ${city.name}, Florida`,
     lead: local?.lead ?? copyOverride?.lead ?? `Sell your ${city.name} house as-is for cash. We buy inherited homes, rentals, condos, and properties that need work.`,
@@ -372,6 +407,7 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
     ],
     localSections: local?.sections,
     sources: local?.sources,
+    ...localExtras(local, city.name),
     steps: commonSteps,
     bullets: copyOverride?.bullets ?? buildCoreMoneyBulletList(),
     comparison: commonComparison,
@@ -407,6 +443,16 @@ const situationMetaTitles: Record<string, string> = {
   rental: 'Sell a Tenant-Occupied House for Cash in Florida',
 };
 
+const situationDisclaimerTopics: Record<string, string> = {
+  foreclosure: 'foreclosure and Florida law',
+  probate: 'probate, inherited property and Florida law',
+  divorce: 'divorce, property division and Florida law',
+  damaged: 'damaged property, permits and Florida law',
+  liens: 'liens, debt, title and Florida law',
+  rental: 'tenants, leases and Florida law',
+  'as-is': 'as-is sales, disclosures and Florida law',
+};
+
 export function buildSituationPageProps(slug: string): PageTemplateProps | undefined {
   const situation = getSituationBySlug(slug);
   if (!situation) return undefined;
@@ -416,7 +462,7 @@ export function buildSituationPageProps(slug: string): PageTemplateProps | undef
     probate: ['Coordinate with heirs and title work', 'Simplify an inherited property sale', 'Close when the estate is ready'],
     divorce: ['Reduce pressure during a life transition', 'Choose a timeline that fits both sides', 'Sell without a listing ordeal'],
     damaged: ['Fire, mold, code issues, or storm damage', 'Sell as-is without repair spending', 'Avoid managing contractors and showings'],
-    liens: ['Tax liens, debt, or title complications', 'Review the property with a direct buyer', 'Work through the situation calmly'],
+    liens: ['Tax liens, debt, or title complications', 'Get a cash offer on the property', 'Work through the situation calmly'],
     rental: ['Problem tenants or vacant rentals', 'Less stress for landlords', 'Review the property without a full listing process'],
     'as-is': ['Skip repairs and cleanouts', 'Skip staging and open houses', 'Get a direct cash review'],
   };
@@ -425,12 +471,14 @@ export function buildSituationPageProps(slug: string): PageTemplateProps | undef
   const relatedLinks = [
     toLink('Palm Beach County', '/palm-beach-county'),
     toLink('Broward County', '/broward-county'),
+    toLink('Martin County', '/martin-county'),
     ...getFeaturedCityLinks(4),
     toLink('FAQ', '/faq'),
     toLink('Contact', '/contact'),
   ];
 
   return {
+    disclaimerTopic: situationDisclaimerTopics[slug] ?? 'Florida law',
     eyebrow: 'Seller situation',
     title: `Sell Your House for Cash When Facing ${situation.title}`,
     metaTitle: situationMetaTitles[slug],
@@ -440,18 +488,18 @@ export function buildSituationPageProps(slug: string): PageTemplateProps | undef
     stats: [
       { label: 'Common fit', value: situation.title },
       { label: 'Best for', value: 'Sellers who need speed, certainty, or less hassle' },
-      { label: 'Service area', value: 'Palm Beach County and Broward' },
+      { label: 'Service area', value: 'Palm Beach, Broward and Martin counties' },
     ],
     steps: commonSteps,
     bullets: bulletList,
     comparison: commonComparison,
-    areas: buildAreaPillsFromList(['Palm Beach County', 'Broward County', 'West Palm Beach', 'Fort Lauderdale', 'Boca Raton', 'Hollywood'], 8),
+    areas: buildAreaPillsFromList(['Palm Beach County', 'Broward County', 'Martin County', 'West Palm Beach', 'Fort Lauderdale', 'Boca Raton', 'Stuart', 'Hollywood'], 8),
     nearbyLinks: relatedLinks,
     faq: buildFaqItems(sentenceCase(situation.title)),
     service: {
       path: `/we-buy-houses-${slug}`,
       name: `Cash home buying for ${situation.title.toLowerCase()} situations`,
-      description: `No-obligation cash offers for South Florida houses in ${situation.title.toLowerCase()} situations, bought as-is in Palm Beach County and Broward.`,
+      description: `No-obligation cash offers for South Florida houses in ${situation.title.toLowerCase()} situations, bought as-is in Palm Beach, Broward and Martin counties.`,
       areaServed: allServiceAreas(),
     },
     finalCtaTitle: `Request a cash offer for your ${situation.title.toLowerCase()} property`,
@@ -466,22 +514,22 @@ export function buildFaqPageProps(): PageTemplateProps {
     eyebrow: 'FAQ',
     title: 'Frequently Asked Questions',
     lead: 'Answers to the most common seller questions about cash offers in South Florida.',
-    metaDescription: 'Answers to common seller questions about cash offers in Palm Beach County and Broward: closing time, repairs, fees, probate, tenants and more.',
+    metaDescription: 'Answers to common seller questions about cash offers in Palm Beach, Broward and Martin counties: closing time, repairs, fees, probate and tenants.',
     trust: ['South Florida sellers', 'No repairs', 'No commissions', 'Fast closings'],
     stats: [
-      { label: 'Primary focus', value: 'Palm Beach County + Broward' },
+      { label: 'Primary focus', value: 'Palm Beach, Broward + Martin' },
       { label: 'Best for', value: 'Homeowners, heirs, landlords, and distressed sellers' },
       { label: 'Next step', value: 'Request a property review and compare options' },
     ],
     steps: commonSteps,
     bullets: buildCoreMoneyBulletList(),
     comparison: commonComparison,
-    areas: ['Palm Beach County', 'Broward County', 'Florida'],
+    areas: ['Palm Beach County', 'Broward County', 'Martin County', 'Florida'],
     nearbyLinks: [
       toLink('Home', '/'),
       toLink('We Buy Houses', '/we-buy-houses'),
       toLink('Sell My House Fast', '/sell-my-house-fast'),
-      ...getCountyLinks(2),
+      ...getCountyLinks(3),
       toLink('Contact', '/contact'),
     ],
     faq: buildFaqItems('South Florida'),
@@ -501,21 +549,22 @@ export function buildContactPageProps(searchParams?: Record<string, string | str
     eyebrow: 'Contact',
     title: 'Send Your Property Details',
     lead: 'Use the form below or call/text if that is faster. We will review the property and get back to you.',
-    metaDescription: 'Send your property details to Cash4HomeFL for a free, no-obligation cash offer in Palm Beach County or Broward. No repairs, no fees. Call or text.',
+    metaDescription: 'Send your property details to Cash4HomeFL for a free, no-obligation cash offer in Palm Beach, Broward or Martin County. No repairs, no fees. Call or text.',
     trust: ['Call or text', 'South Florida', 'No obligation'],
     stats: [
       { label: 'Phone', value: '(561) 220-9399' },
       { label: 'Email', value: 'hello@cash4homefl.com' },
-      { label: 'Coverage', value: 'Palm Beach County and Broward' },
+      { label: 'Coverage', value: 'Palm Beach, Broward and Martin counties' },
     ],
     steps: commonSteps,
     bullets: ['Call if you prefer', 'Text if that is easier', 'Use the form for quick details'],
-    areas: ['Palm Beach County', 'Broward County'],
+    areas: ['Palm Beach County', 'Broward County', 'Martin County'],
     nearbyLinks: [
       toLink('Home', '/'),
       toLink('FAQ', '/faq'),
       toLink('Palm Beach County', '/palm-beach-county'),
       toLink('Broward County', '/broward-county'),
+      toLink('Martin County', '/martin-county'),
     ],
     faq: buildFaqItems('South Florida'),
     finalCtaTitle: 'Ready when you are',
@@ -533,7 +582,7 @@ export function buildContactPageProps(searchParams?: Record<string, string | str
 export function buildAboutArticle(): ArticleTemplateProps {
   return {
     eyebrow: 'About',
-    title: 'A local cash buyer for Palm Beach County and Broward',
+    title: 'A local cash buyer for Palm Beach, Broward and Martin counties',
     description:
       'cash4homefl.com is built for homeowners who need a straightforward as-is sale instead of a traditional listing process.',
     paragraphs: [
@@ -541,57 +590,13 @@ export function buildAboutArticle(): ArticleTemplateProps {
       'The goal is to keep the message direct, the pages local, and the conversion path obvious: address first, then a no-obligation review.',
       'Use the city, zip, and situation pages to match seller intent as closely as possible and keep the content focused on one problem per page.',
     ],
-    bullets: ['Palm Beach County focus', 'Broward focus', 'As-is sales', 'Fast offers'],
+    bullets: ['Palm Beach County focus', 'Broward focus', 'Martin County focus', 'As-is sales', 'Fast offers'],
     relatedLinks: [
       toLink('Home', '/'),
       toLink('FAQ', '/faq'),
       toLink('Contact', '/contact'),
     ],
     ctaLabel: 'Request Offer',
-    ctaHref: '/contact',
-  };
-}
-
-export function buildPrivacyArticle(): ArticleTemplateProps {
-  return {
-    eyebrow: 'Legal',
-    title: 'Privacy policy scaffold',
-    description: 'Replace this scaffold with attorney-reviewed privacy policy copy before launch.',
-    metaDescription: 'How Cash4HomeFL collects, uses and protects the information you share when requesting a cash offer for your Palm Beach County or Broward home.',
-    paragraphs: [
-      'This page should explain what information is collected from the contact form, how it is used, and how a homeowner can request removal or updates.',
-      'The final privacy policy should be reviewed by counsel and aligned with any CRM, email, or analytics tools you later add.',
-      'For the scaffold, keep the page live but do not treat it as final legal advice or a complete policy.',
-    ],
-    bullets: ['Data collection notice', 'Contact form usage', 'Analytics disclosure', 'Removal request instructions'],
-    relatedLinks: [
-      toLink('Home', '/'),
-      toLink('Contact', '/contact'),
-      toLink('Terms', '/terms'),
-    ],
-    ctaLabel: 'Contact Us',
-    ctaHref: '/contact',
-  };
-}
-
-export function buildTermsArticle(): ArticleTemplateProps {
-  return {
-    eyebrow: 'Legal',
-    title: 'Terms of service scaffold',
-    description: 'Replace this scaffold with final terms after legal review.',
-    metaDescription: 'Terms of service for cash4homefl.com, covering use of the site, cash offer requests and contact forms for Palm Beach County and Broward sellers.',
-    paragraphs: [
-      'The terms page should set the basic rules for using the site, requesting an offer, and interacting with the forms or pages.',
-      'Any final version should be reviewed with counsel so the language reflects the actual business, data handling, and contact flow.',
-      'For now, this scaffold gives the site a complete route structure without pretending to be a final legal document.',
-    ],
-    bullets: ['Site usage rules', 'Contact expectations', 'Limitation of liability', 'Legal review required'],
-    relatedLinks: [
-      toLink('Home', '/'),
-      toLink('Contact', '/contact'),
-      toLink('Privacy', '/privacy'),
-    ],
-    ctaLabel: 'Contact Us',
     ctaHref: '/contact',
   };
 }
@@ -606,7 +611,7 @@ export const blogPosts: BlogPost[] = [
     eyebrow: 'Blog',
     title: 'Selling a House As-Is in Florida',
     description: 'How an as-is sale works, what buyers evaluate, and when a cash offer is a better fit.',
-    metaDescription: "Selling a house as-is in Florida? See how it works, what cash buyers evaluate, and when a no-repair cash offer in Palm Beach or Broward makes sense.",
+    metaDescription: "Selling a house as-is in Florida? See how it works, what cash buyers evaluate, and when a no-repair cash offer in Palm Beach, Broward or Martin makes sense.",
     paragraphs: [
       'An as-is sale removes the repair project from the equation. That matters when the house needs too much work, the timeline is tight, or the seller does not want to manage contractors.',
       'Cash buyers typically look at condition, location, title, and resale math, then make an offer without requiring the property to be polished first.',
@@ -622,10 +627,10 @@ export const blogPosts: BlogPost[] = [
     eyebrow: 'Blog',
     title: 'Cash Buyer vs Realtor in Florida',
     description: 'A simple way to compare speed, certainty, fees, and repairs when deciding how to sell.',
-    metaDescription: "Cash buyer or realtor in Florida? Compare speed, certainty, fees and repairs to decide the best way to sell your Palm Beach or Broward home.",
+    metaDescription: "Cash buyer or realtor in Florida? Compare speed, certainty, fees and repairs to decide the best way to sell your Palm Beach, Broward or Martin home.",
     paragraphs: [
       'A traditional listing can work well when the home is polished and the seller wants market exposure. A cash sale is usually about speed and simplicity.',
-      'If repairs, holding costs, vacancy, or tenant issues are part of the picture, a direct buyer can sometimes be the better business decision even if the headline price is lower.',
+      'If repairs, holding costs, vacancy, or tenant issues are part of the picture, a cash sale can sometimes be the better business decision even if the headline price is lower.',
       'The real question is not which method sounds best in theory — it is which method best matches the seller’s situation and timeline.',
     ],
     bullets: ['Speed', 'Certainty', 'Fees', 'Repair burden'],
@@ -638,10 +643,10 @@ export const blogPosts: BlogPost[] = [
     eyebrow: 'Blog',
     title: 'How Inherited House Sales Work',
     description: 'What to expect when you are handling an inherited or probate-related property sale.',
-    metaDescription: "Selling an inherited house in Florida? Learn how probate, heirs and title affect the sale, and how a cash buyer can close in Palm Beach or Broward.",
+    metaDescription: "Selling an inherited house in Florida? Learn how probate, heirs and title affect the sale, and how a cash buyer can close in Palm Beach, Broward or Martin.",
     paragraphs: [
       'Inherited properties often come with emotional context, multiple decision-makers, and title work that has to be handled carefully.',
-      'A direct cash buyer can be useful when the heirs want to simplify the sale, avoid repairs, or move the property on a faster timeline.',
+      'A cash buyer can be useful when the heirs want to simplify the sale, avoid repairs, or move the property on a faster timeline.',
       'The best process is usually the one that reduces friction for the family and keeps the paperwork manageable.',
     ],
     bullets: ['Multiple heirs', 'Probate readiness', 'Title cleanup', 'As-is sale'],
@@ -686,7 +691,7 @@ export const blogPosts: BlogPost[] = [
     eyebrow: 'Blog',
     title: 'Selling a House with Tenants in Florida',
     description: 'What landlords should think through when a rental property needs to be sold fast.',
-    metaDescription: "Selling a tenant-occupied house in Florida? See how landlords in Palm Beach and Broward can sell fast to a cash buyer, with no showings and no repairs.",
+    metaDescription: "Selling a tenant-occupied house in Florida? See how landlords in Palm Beach, Broward and Martin can sell fast to a cash buyer, with no showings and no repairs.",
     paragraphs: [
       'Tenant-occupied homes can be harder to show, harder to stage, and harder to move through the traditional process.',
       'A cash buyer may be a better fit if the landlord wants to avoid showings, reduce vacancy, or move past a difficult occupancy situation.',
@@ -702,10 +707,10 @@ export const blogPosts: BlogPost[] = [
     eyebrow: 'Blog',
     title: 'Selling a Condo Fast in South Florida',
     description: 'Why condo sales can be different and when a direct offer makes sense.',
-    metaDescription: "How to sell a condo fast in South Florida: HOA rules, paperwork and timelines, and when a cash offer in Palm Beach or Broward is the simpler route.",
+    metaDescription: "How to sell a condo fast in South Florida: HOA rules, paperwork and timelines, and when a cash offer in Palm Beach, Broward or Martin is the simpler route.",
     paragraphs: [
       'Condos often come with HOA rules, fees, and more paperwork than a simple single-family sale.',
-      'If the condo needs work, has rental issues, or needs to move quickly, a direct buyer can simplify the process and keep things moving.',
+      'If the condo needs work, has rental issues, or needs to move quickly, a cash buyer can simplify the process and keep things moving.',
       'In South Florida, condo sellers often value speed, certainty, and fewer showings just as much as headline price.',
     ],
     bullets: ['HOA considerations', 'Fewer showings', 'As-is potential', 'Quick timeline'],
@@ -718,10 +723,10 @@ export const blogPosts: BlogPost[] = [
     eyebrow: 'Blog',
     title: 'Selling a House After Divorce in Florida',
     description: 'A simple framework for reducing friction during a major life transition.',
-    metaDescription: "Need to sell a house after divorce in Florida? See how a fast cash sale in Palm Beach or Broward can cut stress, delays and showings for both sides.",
+    metaDescription: "Need to sell a house after divorce in Florida? See how a fast cash sale in Palm Beach, Broward or Martin can cut stress, delays and showings for both sides.",
     paragraphs: [
       'Divorce creates a need for clarity. A property sale can become a source of additional stress if the process is slow, public, or complicated.',
-      'A direct buyer can help reduce the number of decisions, shorten the timeline, and keep the sale focused on resolution rather than process.',
+      'A cash sale can help reduce the number of decisions, shorten the timeline, and keep the sale focused on resolution rather than process.',
       'When speed and simplicity matter, the best sale is often the one that gets both sides to the finish line with less friction.',
     ],
     bullets: ['Reduce pressure', 'Choose timeline', 'Simplify decision-making', 'Fewer surprises'],
@@ -746,6 +751,29 @@ export const blogPosts: BlogPost[] = [
     ctaHref: '/contact',
   },
 ];
+
+/**
+ * Guides that have their own route under /blog (richer layout than ArticleTemplate).
+ * Listed with the blog posts on /blog and in the sitemap.
+ */
+export const auctionGuide = {
+  slug: 'sell-house-at-auction-florida',
+  title: 'Selling a House at Auction in Florida',
+  description: 'How a home auction works, what it costs and how long it takes, compared with a cash offer and a regular listing.',
+  metaDescription:
+    "Thinking of selling your Florida house at auction? See how home auctions work, buyer's premiums and fees, the 60 to 90 day timeline, and how it compares with a cash offer.",
+};
+
+export const holdingCostGuide = {
+  slug: 'cost-of-waiting-to-sell-south-florida',
+  title: 'How Long It Takes to Sell a House in South Florida, and What Waiting Costs',
+  description:
+    'Sales volume, days to closing and the cost of holding a house in Palm Beach, Broward, Martin and St. Lucie counties, next to a cash close.',
+  metaDescription:
+    'October 2026 data: how many homes sold, how many days it took to close, and what taxes, insurance and HOA fees cost while you wait in Palm Beach, Broward, Martin and St. Lucie counties.',
+};
+
+export const customGuides: Array<{ slug: string; title: string; description: string }> = [holdingCostGuide, auctionGuide];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);

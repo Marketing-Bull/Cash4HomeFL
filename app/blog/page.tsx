@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { buildBlogIndexProps } from '@/lib/page-content';
+import { buildBlogIndexProps, customGuides } from '@/lib/page-content';
 import { buildPageMetadata } from '@/lib/seo';
 
 const page = buildBlogIndexProps();
@@ -21,6 +21,16 @@ export default function BlogIndexPage() {
           <p className="lead">{page.lead}</p>
 
           <div className="link-grid article-links">
+            {customGuides.map((guide) => (
+              <Link className="card card--link" href={`/blog/${guide.slug}`} key={guide.slug}>
+                <span>
+                  <strong>{guide.title}</strong>
+                  <br />
+                  <span className="muted">{guide.description}</span>
+                </span>
+                <span className="card__arrow">→</span>
+              </Link>
+            ))}
             {page.posts.map((post) => (
               <Link className="card card--link" href={`/blog/${post.slug}`} key={post.slug}>
                 <span>

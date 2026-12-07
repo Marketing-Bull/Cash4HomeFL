@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/contact',
   title: 'Contact Cash4HomeFL | Request a Cash Offer',
   description:
-    'Send your property details to Cash4HomeFL for a free, no-obligation cash offer in Palm Beach County or Broward. No repairs, no fees. Call or text.',
+    'Send your property details to Cash4HomeFL for a free, no-obligation cash offer in Palm Beach, Broward or Martin County. No repairs, no fees. Call or text.',
   absoluteTitle: true,
 });
 
@@ -17,5 +17,5 @@ export default function ContactPage({
   searchParams: Record<string, string | string[] | undefined>;
 }) {
   const page = buildContactPageProps(searchParams);
-  return <PageTemplate {...page} />;
+  return <PageTemplate {...page} imagePath="/contact" />;
 }

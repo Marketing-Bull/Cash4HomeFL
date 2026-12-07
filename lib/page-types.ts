@@ -35,7 +35,32 @@ export type LocalSection = {
   paragraphs: string[];
 };
 
+/** One thing an owner can check before selling, with the official office that answers it. */
+export type ChecklistItem = {
+  title: string;
+  body: string;
+  href: string;
+  linkLabel: string;
+};
+
+/** A sourced number shown in the "by the numbers" block of a local page. */
+export type KeyFact = {
+  value: string;
+  label: string;
+  source: string;
+};
+
+/** A dated step on an owner's calendar (taxes, sales), shown as a short timeline. */
+export type DateItem = {
+  when: string;
+  what: string;
+};
+
 export type PageTemplateProps = {
+  /** When set, shows an "information only" disclaimer about this topic (laws, auctions, licenses). */
+  disclaimerTopic?: string;
+  /** Site path used to pick this page's photos (lib/page-images.ts). */
+  imagePath?: string;
   eyebrow?: string;
   title: string;
   lead: string;
@@ -57,6 +82,20 @@ export type PageTemplateProps = {
   localSections?: LocalSection[];
   /** Public sources the local sections rely on, listed under them. */
   sources?: LinkItem[];
+  /**
+   * Rewritten local pages: a lean hero (heading, one promise, the form) and only the sections
+   * that carry local information. Generic blocks (trust bar, stat cards in the hero, bullets,
+   * comparison, area pills, social-proof split) are left out.
+   */
+  compact?: boolean;
+  /** Place name used in local headings ("Broward County", "West Palm Beach"). */
+  placeName?: string;
+  checklist?: ChecklistItem[];
+  keyFacts?: KeyFact[];
+  /** Short note under the key facts (how a number was worked out). */
+  keyFactsNote?: string;
+  dates?: DateItem[];
+  datesTitle?: string;
   ctaLabel?: string;
   finalCtaTitle?: string;
   finalCtaLead?: string;
@@ -75,6 +114,8 @@ export type PageTemplateProps = {
 };
 
 export type ArticleTemplateProps = {
+  /** When set, shows an "information only" disclaimer about this topic. */
+  disclaimerTopic?: string;
   eyebrow?: string;
   title: string;
   description: string;
