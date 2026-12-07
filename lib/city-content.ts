@@ -327,4 +327,132 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
     ],
   },
+  'boca-raton': {
+    reviewed: '2026-12-07',
+    lead:
+      'An older condo, a lien search that turned something up, or an estate to settle? We buy Boca Raton houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Boca Raton? See which city searches a title company orders, condo inspection rules and local sale times, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$806,000', label: 'Median Boca Raton home sale, 3 months to Oct 2026, up 6.1% on a year earlier', source: 'Redfin' },
+      { value: '72 days', label: 'Median days on the market in Boca Raton, down from 87 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the Property Control Number the city\'s searches ask for.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'City bills, assessments and liens',
+        body: 'Boca Raton searches its records for unpaid city bills, special assessments and pending or certified liens for $150 per parcel, with no rush service. The request goes in on company letterhead with the projected closing date.',
+        href: 'https://www.myboca.us/DocumentCenter/View/38628/Financial-Services-Lien-Search-PDF',
+        linkLabel: 'Boca Raton lien search request',
+      },
+      {
+        title: 'Open permits and code violations',
+        body: 'The lien search does not cover permits. A separate city search for code violations and open or expired building permits costs $200 per location, and requests are handled in the order they are paid.',
+        href: 'https://www.myboca.us/1570/Building-Permit-Code-Violation-Search-In',
+        linkLabel: 'Boca Raton permit and code violation search',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Boca Raton home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'Two city searches before a Boca Raton closing',
+        paragraphs: [
+          'Before a sale closes, the title company usually orders two separate searches from the city. One looks for unpaid city bills, special assessments and liens. The other looks for code violations and open or expired building permits. The city says plainly that the lien search does not review permits, so a clean lien search alone does not mean the house is clear.',
+          'An old permit nobody closed out, often for a roof, windows or an addition, can push a closing back while it is finished or closed. When you sell to us, an open permit usually changes our price, not whether we can buy.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'Boca Raton homes are selling faster than a year ago. If yours is in good shape, the searches come back clean and you can wait two to three months, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when an open permit, a lien, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'The lien search came back clean. Does that mean there are no open permits?',
+        answer:
+          'No. Boca Raton\'s lien search does not review permits. Open or expired permits and code violations come from a separate city search.',
+      },
+      {
+        question: 'There is an open permit from years ago on my house. Can I still sell to you?',
+        answer:
+          'Usually, yes. We buy with the permit open. Whoever owns the house next has to close it out, so it affects the price, not whether we can buy.',
+      },
+      {
+        question: 'My condo building is over 30 years old. Can you still buy my unit?',
+        answer:
+          'Sometimes. It depends on where the milestone inspection and any repair assessment stand. Send us what the association has told you and we will give you a straight answer.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Boca Raton: Financial Services lien search', href: 'https://www.myboca.us/DocumentCenter/View/38628/Financial-Services-Lien-Search-PDF' },
+      { label: 'City of Boca Raton: Building permit and code violation search', href: 'https://www.myboca.us/1570/Building-Permit-Code-Violation-Search-In' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Redfin: Boca Raton housing market', href: 'https://www.redfin.com/city/1903/FL/Boca-Raton/housing-market' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
 };

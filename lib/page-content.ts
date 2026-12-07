@@ -309,16 +309,6 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
 
 // City-specific copy overrides for top cities — unique, non-generic content
 const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
-  'boca-raton': {
-    lead: 'Boca Raton attracts buyers looking for South Florida at its most refined — but sellers know the other side of that market. When a property doesn\'t fit the profile, it can sit for months. Whether it\'s a house inherited from a parent, a condo that\'s outlived its appeal, or a second home that\'s become a liability, a traditional listing in Boca Raton is often where it stalls. Cash buyers cut through the HOA rules and seasonality that scare off financed buyers, closing on a timeline that actually works for sellers.',
-    bullets: [
-      'Cash offers for Boca Raton properties in Boca Del Mar, Mizner Park, West Boca, and Royal Palm Yacht',
-      'Sell inherited real estate in Boca Raton without months of traditional listing',
-      'Boca Raton condos and townhomes can sell to cash buyers without the HOA financing hurdles',
-      'Downsizers in Boca Raton can close fast without making repairs to a home they\'re leaving',
-      'No listing commissions — what we offer is what you keep',
-    ],
-  },
   'delray-beach': {
     lead: 'Delray Beach has always had a reputation for getting attention — the arts scene, the dining on Atlantic Avenue, the quiet neighborhoods a few blocks off the beach. But properties that don\'t fit the lifestyle profile of a typical Delray buyer can linger for months. A home that needs work in Lake Ida, an inherited property that\'s been sitting unused, or a condo that\'s outlived its appeal — these are the situations that drive sellers to the cash market. Delray Beach cash sales close in weeks, not months, and without the listing process.',
     bullets: [
