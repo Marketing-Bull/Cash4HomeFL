@@ -311,16 +311,7 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
 const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
 
 
-  'jupiter': {
-    lead: 'Jupiter\'s higher-end market means most listings move on the strength of condition and presentation — which leaves a gap for owners handling an inherited home, a downsizing move, or a property that simply needs more work than they want to put into it before selling. A cash sale in Jupiter closes on the seller\'s timeline instead of waiting for a financed buyer to clear underwriting on a home that isn\'t market-ready.',
-    bullets: [
-      'Cash offers for Jupiter homes and condos — no repairs or staging required',
-      'Inherited property in Jupiter? We work directly with the estate to close quickly',
-      'Downsizing in Jupiter — sell as-is and skip the pre-sale renovation list',
-      'Fast, direct closings with no financing contingency to fall through',
-      'No listing commissions — straightforward, no-obligation cash offers',
-    ],
-  },
+
 
 };
 

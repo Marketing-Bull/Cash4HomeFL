@@ -1505,4 +1505,141 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
     ],
   },
+  jupiter: {
+    reviewed: '2026-12-07',
+    lead:
+      'A code lien, a water or sewer bill, a house that needs work, or an estate to settle? We buy Jupiter houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Jupiter? See what the town\'s free lien search covers, where water and sewer liens are checked, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$652,000', label: 'Median Jupiter home sale, 3 months to Oct 2026, up 6.9% on a year earlier', source: 'Redfin' },
+      { value: '58 days', label: 'Median days on the market in Jupiter, down from 84 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'Code violations and code liens',
+        body: 'The Town of Jupiter runs code violation and lien searches through JupConnect. There is currently no fee, and the town asks you to allow 5 to 7 business days for an answer.',
+        href: 'https://www.jupiter.fl.us/1934/Instructions-for-Code-Violation-Lien-Sea',
+        linkLabel: 'Jupiter code violation and lien search',
+      },
+      {
+        title: 'Water and sewer liens',
+        body: 'The code search does not cover these. Water liens are checked with Jupiter Utilities, and sewer liens with the Loxahatchee River District, which is a separate agency. Open permits are a third call, to the town\'s Building Department.',
+        href: 'https://www.jupiter.fl.us/1566/Requesting-a-Utilities-Lien-Search',
+        linkLabel: 'Jupiter Utilities lien search',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Jupiter home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'How a Jupiter code case becomes a lien',
+        paragraphs: [
+          'A violation notice usually gives 15 days to fix the problem. If it is not fixed, the case goes before the town\'s Special Magistrate, who can give more time and then fine up to $1,000 a day while the property stays in violation. A repeat violator can be fined up to $5,000 a day, and a violation that cannot be undone can bring a one-time fine of up to $15,000.',
+          'If the violation is still there when the extra time runs out, the town records a lien in the Palm Beach County public records. It can stay in effect for 20 years, and on a property that is not homesteaded the town can start foreclosure. The Special Magistrate also hears requests to reduce fines. If you would rather not wait for a hearing, we buy houses with code liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Three places to check before a Jupiter closing',
+        paragraphs: [
+          'A clean code search from the town does not mean the property is clear. Water service in Jupiter is billed by Jupiter Utilities, and sewer service by the Loxahatchee River District, and each keeps its own liens. Open permits are tracked by the town\'s Building Department.',
+          'A title company will usually check all of these before closing. If you know of an unpaid bill or an old permit that was never closed, tell us up front. It does not stop us from making an offer.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the couple of months a Jupiter listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How do I find out if there is a code lien on my Jupiter house?',
+        answer:
+          'Request a code violation and lien search from the Town of Jupiter through JupConnect. There is currently no fee, and the town asks you to allow 5 to 7 business days.',
+      },
+      {
+        question: 'Does the town\'s lien search include my water and sewer bills?',
+        answer:
+          'No. Water liens are checked with Jupiter Utilities, and sewer liens with the Loxahatchee River District. Open permits are checked with the town\'s Building Department.',
+      },
+      {
+        question: 'Can you buy my Jupiter house with a code lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first. Tell us what the town has told you and we will factor it into the offer.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'Town of Jupiter: Instructions for Code Violation & Lien Search', href: 'https://www.jupiter.fl.us/1934/Instructions-for-Code-Violation-Lien-Sea' },
+      { label: 'Town of Jupiter: Violation Procedure', href: 'https://www.jupiter.fl.us/773/Violation-Procedure' },
+      { label: 'Town of Jupiter: Code Special Magistrate', href: 'https://www.jupiter.fl.us/116/Code-Special-Magistrate-Citation-Informa' },
+      { label: 'Loxahatchee River District', href: 'https://loxahatcheeriver.org/' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Redfin: Jupiter housing market', href: 'https://www.redfin.com/city/9126/FL/Jupiter/housing-market' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
 };
