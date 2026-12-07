@@ -1,4 +1,7 @@
 import type { CityContent } from '@/lib/city-content';
+import { countyMarketFacts, taxCalendar } from '@/lib/local-facts';
+
+const browardMarket = countyMarketFacts('broward');
 
 /**
  * Hand-written content for county pages that cover an area without city pages of its own.
@@ -11,6 +14,138 @@ export type CountyContent = CityContent & {
 };
 
 export const countyContent: Record<string, CountyContent> = {
+  'broward-county': {
+    reviewed: '2026-12-05',
+    lead:
+      'Selling a Broward house or condo that needs work, has a lien, or came to you through an estate? We buy as-is, with no fees or commissions charged to you, and you pick the closing date.',
+    metaDescription:
+      'Selling in Broward? Check taxes, liens, permits and probate with the right office, see local sale times, then get an as-is cash offer with no fees to you.',
+    stats: [],
+    keyFacts: browardMarket.facts,
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'Code cases and open permits',
+        body: 'Broward has 31 cities, and each runs its own code enforcement and building permits. Ask your city. Broward County handles them itself only in the unincorporated neighborhoods of the Broward Municipal Services District, such as Broadview Park and Roosevelt Gardens.',
+        href: 'https://www.broward.org/municipalservicesdistrict',
+        linkLabel: 'Broward Municipal Services District',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the house on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate',
+        body: 'If the owner died, the court decides who can sign the deed. Probate for a Broward house is filed with the Broward County Clerk of Courts, in the 17th Judicial Circuit.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+      {
+        title: 'A foreclosure sale date',
+        body: 'Broward foreclosure sales are held online by the Clerk of Courts. Look up your case on the Clerk\'s site. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/divisions/circuitcivil',
+        linkLabel: 'Broward Clerk: Circuit Civil',
+      },
+    ],
+    datesTitle: 'The Broward property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'Your city, not the county, usually holds the key records',
+        paragraphs: [
+          'Most of Broward is inside one of its 31 cities, and the city is where code cases, code liens and building permits live. Fort Lauderdale, Hollywood, Pembroke Pines and the rest each keep their own. Broward County runs code enforcement and permits only for the Broward Municipal Services District, a handful of unincorporated neighborhoods it governs directly.',
+          'This matters when you sell because the title company searches the right city for open permits and liens before it will close. Knowing what that search will turn up saves a surprise in the last week.',
+        ],
+      },
+      {
+        heading: 'Condos take longer to sell here',
+        paragraphs: [
+          'In October 2026 the median Broward condo took 108 days from listing to closing, against 78 days for a house, according to MIAMI REALTORS. More than half of the condos that sold, 452 of 858, were bought with cash.',
+          'Older buildings are part of why. Florida requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year they turn 30, and every 10 years after. Repairs it turns up are paid by the owners through the association. Condos can work for us, depending on the building, so tell us where the inspection and any assessment stand.',
+        ],
+      },
+      {
+        heading: 'Behind on taxes or the mortgage',
+        paragraphs: [
+          'Unpaid Broward property taxes don\'t take the house right away. A tax certificate is sold on them in late May, and two years after April 1 of that year the certificate holder can apply for a tax deed, which can send the house to auction. Until then, the taxes and interest can be paid from a sale.',
+          'A mortgage foreclosure moves on the court\'s schedule instead. Once the judge sets a sale date, the Clerk auctions the house online. If you want to sell before that, call early. Whether a sale can close in time depends on the date, the payoff and the title, and a foreclosure attorney can tell you your options too.',
+        ],
+      },
+      {
+        heading: 'Inherited houses and probate',
+        paragraphs: [
+          'When a Broward house changes owners, the Property Appraiser removes the old owner\'s exemptions and values it again as of January 1. Adult children who inherit usually lose the parent\'s homestead cap, so the tax bill can rise. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If the house is in good shape, outside the problems above, and you can wait the two to three months a Broward listing takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, an estate, a condo assessment or a deadline is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'My house is in a Broward city. Who do I ask about open permits or a code lien?',
+        answer:
+          'The city. Each of Broward\'s 31 cities runs its own building and code departments. Broward County only handles them in the unincorporated Municipal Services District neighborhoods, such as Broadview Park and Roosevelt Gardens.',
+      },
+      {
+        question: 'I missed the March 31 tax deadline. Can I still sell?',
+        answer:
+          'Yes. Late taxes, and any certificate sold on them, are paid from the sale at closing. The sooner you sell, the less interest builds up.',
+      },
+      {
+        question: 'Do you buy condos in older Broward buildings?',
+        answer:
+          'Sometimes. It depends on the building, the milestone inspection and any repair assessment. Send us what the association has told you and we will give you a straight answer.',
+      },
+      {
+        question: 'There is a foreclosure sale date on my house. Is it too late to sell?',
+        answer:
+          'Tell us the date right away. Whether a sale can close in time depends on the date, the payoff and the title. A foreclosure attorney can also explain your options.',
+      },
+    ],
+    sources: [
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward County: Municipal Services District', href: 'https://www.broward.org/municipalservicesdistrict' },
+      { label: 'Broward County: Building Code Division', href: 'https://www.broward.org/BUILDING' },
+      { label: 'Broward County: Urban Planning Services (31 municipalities)', href: 'https://www.broward.org/PLANNING' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County townhouses and condos, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Townhouses-and-Condos_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
   'martin-county': {
     reviewed: '2026-12-04',
     metaTitle: 'We Buy Houses in Stuart & Martin County, FL',
