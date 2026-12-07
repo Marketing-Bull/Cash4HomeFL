@@ -1248,4 +1248,132 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
     ],
   },
+  'plantation': {
+    reviewed: '2026-12-07',
+    lead:
+      'A city lien, a mowing or sidewalk bill, a house that needs work, or an estate to settle? We buy Plantation houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Plantation, FL? See what the $52.50 city lien search covers, how HOA rules differ from city code, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$500,000', label: 'Median Plantation home sale, 3 months to Oct 2026, down 7.0% on a year earlier', source: 'Redfin' },
+      { value: '78 days', label: 'Median days on the market in Plantation, down from 87 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens',
+        body: 'Plantation charges $52.50 per folio number for a lien search, answered in 5 to 7 business days, or $125 for two-day service. Send the folio number from your tax bill, the address and the owner\'s name by email or mail.',
+        href: 'https://www.plantation.org/i-want-to/pay/lien-searches',
+        linkLabel: 'Plantation Lien Search',
+      },
+      {
+        title: 'HOA and deed restrictions',
+        body: 'If your home is under an HOA or condo association, its rules can be stricter than city code. The city does not enforce those rules, so check what the association says is owed or open before you sell.',
+        href: 'https://www.plantation.org/government/departments/code-enforcement',
+        linkLabel: 'Plantation Code Enforcement',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the house on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Plantation house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'What shows up on a Plantation lien search',
+        paragraphs: [
+          'The city\'s search shows only liens Plantation itself has placed. Its examples are code enforcement, lot mowing, State Housing Initiatives Partnership (S.H.I.P.) assistance, sidewalk repair, special assessments, unsafe structures and unpaid water and sewer bills.',
+          'Some of these are easy to forget, like a mowing or sidewalk bill the city paid for and charged back to the property. Once everything is paid, the city prepares a release of lien and records it with Broward County. If you would rather not clear them first, we buy houses with city liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Plantation listing takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a Plantation lien search and how long does it take?',
+        answer:
+          '$52.50 per folio number, with results in 5 to 7 business days, or $125 for two-day service. It shows only liens the City of Plantation has placed, not county or association liens.',
+      },
+      {
+        question: 'Does the city enforce my HOA\'s rules?',
+        answer:
+          'No. Plantation says HOA, condo and deed restrictions can be stricter than city code, but the city does not enforce them. Check with the association for anything it says is owed or open.',
+      },
+      {
+        question: 'My condo building is over 30 years old. Can you still buy my unit?',
+        answer:
+          'Sometimes. It depends on where the milestone inspection and any repair assessment stand. Send us what the association has told you and we will give you a straight answer.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Plantation: Lien Search', href: 'https://www.plantation.org/i-want-to/pay/lien-searches' },
+      { label: 'City of Plantation: Code Enforcement', href: 'https://www.plantation.org/government/departments/code-enforcement' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Redfin: Plantation housing market', href: 'https://www.redfin.com/city/14883/FL/Plantation/housing-market' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
 };
