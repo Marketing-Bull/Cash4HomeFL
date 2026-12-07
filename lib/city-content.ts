@@ -584,4 +584,276 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
     ],
   },
+  'delray-beach': {
+    reviewed: '2026-12-07',
+    lead:
+      'An old code case, a house that needs work, or an estate to settle? We buy Delray Beach houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Delray Beach? See how the $115 city lien search, code cases and historic district rules work, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$495,000', label: 'Median Delray Beach home sale, 3 months to Oct 2026, up 9.9% on a year earlier', source: 'Redfin' },
+      { value: '71 days', label: 'Median days on the market in Delray Beach, down from 98 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. You will also need the parcel ID from here to order a city lien search.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'City liens and utility balances',
+        body: 'Delray Beach sends lien searches to an outside company, Orange Lien Data. Each search costs $115 and needs the full address, the owners\' names and the parcel ID. It covers municipal liens, code enforcement liens and unpaid utility balances.',
+        href: 'https://www.delraybeachfl.gov/government/city-departments/city-clerk/municipal-lien-searches',
+        linkLabel: 'Delray Beach lien searches',
+      },
+      {
+        title: 'Open code cases',
+        body: 'Search the address in the city\'s online code compliance case lookup. An open case can turn into daily fines and then a lien, and the Special Magistrate sets the deadlines for fixing it.',
+        href: 'https://www.delraybeachfl.gov/government/city-departments/neighborhood-community-services/code-enforcement',
+        linkLabel: 'Delray Beach Code Compliance',
+      },
+      {
+        title: 'Historic district rules',
+        body: 'If the house is in one of the city\'s historic districts or is individually designated, exterior changes, a new paint color and any demolition need a Certificate of Appropriateness first. Check the city\'s historic preservation map before you plan repairs to sell.',
+        href: 'https://www.delraybeachfl.gov/government/city-departments/development-services/historic-preservation/historic-preservation-regulations',
+        linkLabel: 'Delray Beach historic preservation maps',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Delray Beach home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'What the Delray Beach lien search covers',
+        paragraphs: [
+          'Before closing, a title company orders the city lien search through Orange Lien Data. For $115 it reports municipal liens, code enforcement liens and unpaid utility balances on the property. Anything it turns up has to be paid or settled before the deed can pass to a buyer.',
+          'If you already know about a code lien or a water bill you have fallen behind on, tell us at the start. We buy houses with city liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older houses in historic districts',
+        paragraphs: [
+          'Inside the city\'s historic districts, an owner can do interior work and general maintenance freely. Exterior alterations, additions and paint color changes need a Certificate of Appropriateness, reviewed by city staff or the Historic Preservation Board depending on the work. Demolition always goes to the Board, and cannot happen until a building permit is issued for what replaces it.',
+          'That can slow down a fix-up before listing. If the house needs exterior work you do not want to take on, we can make an offer on it as it is.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens, open code cases or unfinished permits, and you can wait the two to three months a Delray Beach listing takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How do I find out what the city of Delray Beach says I owe?',
+        answer:
+          'Order a lien search from Orange Lien Data, the company the city uses. It costs $115 and needs the address, the owners\' names and the parcel ID. It covers city liens, code liens and unpaid utility balances.',
+      },
+      {
+        question: 'My house is in a Delray Beach historic district. Can I still sell it as is?',
+        answer:
+          'Yes. The district rules apply to exterior changes and demolition, not to a sale. Whoever buys it needs city approval before changing the outside, which is one reason some owners sell as is instead of fixing it up first.',
+      },
+      {
+        question: 'My condo building is over 30 years old. Can you still buy my unit?',
+        answer:
+          'Sometimes. It depends on where the milestone inspection and any repair assessment stand. Send us what the association has told you and we will give you a straight answer.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Delray Beach: municipal lien searches', href: 'https://www.delraybeachfl.gov/government/city-departments/city-clerk/municipal-lien-searches' },
+      { label: 'City of Delray Beach: Code Compliance', href: 'https://www.delraybeachfl.gov/government/city-departments/neighborhood-community-services/code-enforcement' },
+      { label: 'City of Delray Beach: historic preservation FAQ', href: 'https://www.delraybeachfl.gov/government/city-departments/development-services/historic-preservation/frequently-asked-questions' },
+      { label: 'City of Delray Beach: historic preservation regulations and maps', href: 'https://www.delraybeachfl.gov/government/city-departments/development-services/historic-preservation/historic-preservation-regulations' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Redfin: Delray Beach housing market', href: 'https://www.redfin.com/city/4456/FL/Delray-Beach/housing-market' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
+  'coral-springs': {
+    reviewed: '2026-12-07',
+    lead:
+      'A code lien, unpaid city fees, a house that needs work, or an estate to settle? We buy Coral Springs houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Coral Springs? See what the $75 city lien search covers, how fine reductions work, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$640,000', label: 'Median Coral Springs home sale, 3 months to Oct 2026, up 6.6% on a year earlier', source: 'Redfin' },
+      { value: '61 days', label: 'Median days on the market in Coral Springs, down from 91 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens and fees',
+        body: 'Coral Springs answers a lien inquiry for $75, by email within 10 business days, or $125 for one business day. The reply covers city water and sewer balances, code compliance cases and liens, fire inspection liens, and unpaid landlord, abandoned property and business tax fees.',
+        href: 'https://www.coralsprings.gov/files/assets/public/documents/code-compliance/liensearchinquiryform_v2__20210219.pdf',
+        linkLabel: 'Coral Springs lien inquiry form',
+      },
+      {
+        title: 'Open or expired permits',
+        body: 'Search the address in the city\'s eTRAKiT system. It lists active, closed and expired permits, and an expired permit that was never closed out can hold up a sale.',
+        href: 'https://www.coralsprings.gov/Government/Departments/Building/Online-Permitting-eTrakit',
+        linkLabel: 'Coral Springs permit records',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the house on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Coral Springs house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'What the Coral Springs lien inquiry misses',
+        paragraphs: [
+          'The city\'s lien inquiry covers what Coral Springs itself bills: water and sewer, code and fire inspection cases, and registration and business tax fees. It does not cover what an HOA or condo association claims, or anything recorded with Broward County. The city tells you to check those with the association and the county\'s public records.',
+          'Some parts of the city also get water from a separate district, such as the Coral Springs Improvement District or the North Springs Improvement District, which bill on their own. If your water bill does not come from the city, that balance needs its own check before closing.',
+        ],
+      },
+      {
+        heading: 'Getting a code fine reduced',
+        paragraphs: [
+          'Coral Springs lets the owner ask a magistrate to reduce a code fine, but only once the property complies with every city code. The application costs $300 for each case, has to be signed and mailed or dropped off at City Hall, and the city says the process takes about three to six weeks. Administrative costs cannot be waived.',
+          'If the fine is reduced, the magistrate usually gives one to six months to pay it. Miss that date and the lien goes back to the full amount. Once it is paid, the city records the release with the Broward Clerk, which takes about seven to ten business days. If you would rather not go through this, we buy houses with code liens as they are, and the lien can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two months or so a Coral Springs listing takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How do I find out what the city of Coral Springs says I owe?',
+        answer:
+          'Send the city\'s lien inquiry form with a $75 check for a reply within 10 business days, or $125 for one business day. It covers city water and sewer, code and fire cases and liens, and unpaid city fees. HOA, condo and county records are separate.',
+      },
+      {
+        question: 'Can I get a Coral Springs code fine reduced before I sell?',
+        answer:
+          'Possibly. The property has to comply with all city codes first, and each case needs its own $300 application. A magistrate decides, and a reduced amount not paid on time goes back to the full lien. Or we can buy with the lien and pay it from the sale.',
+      },
+      {
+        question: 'My condo building is over 30 years old. Can you still buy my unit?',
+        answer:
+          'Sometimes. It depends on where the milestone inspection and any repair assessment stand. Send us what the association has told you and we will give you a straight answer.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Coral Springs: lien inquiry form', href: 'https://www.coralsprings.gov/files/assets/public/documents/code-compliance/liensearchinquiryform_v2__20210219.pdf' },
+      { label: 'City of Coral Springs: Revenue Manual 2025 (lien search fees)', href: 'https://www.coralsprings.gov/files/assets/public/v/2/documents/budget-amp-strategy/revenue-manual-2025.pdf' },
+      { label: 'City of Coral Springs: Reduction of Fine process FAQs', href: 'https://www.coralsprings.gov/Government/Departments/Code-Compliance/Code-Process/Reduction-of-Fine-Process' },
+      { label: 'City of Coral Springs: online permitting (eTRAKiT)', href: 'https://www.coralsprings.gov/Government/Departments/Building/Online-Permitting-eTrakit' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Redfin: Coral Springs housing market', href: 'https://www.redfin.com/city/3744/FL/Coral-Springs/housing-market' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
 };
