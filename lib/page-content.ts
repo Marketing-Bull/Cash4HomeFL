@@ -319,16 +319,6 @@ const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
       'Direct, no-commission sale — what we quote is what lands in your pocket',
     ],
   },
-  'boynton-beach': {
-    lead: 'Boynton Beach has a lot of older housing stock and long-time owners, which means two things show up constantly: move-up sellers who don\'t want to fix a house on their way out, and families handling a downsizing or inherited property that needs more work than they\'re able to take on. In neighborhoods like Leisureville, Chapel Hill, and Palm Shores, that combination of aging homes and motivated sellers is exactly where a traditional listing drags out the longest. A cash sale skips the repair list and the buyer-financing wait entirely.',
-    bullets: [
-      'Cash offers for Boynton Beach homes in Leisureville, Chapel Hill, and Palm Shores — no repairs required',
-      'Downsizing in Boynton Beach? Sell the house as-is and skip the pre-listing fix-up list',
-      'Inherited or rental property in Boynton Beach — we work directly with owners and estates',
-      'Close on your timeline, often within a few weeks of accepting an offer',
-      'No commissions, no financing contingencies, no repeat showings',
-    ],
-  },
   'hollywood': {
     lead: 'Hollywood\'s housing stock skews older, and that shows up in the sales that stall — a home in Hollywood Lakes with deferred maintenance, a rental in Hollywood Hills that\'s cost more in repairs than it brings in rent, or a family property in Emerald Hills tied up after a death in the family. The traditional listing process punishes exactly these situations, since financed buyers want move-in-ready homes. A cash sale in Hollywood means the condition of the house stops being the obstacle.',
     bullets: [

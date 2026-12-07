@@ -455,4 +455,133 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
     ],
   },
+  'boynton-beach': {
+    reviewed: '2026-12-07',
+    lead:
+      'A code lien, a house that needs work, or an estate to settle? We buy Boynton Beach houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Boynton Beach? See how the city lien search and lien reductions work, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$335,000', label: 'Median Boynton Beach home sale, 3 months to Oct 2026, up 2.2% on a year earlier', source: 'Redfin' },
+      { value: '78 days', label: 'Median days on the market in Boynton Beach, down from 83 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'City liens',
+        body: 'Boynton Beach reports what the city claims against a property through its online lien search system, the same report a title company orders before closing. The City Clerk\'s office answers questions about a completed search.',
+        href: 'https://boynton-beach.org/429/Lien-Search',
+        linkLabel: 'Boynton Beach Lien Search',
+      },
+      {
+        title: 'Permit history',
+        body: 'The city puts its building permit records online. Look up the address to see what was permitted, and ask the Building Department about any permit that was never closed out, since it can hold up a sale.',
+        href: 'https://www.boynton-beach.org/430/Permit-History',
+        linkLabel: 'Boynton Beach permit history',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Boynton Beach home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'Code liens and getting one reduced',
+        paragraphs: [
+          'Unpaid code fines in Boynton Beach become liens, and a title company will not close until they are paid or settled. The city will hear a request to reduce a lien before its Special Magistrate, but only after three things: the owner has the property inspected, the property is in full compliance with an affidavit of compliance issued, and every debt owed to the city, taxes included, is paid. The application costs $200, plus $50 for each additional lien on the property.',
+          'That means fixing everything and paying the city first, then waiting for a hearing. We buy houses with code liens as they are. If you would rather not go through the reduction, the lien can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Boynton Beach listing takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Can I get a Boynton Beach code lien reduced before I sell?',
+        answer:
+          'Possibly. The property has to pass a city inspection and be in full compliance, every debt to the city including taxes has to be paid, and the request goes to a Special Magistrate with a $200 fee. Or we can buy with the lien and pay it from the sale.',
+      },
+      {
+        question: 'Do I have to pay my property taxes before the city will reduce a lien?',
+        answer:
+          'Yes. The city requires the property to be free of all debts owed to it, taxes included, before a lien reduction hearing.',
+      },
+      {
+        question: 'My condo building is over 30 years old. Can you still buy my unit?',
+        answer:
+          'Sometimes. It depends on where the milestone inspection and any repair assessment stand. Send us what the association has told you and we will give you a straight answer.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Boynton Beach: Lien Search', href: 'https://boynton-beach.org/429/Lien-Search' },
+      { label: 'City of Boynton Beach: Lien Reduction Process', href: 'https://www.boynton-beach.org/845/Lien-Reduction-Process' },
+      { label: 'City of Boynton Beach: Permit History', href: 'https://www.boynton-beach.org/430/Permit-History' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Redfin: Boynton Beach housing market', href: 'https://www.redfin.com/city/2034/FL/Boynton-Beach/housing-market' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
 };
