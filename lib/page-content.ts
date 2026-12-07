@@ -309,16 +309,7 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
 
 // City-specific copy overrides for top cities — unique, non-generic content
 const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
-  'hollywood': {
-    lead: 'Hollywood\'s housing stock skews older, and that shows up in the sales that stall — a home in Hollywood Lakes with deferred maintenance, a rental in Hollywood Hills that\'s cost more in repairs than it brings in rent, or a family property in Emerald Hills tied up after a death in the family. The traditional listing process punishes exactly these situations, since financed buyers want move-in-ready homes. A cash sale in Hollywood means the condition of the house stops being the obstacle.',
-    bullets: [
-      'Cash offers for Hollywood homes in Hollywood Lakes, Emerald Hills, and Hollywood Hills — sold as-is',
-      'Distressed or deferred-maintenance properties in Hollywood — no repair requirement to close',
-      'Landlords in Hollywood can sell a tired rental without a vacancy gap or repair bill',
-      'Inherited and estate properties in Hollywood — we coordinate directly with heirs',
-      'No listing commissions — the offer we make is what you keep',
-    ],
-  },
+
   'palm-beach-gardens': {
     lead: 'Palm Beach Gardens is a higher-income market, which cuts both ways for sellers — homes in PGA National, Mirasol, and BallenIsles carry strict HOA requirements and buyer expectations that can slow down a traditional sale, especially for an inherited property or an estate that hasn\'t been updated in years. A cash sale in Palm Beach Gardens sidesteps the HOA approval delays and repair standards that financed buyers and their lenders require, closing on a timeline that works for the seller instead of the market.',
     bullets: [
