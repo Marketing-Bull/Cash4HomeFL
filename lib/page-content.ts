@@ -310,16 +310,7 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
 // City-specific copy overrides for top cities — unique, non-generic content
 const cityCopyOverrides: Record<string, { lead: string; bullets: string[] }> = {
 
-  'palm-beach-gardens': {
-    lead: 'Palm Beach Gardens is a higher-income market, which cuts both ways for sellers — homes in PGA National, Mirasol, and BallenIsles carry strict HOA requirements and buyer expectations that can slow down a traditional sale, especially for an inherited property or an estate that hasn\'t been updated in years. A cash sale in Palm Beach Gardens sidesteps the HOA approval delays and repair standards that financed buyers and their lenders require, closing on a timeline that works for the seller instead of the market.',
-    bullets: [
-      'Cash offers for Palm Beach Gardens homes in PGA National, Mirasol, and BallenIsles',
-      'Inherited and probate properties in Palm Beach Gardens — sold without HOA-driven repair delays',
-      'Skip HOA approval and lender-required updates that slow down a traditional Palm Beach Gardens sale',
-      'Close in weeks, not months, with no financing contingency to fall through',
-      'No commissions or closing-cost surprises — the offer is the number you receive',
-    ],
-  },
+
   'jupiter': {
     lead: 'Jupiter\'s higher-end market means most listings move on the strength of condition and presentation — which leaves a gap for owners handling an inherited home, a downsizing move, or a property that simply needs more work than they want to put into it before selling. A cash sale in Jupiter closes on the seller\'s timeline instead of waiting for a financed buyer to clear underwriting on a home that isn\'t market-ready.',
     bullets: [
