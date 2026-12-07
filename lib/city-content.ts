@@ -1642,4 +1642,141 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
     ],
   },
+  'lake-worth-beach': {
+    reviewed: '2026-12-07',
+    lead:
+      'An older house that needs work, an unpaid utility balance, a vacant property, or an estate to settle? We buy Lake Worth Beach houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Lake Worth Beach? See what the city\'s lien search covers and costs, the vacant property and historic district rules, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$405,000', label: 'Median home sale in Redfin\'s Lake Worth market, 3 months to Oct 2026, down 3.4% on a year earlier', source: 'Redfin' },
+      { value: '83 days', label: 'Median days on the market there, down from 97 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the folio number you need for the city\'s lien search.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'City liens, utility balances and open permits',
+        body: 'One request to the City Clerk covers special assessment liens, code liens, unpaid utility balances and open building permits. It costs $135 per folio, or $260 for results within 2 days, and normally takes 7 to 10 business days.',
+        href: 'https://lakeworthbeachfl.gov/government/city-clerk/lien-search',
+        linkLabel: 'Lake Worth Beach lien search',
+      },
+      {
+        title: 'Vacant property registration',
+        body: 'The city requires owners to register a property that is vacant, has no active utility account, or is in mortgage foreclosure. If an inherited house is sitting empty, check whether it needs to be registered.',
+        href: 'https://lakeworthbeachfl.gov/community-sustainability/vacant-property-registration',
+        linkLabel: 'Lake Worth Beach vacant property registration',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Lake Worth Beach home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'Ordering a Lake Worth Beach lien search',
+        paragraphs: [
+          'The City Clerk\'s search covers special assessment liens, code enforcement liens, unpaid utility balances and open building permits in one report. Send the property\'s folio number, legal description and street address with a check for $135 per folio to the City Clerk\'s Office at 7 North Dixie Highway. Results come by email, usually in 7 to 10 business days, or within 2 days for $260.',
+          'The city also provides utilities to some properties outside its limits. For those, the search costs $95 per folio, or $180 rushed. If you would rather not wait on the search, we buy houses with liens and open balances as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Historic districts and older houses',
+        paragraphs: [
+          'Lake Worth Beach has six historic districts and four individual landmarks. In a historic district, exterior changes may need a Certificate of Appropriateness from the city before work starts, and the city says that still applies to some projects that Florida law no longer requires a building permit for.',
+          'That matters if you were planning to fix up an older house before listing it. We buy houses in historic districts as they are, so the repairs and the approvals become the next owner\'s job.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Lake Worth Beach listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Lake Worth Beach?',
+        answer:
+          '$135 per folio from the City Clerk, or $260 for results within 2 days. It covers special assessment liens, code liens, unpaid utility balances and open building permits.',
+      },
+      {
+        question: 'Do I have to register my parent\'s empty house with the city?',
+        answer:
+          'Possibly. Lake Worth Beach requires registration for properties that are vacant, have no active utility account, or are in mortgage foreclosure. Check the city\'s vacant property registration page.',
+      },
+      {
+        question: 'Can you buy a house in a historic district that needs work?',
+        answer:
+          'Yes. We buy as is, so you do not need to get a Certificate of Appropriateness or make repairs before you sell.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Lake Worth Beach: Lien Search', href: 'https://lakeworthbeachfl.gov/government/city-clerk/lien-search' },
+      { label: 'City of Lake Worth Beach: Vacant Property Registration', href: 'https://lakeworthbeachfl.gov/community-sustainability/vacant-property-registration' },
+      { label: 'City of Lake Worth Beach: Historic Preservation', href: 'https://lakeworthbeachfl.gov/community-sustainability/historic-preservation' },
+      { label: 'City of Lake Worth Beach: Code Compliance', href: 'https://lakeworthbeachfl.gov/community-sustainability/code-compliance' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'Redfin: Lake Worth housing market', href: 'https://www.redfin.com/city/9913/FL/Lake-Worth/housing-market' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
 };
