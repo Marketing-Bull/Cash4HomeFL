@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 
 const MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
 
-// Bias toward Palm Beach, Broward and Martin counties.
-const BOUNDS = { south: 25.85, west: -80.7, north: 27.27, east: -79.95 };
+// Bias toward Palm Beach, Broward and Martin counties and Port St. Lucie.
+const BOUNDS = { south: 25.85, west: -80.7, north: 27.42, east: -79.95 };
 
 type StructuredAddress = {
   address1: string;

@@ -1,6 +1,6 @@
 # Cash4HomeFL
 
-> Cash4HomeFL is a local cash home buyer serving Palm Beach, Broward and Martin counties, Florida. The site helps homeowners explore selling a property as-is and request a no-obligation cash offer.
+> Cash4HomeFL is a local cash home buyer serving Palm Beach, Broward and Martin counties and Port St. Lucie, Florida. The site helps homeowners explore selling a property as-is and request a no-obligation cash offer.
 
 Official website: https://cash4homefl.com
 Phone: (561) 220-9399
@@ -19,6 +19,7 @@ Email: hello@cash4homefl.com
 - [Palm Beach County](https://cash4homefl.com/palm-beach-county)
 - [Broward County](https://cash4homefl.com/broward-county)
 - [Martin County](https://cash4homefl.com/martin-county)
+- [Port St. Lucie](https://cash4homefl.com/we-buy-houses/port-st-lucie)
 - [West Palm Beach](https://cash4homefl.com/we-buy-houses/west-palm-beach)
 - [Fort Lauderdale](https://cash4homefl.com/we-buy-houses/fort-lauderdale)
 

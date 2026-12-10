@@ -1,8 +1,8 @@
 import type { ArticleTemplateProps, FaqItem, LinkItem, PageTemplateProps } from '@/lib/page-types';
 import {
   getAllCities,
-  getAllCounties,
   getCityBySlug,
+  getCountiesWithPages,
   getCountyBySlug,
   getCountyCities,
   getCountyCityLinks,
@@ -135,7 +135,7 @@ function buildCoreMoneyBulletList(): string[] {
 }
 
 export function buildHomepageProps(): PageTemplateProps {
-  const counties = getAllCounties().map((county) => county.name);
+  const counties = getCountiesWithPages().map((county) => county.name);
   const featuredCities = getTopCities(6).map((city) => city.name);
 
   return {
@@ -188,7 +188,7 @@ export function buildStatewidePageProps(kind: 'we-buy-houses' | 'sell-my-house-f
     metaDescription,
     trust: ['Florida coverage', 'No repairs', 'No commissions', 'Fast offers'],
     stats: [
-      { label: 'Primary counties', value: getAllCounties().map((county) => county.name).join(' • ') },
+      { label: 'Primary counties', value: getCountiesWithPages().map((county) => county.name).join(' • ') },
       { label: 'Main cities', value: getTopCities(5).map((city) => city.name).join(' • ') },
       { label: 'Best for', value: 'As-is sellers, inherited homes, rentals, and timelines that need speed' },
     ],
@@ -258,7 +258,7 @@ export function buildCountyPageProps(countySlug: string): PageTemplateProps | un
   const towns = county.towns ?? [];
   const placeNames = cities.length ? cities.map((city) => city.name) : towns;
   const zipNames = (cities.length ? cities.flatMap((city) => city.zips) : county.zips ?? []).slice(0, 8);
-  const otherCounties = getAllCounties()
+  const otherCounties = getCountiesWithPages()
     .filter((entry) => entry.slug !== county.slug)
     .map((entry) => toLink(entry.name, `/${entry.slug}`));
 
@@ -323,6 +323,15 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
   const areas = city.featured_neighborhoods.length > 0 ? city.featured_neighborhoods : [city.name];
   const copyOverride = cityCopyOverrides[citySlug];
   const local = cityContent[citySlug];
+  // A county with no page of its own (St. Lucie) gets no link or breadcrumb; its cities point to the
+  // nearest county page instead.
+  const county = getCountyBySlug(city.countySlug);
+  const nearbyCounty = !city.countyHasPage && county?.nearbyCountySlug ? getCountyBySlug(county.nearbyCountySlug) : undefined;
+  const countyLinks = city.countyHasPage
+    ? [toLink(city.countyName, `/${city.countySlug}`)]
+    : nearbyCounty
+      ? [toLink(nearbyCounty.name, `/${nearbyCounty.slug}`)]
+      : [];
 
   return {
     disclaimerTopic: 'liens, probate, permits and other Florida rules',
@@ -348,7 +357,7 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
     areas: buildAreaPillsFromList(areas, 8),
     nearbyLinks: [
       ...nearby,
-      toLink(city.countyName, `/${city.countySlug}`),
+      ...countyLinks,
       toLink('FAQ', '/faq'),
       toLink('Contact', '/contact'),
     ],
@@ -366,7 +375,7 @@ export function buildCityPageProps(citySlug: string): PageTemplateProps | undefi
     contactHref: '/contact',
     breadcrumbs: [
       toLink('Home', '/'),
-      toLink(city.countyName, `/${city.countySlug}`),
+      ...(city.countyHasPage ? [toLink(city.countyName, `/${city.countySlug}`)] : []),
       toLink(city.name, `/we-buy-houses/${city.slug}`),
     ],
   };

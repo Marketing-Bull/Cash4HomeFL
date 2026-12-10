@@ -106,7 +106,7 @@ export default function HoldingCostGuidePage() {
             <div className="article-body">
               <p>
                 A house that&apos;s for sale still costs money every day it sits. Here&apos;s how long sales are actually taking in
-                Palm Beach, Broward and Martin, the counties we buy in, plus St. Lucie next door. You&apos;ll also see what a house
+                Palm Beach, Broward and Martin, the counties we buy in, plus St. Lucie, where we buy in Port St. Lucie. You&apos;ll also see what a house
                 costs to carry in the meantime and how fast those costs are rising. The market
                 numbers are the latest monthly county reports, for {DATA_MONTH}. Where a number is our estimate, we say so and show
                 the math.
