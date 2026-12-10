@@ -34,7 +34,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
               <a className="phone-link phone-link--footer" href="tel:+15612209399">(561) 220-9399</a>
               <a className="footer__email" href="mailto:hello@cash4homefl.com">hello@cash4homefl.com</a>
             </div>
-            <div className="footer__address">Serving Palm Beach, Broward &amp; Martin counties, Florida</div>
+            <div className="footer__address">Serving Palm Beach, Broward &amp; Martin counties and Port St. Lucie, Florida</div>
           </div>
           {[{ title: 'Sell your house', links: sellerLinks }, { title: 'Areas we serve', links: areaLinks }, { title: 'Company', links: companyLinks }].map(group => (
             <nav key={group.title} aria-label={`Footer: ${group.title}`}>

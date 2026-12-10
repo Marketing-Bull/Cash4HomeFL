@@ -433,6 +433,30 @@
         "34956"
       ],
       "cities": []
+    },
+    {
+      "name": "St. Lucie County",
+      "slug": "st-lucie-county",
+      "priority": 3,
+      "hasPage": false,
+      "nearbyCountySlug": "martin-county",
+      "cities": [
+        {
+          "name": "Port St. Lucie",
+          "slug": "port-st-lucie",
+          "priority": 2,
+          "zips": [
+            "34952",
+            "34953",
+            "34983",
+            "34984",
+            "34986",
+            "34987"
+          ],
+          "market_angle": "Large single-family city with septic-to-sewer conversions, utility capital charge liens and foreclosure registrations",
+          "featured_neighborhoods": []
+        }
+      ]
     }
   ],
   "zipPages": [

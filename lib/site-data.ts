@@ -26,6 +26,13 @@ export type CountyData = {
   zips?: string[];
   /** false keeps the county page live but out of Google until it has first-hand content. */
   indexed?: boolean;
+  /**
+   * false for a county that has city pages but no county page of its own yet (St. Lucie):
+   * nothing links to /{slug}, and it stays out of the sitemap.
+   */
+  hasPage?: boolean;
+  /** For a county without its own page: the county page its city pages link to as "nearby". */
+  nearbyCountySlug?: string;
 };
 
 export type ZipPageData = {
@@ -59,10 +66,17 @@ export type CityRecord = CityData & {
   countyName: string;
   countySlug: string;
   countyPriority: number;
+  /** Whether the city's county has a page of its own to link to. */
+  countyHasPage: boolean;
 };
 
 export const siteData = siteDataRaw as SiteData;
 
+export function countyHasPage(county: Pick<CountyData, 'hasPage'>): boolean {
+  return county.hasPage !== false;
+}
+
+/** Every county, including ones that only have city pages (use for schema and city lookups). */
 export function getAllCounties(): CountyData[] {
   return [...siteData.counties].sort((a, b) => a.priority - b.priority || a.name.localeCompare(b.name));
 }
@@ -79,6 +93,7 @@ export function getAllCities(): CityRecord[] {
         countyName: county.name,
         countySlug: county.slug,
         countyPriority: county.priority,
+        countyHasPage: countyHasPage(county),
       })),
     )
     .sort((a, b) => a.priority - b.priority || a.name.localeCompare(b.name));
@@ -166,8 +181,13 @@ export function getNearbyZipLinks(zipValue: string, limit = 4): LinkItem[] {
     .map((entry) => toLink(entry.zip, `/sell-my-house-fast/${entry.zip}`));
 }
 
+/** Counties that have a page of their own, for links, menus and the sitemap. */
+export function getCountiesWithPages(): CountyData[] {
+  return getAllCounties().filter(countyHasPage);
+}
+
 export function getCountyLinks(limit = 4): LinkItem[] {
-  return getAllCounties().slice(0, limit).map((county) => toLink(county.name, `/${county.slug}`));
+  return getCountiesWithPages().slice(0, limit).map((county) => toLink(county.name, `/${county.slug}`));
 }
 
 export function getCoreLinks(): LinkItem[] {

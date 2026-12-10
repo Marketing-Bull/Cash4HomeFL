@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { blogPosts, customGuides, getBlogParams } from '@/lib/page-content';
-import { getAllCities, getAllCounties, getSituationParams, isCityIndexed, isCountyIndexed } from '@/lib/site-data';
+import { getAllCities, getCountiesWithPages, getSituationParams, isCityIndexed, isCountyIndexed } from '@/lib/site-data';
 import { SITE_URL } from '@/lib/site-url';
 import { OWNER_FACTS_READY } from '@/lib/owner';
 
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   }
 
-  for (const county of getAllCounties().filter(isCountyIndexed)) {
+  for (const county of getCountiesWithPages().filter(isCountyIndexed)) {
     urls.push({ url: `${base}/${county.slug}`, changeFrequency: 'weekly', priority: 0.85 });
   }
 

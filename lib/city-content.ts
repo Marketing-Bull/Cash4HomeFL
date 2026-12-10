@@ -29,6 +29,7 @@ export type CityContent = {
 
 const palmBeachMarket = countyMarketFacts('palm-beach');
 const browardMarket = countyMarketFacts('broward');
+const stLucieMarket = countyMarketFacts('st-lucie');
 
 export const cityContent: Record<string, CityContent> = {
   'west-palm-beach': {
@@ -3684,6 +3685,150 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
       { label: 'Redfin: Weston housing market', href: 'https://www.redfin.com/city/19368/FL/Weston/housing-market' },
+    ],
+  },
+  'port-st-lucie': {
+    reviewed: '2026-12-10',
+    lead:
+      'A code or building lien, a septic-to-sewer balance, a house sitting empty in foreclosure, or an estate to settle? We buy Port St. Lucie houses as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Port St. Lucie? See what the city\'s $80 lien search covers, how septic-to-sewer balances and code liens work, local sale times and tax dates, then get an as-is offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$405,000', label: 'Median Port St. Lucie home sale, 3 months to Nov 2026, down 1.0% on a year earlier', source: 'Redfin' },
+      { value: '86 days', label: 'Median days on the market in Port St. Lucie, against 85 a year earlier', source: 'Redfin' },
+      ...stLucieMarket.facts.slice(2),
+    ],
+    keyFactsNote: stLucieMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the St. Lucie County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://www.paslc.gov/',
+        linkLabel: 'St. Lucie County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is issued on them, interest and fees keep adding up.',
+        href: 'https://www.tcslc.com/205/Delinquent-Property-Taxes',
+        linkLabel: 'St. Lucie County Tax Collector',
+      },
+      {
+        title: 'City liens, open permits and code cases',
+        body: 'Port St. Lucie keeps every city lien in one Lien Services office. An $80 search, back in 3 to 5 business days, covers city liens, open permits, active code cases and utility usage. A rush search costs $160 and takes 1 to 2 business days.',
+        href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Finance/Lien-Services',
+        linkLabel: 'Port St. Lucie Lien Services',
+      },
+      {
+        title: 'Septic-to-sewer or water hookup balance',
+        body: 'If the house was connected to city water or sewer on the city\'s 10-year payment plan, the unpaid balance is a lien. At a sale it is paid off, or the buyer applies to the city to take it over.',
+        href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Utility-Systems/Connection-Support-Billing/Subordination-Assumption-Application',
+        linkLabel: 'Port St. Lucie utility assumption application',
+      },
+      {
+        title: 'Liens the city report can miss',
+        body: 'The city says its records may not show every lien or assessment, including code liens from another property that attach under Florida law. The Clerk\'s official records search shows everything that was recorded.',
+        href: 'https://stlucieclerk.gov/public-search-gen/official-records-search',
+        linkLabel: 'St. Lucie County Clerk: official records',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Port St. Lucie home is filed with the St. Lucie County Clerk in Fort Pierce. The Clerk also runs foreclosure sales online, starting at 9 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://stlucieclerk.gov/departments-top-menu/probate',
+        linkLabel: 'St. Lucie County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The St. Lucie County property tax calendar',
+    dates: taxCalendar({
+      when: 'June 1',
+      what: 'The Tax Collector issues tax certificates on every parcel still unpaid. Bidding opens in May, and paying by 5 p.m. on the last business day before June 1 keeps a certificate off the property.',
+    }),
+    sections: [
+      {
+        heading: 'One $80 search covers most city records',
+        paragraphs: [
+          'Since 2017, Port St. Lucie has handled every city lien in one Lien Services office, so you do not have to call Code Compliance, Building and Utilities separately. A standard search costs $80 and comes back in 3 to 5 business days. It covers city liens, open permits, active code cases and utility usage. You can also search city liens (except utilities) and open permits yourself for free.',
+          'The city says its own records may not show every lien or assessment on a property, and its search will not show code liens from another property that attach under Florida law. That is why a title company also checks the Clerk\'s official records. If you know of an open case or an unpaid bill, tell us up front. City liens can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Septic, sewer and the utility capital charge lien',
+        paragraphs: [
+          'The city says more than 13,580 septic systems are still in service in its utility area. Since October 1, 2026, switching a septic system to city sewer costs $9,445 in a Special Assessment District, or $77.79 a month for 120 months with no interest, plus a $110 deposit and a $45.50 recording fee. The connection takes 4 to 6 weeks.',
+          'If you, or an owner before you, used that payment plan for a sewer or water hookup, the unpaid balance is recorded as a utility capital charge lien. When the house sells, the balance is paid off at closing, or the buyer applies to take over the agreement. The city charges $200 for that on a cash sale, needs a city lien search, takes at least 10 business days, and the utility account has to be current.',
+        ],
+      },
+      {
+        heading: 'Code fines and building liens',
+        paragraphs: [
+          'Code cases that are not fixed go to the city\'s Special Magistrate, an attorney or retired judge appointed by the City Council. If the violation continues after the hearing, daily fines can be imposed and recorded as a lien on the property. The city also records building liens for work done without a permit, such as replacing an air conditioner without one.',
+          'Once every violation is corrected, an owner can apply to Lien Services for a modification or partial release of the lien. Fixing it first is one route. Selling as-is is another: we buy houses with open code cases and liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'An empty house in foreclosure',
+        paragraphs: [
+          'Once a foreclosure case is filed on a vacant home, Port St. Lucie requires the lender to register it with the city, and an empty house that is not kept up can pick up code and vacant property registration liens. Foreclosure sales in St. Lucie County are held online, starting at 9 a.m. A sale can only be canceled by a signed court order.',
+          'If you are behind and a sale date is set, that date is your deadline. Tell us the date and we will say plainly whether we can close before it.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the St. Lucie County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Probate for a Port St. Lucie home is filed with the St. Lucie County Clerk in Fort Pierce. Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the roughly three months a Port St. Lucie listing takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a septic or sewer balance, a needed repair or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Port St. Lucie?',
+        answer:
+          '$80 through the city\'s Lien Services office, back in 3 to 5 business days, or $160 for a rush search in 1 to 2 business days. It covers city liens, open permits, active code cases and utility usage. You can search city liens (except utilities) and open permits yourself for free.',
+      },
+      {
+        question: 'My house went from septic to city sewer on a payment plan. Can I still sell it?',
+        answer:
+          'Yes. The unpaid balance is a lien. It is paid off at closing, or the buyer applies to the city to take over the agreement, which costs $200 on a cash sale.',
+      },
+      {
+        question: 'Can you buy my Port St. Lucie house with a code or building lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first.',
+      },
+      {
+        question: 'Does the city\'s lien search show everything?',
+        answer:
+          'Not always. The city says its records may not show every lien or assessment, including code liens from another property that attach under Florida law. The St. Lucie County Clerk\'s official records show what has been recorded.',
+      },
+    ],
+    sources: [
+      { label: 'City of Port St. Lucie: Lien Services', href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Finance/Lien-Services' },
+      { label: 'City of Port St. Lucie: Lien Management Portal (fees)', href: 'https://forms.cityofpsl.com/LSD/' },
+      { label: 'City of Port St. Lucie: Special Magistrate', href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Neighborhood-Services/Code-Compliance/Special-Magistrate' },
+      { label: 'City of Port St. Lucie: Abandoned Property Registration', href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Neighborhood-Services/Code-Compliance/Abandoned-Property-Registration' },
+      { label: 'City of Port St. Lucie: Septic to Sewer Conversion Program', href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Utility-Systems/Utility-Projects-Programs/Septic-to-Sewer-Conversion-Program' },
+      { label: 'City of Port St. Lucie: Water Quality Initiatives', href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Utility-Systems/Utility-Projects-Programs/Water-Quality-Initiatives' },
+      { label: 'City of Port St. Lucie: Subordination & Assumption Application', href: 'https://www.cityofpsl.com/Government/Your-City-Government/Departments/Utility-Systems/Connection-Support-Billing/Subordination-Assumption-Application' },
+      { label: 'St. Lucie County Property Appraiser', href: 'https://www.paslc.gov/' },
+      { label: 'St. Lucie County Tax Collector: delinquent property taxes', href: 'https://www.tcslc.com/205/Delinquent-Property-Taxes' },
+      { label: 'St. Lucie County Clerk: probate', href: 'https://stlucieclerk.gov/departments-top-menu/probate' },
+      { label: 'St. Lucie County Clerk: foreclosures', href: 'https://stlucieclerk.gov/services/auctions/foreclosure' },
+      { label: 'St. Lucie County Clerk: official records search', href: 'https://stlucieclerk.gov/public-search-gen/official-records-search' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: St. Lucie County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/St.-Lucie-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Port St. Lucie housing market', href: 'https://www.redfin.com/city/15203/FL/Port-St-Lucie/housing-market' },
     ],
   },
 };

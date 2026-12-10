@@ -11,7 +11,7 @@ export const BUSINESS_NAME = 'Cash4HomeFL';
 export const BUSINESS_PHONE = '+15612209399';
 export const BUSINESS_EMAIL = 'hello@cash4homefl.com';
 export const BUSINESS_DESCRIPTION =
-  'Private cash home buyer for Palm Beach, Broward and Martin counties, Florida. We buy houses as-is — no repairs, no fees, no commissions.';
+  'Private cash home buyer for Palm Beach, Broward and Martin counties and Port St. Lucie, Florida. We buy houses as-is — no repairs, no fees, no commissions.';
 
 /** What the business does, used as `serviceType` on every Service node. */
 const SERVICE_TYPE = 'Cash home buying';
@@ -59,15 +59,25 @@ export function zipPlace(zip: string, cityName: string, countyName: string): Pla
   };
 }
 
-/** The whole service area: every county, each listing its cities with pages and any towns its county page covers. */
+/**
+ * The whole service area: every county with a page, each listing its cities with pages and any towns
+ * its county page covers. A county with only city pages (St. Lucie: Port St. Lucie) is listed as
+ * those cities, so the schema does not claim the whole county.
+ */
 export function allServiceAreas(): Place[] {
-  return siteData.counties.map((county) => ({
-    ...countyPlace(county.name),
-    containsPlace: [...county.cities.map((city) => city.name), ...(county.towns ?? [])].map((name) => ({
-      '@type': 'City',
-      name: `${name}, Florida`,
-    })),
-  }));
+  return siteData.counties.flatMap((county): Place[] =>
+    county.hasPage === false
+      ? county.cities.map((city) => cityPlace(city.name, county.name))
+      : [
+          {
+            ...countyPlace(county.name),
+            containsPlace: [...county.cities.map((city) => city.name), ...(county.towns ?? [])].map((name) => ({
+              '@type': 'City',
+              name: `${name}, Florida`,
+            })),
+          },
+        ],
+  );
 }
 
 /** Sitewide business node. No address, geo pin or opening hours: none are published, and there is no physical office. */
