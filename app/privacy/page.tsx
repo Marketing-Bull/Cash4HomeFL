@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             Cash4HomeFL is a private cash home buyer serving Palm Beach, Broward and Martin counties, Florida, owned by{' '}
             {owner.name}. &ldquo;We&rdquo; and &ldquo;us&rdquo; in this policy mean Cash4HomeFL. This policy covers
             cash4homefl.com and the calls, texts and emails that follow a request made on it. Questions go to{' '}
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or {PHONE}.
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or <a href="tel:+15612209399">{PHONE}</a>.
           </p>
 
           <h2>What we collect</h2>
@@ -186,7 +186,7 @@ export default function PrivacyPage() {
             <li>Turn off Google Analytics and the Meta Pixel, as described above.</li>
           </ul>
           <p>
-            Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call or text {PHONE}. We&rsquo;ll answer within 30 days, and
+            Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call or text <a href="tel:+15612209399">{PHONE}</a>. We&rsquo;ll answer within 30 days, and
             we may need to confirm it&rsquo;s you first.
           </p>
 

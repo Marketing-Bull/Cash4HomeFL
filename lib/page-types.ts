@@ -70,6 +70,8 @@ export type PageTemplateProps = {
   metaTitle?: string;
   trust?: string[];
   stats?: StatItem[];
+  /** Contact page: show compact tap-to-call, text and email links in the hero instead of stat cards. */
+  heroContact?: boolean;
   steps?: StepItem[];
   bullets?: string[];
   comparison?: ComparisonRow[];
