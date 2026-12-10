@@ -1856,13 +1856,15 @@ export const cityContent: Record<string, CityContent> = {
           'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
           'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
         ],
-      },      {
+      },
+      {
         heading: 'Inherited homes and probate',
         paragraphs: [
           'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
           'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
         ],
-      },      {
+      },
+      {
         heading: 'When listing makes more sense',
         paragraphs: [
           'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Miramar listing usually takes, listing with an agent will usually get you more than we can pay.',
@@ -1910,6 +1912,1778 @@ export const cityContent: Record<string, CityContent> = {
       { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
       { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
       { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+    ],
+  },
+  'riviera-beach': {
+    reviewed: '2026-12-10',
+    lead:
+      'A code case, an unpaid utility bill, a rental you are done with, or an estate to settle? We buy Riviera Beach houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Riviera Beach? See what the city\'s $150 lien search covers and leaves out, how code fines work, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$408,000', label: 'Median Riviera Beach home sale, 3 months to Nov 2026, up 0.8% on a year earlier', source: 'Redfin' },
+      { value: '87 days', label: 'Median days on the market in Riviera Beach, down from 115 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'City utility and lot cleaning liens',
+        body: 'The city\'s lien search costs $150 per property control number, paid in advance. Its report covers utility and lot cleaning liens only.',
+        href: 'https://www.rivierabch.com/clerk/Lien-Search',
+        linkLabel: 'Riviera Beach Lien Search',
+      },
+      {
+        title: 'Code enforcement liens',
+        body: 'Code liens are not in that report. The city asks you to send your lien search receipt to the City Clerk to get code compliance information.',
+        href: 'https://www.rivierabch.com/Code-Enforcement',
+        linkLabel: 'Riviera Beach Code Enforcement',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Riviera Beach home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'What the Riviera Beach lien search leaves out',
+        paragraphs: [
+          'The city\'s lien search report covers utility and lot cleaning liens only. Code enforcement liens are a separate request to the City Clerk, so a clean report alone does not mean the property is clear.',
+          'If you know of an open code case or an unpaid bill, tell us up front. It does not stop us from making an offer, and city liens can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'How Riviera Beach code fines add up',
+        paragraphs: [
+          'Special Magistrate hearings are held on the third Tuesday of each month, except December. The Special Magistrate can fine up to $250 a day per violation, or up to $500 a day for a repeat violation.',
+          'If the city fixes a problem itself, the owner is billed for the work plus an administrative fee, and an unpaid bill is recorded as a lien. Landlords who renew the city\'s rental certificate of use each year must swear the property is free of city water liens and code violations, so an open case can also hold up a rental.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Riviera Beach listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Riviera Beach?',
+        answer:
+          '$150 per property control number, paid in advance. It covers utility and lot cleaning liens only. Code enforcement information is a separate request to the City Clerk.',
+      },
+      {
+        question: 'How high can Riviera Beach code fines go?',
+        answer:
+          'The Special Magistrate can fine up to $250 a day per violation, or up to $500 a day for a repeat violation, until the problem is fixed.',
+      },
+      {
+        question: 'Can you buy my Riviera Beach house with a code lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Riviera Beach: Lien Search (City Clerk)', href: 'https://www.rivierabch.com/clerk/Lien-Search' },
+      { label: 'City of Riviera Beach: Lien Search (Finance)', href: 'https://www.rivierabch.com/finance-dep/Lien-Search' },
+      { label: 'City of Riviera Beach: Code Enforcement', href: 'https://www.rivierabch.com/Code-Enforcement' },
+      { label: 'City of Riviera Beach: Code Enforcement homeowners guide', href: 'https://rivierabch.com/filestorage/24577/24610/24618/CodeEnforcement_HomeOwnersGuide(Web_Version).pdf' },
+      { label: 'City of Riviera Beach: rental certificate of use renewal affidavit', href: 'https://www.rivierabch.com/filestorage/24577/24756/24776/24778/RENTAL_RENEWAL_AFFIDAVIT_FINAL.pdf' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Riviera Beach housing market', href: 'https://www.redfin.com/city/15696/FL/Riviera-Beach/housing-market' },
+    ],
+  },
+  wellington: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code lien, a house that needs work, an HOA issue, or an estate to settle? We buy Wellington houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Wellington? See why the village\'s Property Assessment Form matters at closing, how code liens can reach your other properties, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$699,000', label: 'Median Wellington home sale, 3 months to Nov 2026, up 3.9% on a year earlier', source: 'Redfin' },
+      { value: '76 days', label: 'Median days on the market in Wellington, down from 97 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'Property Assessment Form',
+        body: 'Wellington asks for a Property Assessment Form before a sale. Skipping it can delay closing, or leave the seller\'s unpaid balances to pass to the buyer or end up as a lien on the property.',
+        href: 'https://www.wellingtonfl.gov/407/Property-Assessment-Form-Lien-Search',
+        linkLabel: 'Wellington Property Assessment Form',
+      },
+      {
+        title: 'Code cases and liens',
+        body: 'An uncorrected violation can go to the Special Magistrate, who can fine up to $250 for each day it continues. Unpaid fines are filed as a lien.',
+        href: 'https://www.wellingtonfl.gov/360/If-You-Received-a-Code-Violation',
+        linkLabel: 'Wellington code violations',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Wellington home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'How a Wellington code lien can follow you',
+        paragraphs: [
+          'The village says its Special Magistrate can fine up to $250 for each day a violation continues, and hearing costs are usually at least $175 and have run as high as $600. Unpaid fines are filed as a lien.',
+          'That lien attaches to every property the owner has in Palm Beach County, not only the one with the violation. Except for homestead property, Florida law lets an unpaid code lien be foreclosed after three months. We buy houses with open code cases and liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Vacant and foreclosure registration',
+        paragraphs: [
+          'Wellington runs a foreclosure and vacant property registration, with a $150 fee. If a house is sitting empty or in foreclosure, check where it stands before you list it.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Wellington listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'What is Wellington\'s Property Assessment Form?',
+        answer:
+          'It is the village\'s lien search for a sale. Wellington says skipping it can delay closing or leave the seller\'s unpaid balances to pass to the buyer or end up as a lien.',
+      },
+      {
+        question: 'Can a code lien on one house affect my other property?',
+        answer:
+          'In Wellington, yes. The village says a code lien attaches to all properties the owner has in Palm Beach County.',
+      },
+      {
+        question: 'Can you buy my Wellington house with a code lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'Village of Wellington: Property Assessment Form (Lien Search)', href: 'https://www.wellingtonfl.gov/407/Property-Assessment-Form-Lien-Search' },
+      { label: 'Village of Wellington: Code compliance FAQ', href: 'https://www.wellingtonfl.gov/faq.aspx?TID=21' },
+      { label: 'Village of Wellington: If you received a code violation', href: 'https://www.wellingtonfl.gov/360/If-You-Received-a-Code-Violation' },
+      { label: 'Village of Wellington: Foreclosure and vacant property information', href: 'https://www.wellingtonfl.gov/2119/Foreclosure-Vacant-Property-Information' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Wellington housing market', href: 'https://www.redfin.com/city/19199/FL/Wellington/housing-market' },
+    ],
+  },
+  'royal-palm-beach': {
+    reviewed: '2026-12-10',
+    lead:
+      'A code fine, a house that needs work, a property in foreclosure, or an estate to settle? We buy Royal Palm Beach houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Royal Palm Beach? See the village\'s lien search fee, how a code case turns into a recorded lien, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$475,000', label: 'Median Royal Palm Beach home sale, 3 months to Nov 2026, down 1.6% on a year earlier', source: 'Redfin' },
+      { value: '77 days', label: 'Median days on the market in Royal Palm Beach, down from 78 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'Village liens',
+        body: 'The village\'s fee schedule lists a standard lien search at $75, with results in 3 to 5 business days.',
+        href: 'https://www.royalpalmbeachfl.gov/DocumentCenter/View/913/Schedule-of-Fees-and-Charges-2-2025',
+        linkLabel: 'Royal Palm Beach fee schedule',
+      },
+      {
+        title: 'Code cases',
+        body: 'A code case starts with a Friendly Reminder that gives 10 days to fix the problem. If it is not fixed, it goes to the Special Magistrate.',
+        href: 'https://royalpalmbeachfl.gov/356/Code-Enforcement-Process',
+        linkLabel: 'Royal Palm Beach code enforcement process',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Royal Palm Beach home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'How a Royal Palm Beach code case becomes a lien',
+        paragraphs: [
+          'The village sends a Friendly Reminder with 10 days to fix a violation. If it is still there, the Special Magistrate holds a violation hearing and decides how much of a fine, if any, to set. Hearings are on the second Wednesday of each month at 5:30 p.m. in the Village Meeting Hall.',
+          'If the problem is still not fixed, a second fine assessment hearing imposes the fine, and the order is recorded at the Palm Beach County Courthouse as a lien. We buy houses with open code cases and liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Houses in foreclosure',
+        paragraphs: [
+          'A property in foreclosure has to be registered with the village every year and inspected at least once a month, and a vacant one must have its registration posted at the property. The registration fee is $200. If your house is in foreclosure, tell us the sale date first.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Royal Palm Beach listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Royal Palm Beach?',
+        answer:
+          'The village\'s fee schedule lists a standard lien search at $75, with results in 3 to 5 business days.',
+      },
+      {
+        question: 'How long do I have to fix a Royal Palm Beach code violation?',
+        answer:
+          'The village\'s Friendly Reminder gives 10 days. After that the case can go to the Special Magistrate, and an unpaid fine is recorded as a lien.',
+      },
+      {
+        question: 'Can you buy my Royal Palm Beach house with a code lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'Village of Royal Palm Beach: Schedule of Fees and Charges', href: 'https://www.royalpalmbeachfl.gov/DocumentCenter/View/913/Schedule-of-Fees-and-Charges-2-2025' },
+      { label: 'Village of Royal Palm Beach: Code Enforcement Process', href: 'https://royalpalmbeachfl.gov/356/Code-Enforcement-Process' },
+      { label: 'Village of Royal Palm Beach: Code Enforcement Special Magistrate', href: 'https://www.royalpalmbeachfl.gov/306/Code-Enforcement-Special-Magistrate' },
+      { label: 'Village of Royal Palm Beach: Foreclosure Registration', href: 'https://www.royalpalmbeachfl.gov/353/Foreclosure-Registration' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Royal Palm Beach housing market', href: 'https://www.redfin.com/city/15962/FL/Royal-Palm-Beach/housing-market' },
+    ],
+  },
+  greenacres: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code case, an unpaid trash bill, an open permit, or an estate to settle? We buy Greenacres houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Greenacres? See what the city\'s $90 lien search covers, how code fines and liens work, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$260,000', label: 'Median Greenacres home sale, 3 months to Nov 2026, down 11.6% on a year earlier', source: 'Redfin' },
+      { value: '94 days', label: 'Median days on the market in Greenacres, down from 103 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'City liens and open permits',
+        body: 'For $90, Greenacres checks unpaid solid waste fees, code cases and violations, and open building permits, with an answer in 1 to 3 business days. One free update is allowed within 90 days.',
+        href: 'https://www.greenacresfl.gov/252/Lien-Search',
+        linkLabel: 'Greenacres Lien Search',
+      },
+      {
+        title: 'Water and sewer balances',
+        body: 'The city\'s lien search does not list water or sewer balances. Check those with the utility that bills the property.',
+        href: 'https://www.greenacresfl.gov/252/Lien-Search',
+        linkLabel: 'Greenacres Lien Search',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Greenacres home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'Ordering a Greenacres lien search',
+        paragraphs: [
+          'The city\'s search covers unpaid solid waste collection fees, code cases and violations, and open building permits. Since 2021 it has been a single $90 fee, with a response in 1 to 3 business days, and the company that paid for it can ask for one free update on the same address within 90 days.',
+          'Water and sewer balances are not on the list, so ask the utility that bills the property. If you know of an open permit or a code case, tell us up front. It does not stop us from making an offer.',
+        ],
+      },
+      {
+        heading: 'Greenacres code fines',
+        paragraphs: [
+          'The city says its Special Magistrate can fine up to $250 a day per violation, or up to $500 a day for a repeat violation, and can authorize liens and foreclosure. We buy houses with open code cases and liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Greenacres listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Greenacres?',
+        answer:
+          '$90, with an answer in 1 to 3 business days. It covers unpaid solid waste fees, code cases and violations, and open building permits.',
+      },
+      {
+        question: 'Does the Greenacres lien search include my water bill?',
+        answer:
+          'The city\'s page does not list water or sewer balances, so check those with the utility that bills the property.',
+      },
+      {
+        question: 'Can you buy my Greenacres house with an open permit or code case?',
+        answer:
+          'Yes. We buy as is, and city liens can be paid from the sale at closing.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Greenacres: Lien Search', href: 'https://www.greenacresfl.gov/252/Lien-Search' },
+      { label: 'City of Greenacres: Code compliance topics of interest', href: 'https://www.greenacresfl.gov/358/Topics-of-Interest' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Greenacres housing market', href: 'https://www.redfin.com/city/6980/FL/Greenacres/housing-market' },
+    ],
+  },
+  lantana: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code case, a vacant house, a property in foreclosure, or an estate to settle? We buy Lantana houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Lantana? See how to order the town\'s lien search, the vacant property registration rules, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$375,000', label: 'Median Lantana home sale, 3 months to Nov 2026, down 25.1% on a year earlier', source: 'Redfin' },
+      { value: '75 days', label: 'Median days on the market in Lantana, down from 79 a year earlier', source: 'Redfin' },
+      ...palmBeachMarket.facts.slice(2),
+    ],
+    keyFactsNote: palmBeachMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the property on the Palm Beach County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://pbcpao.gov/',
+        linkLabel: 'Palm Beach County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill with the Tax Collector. Unpaid taxes can be paid from the sale at closing, but once a tax certificate is sold on them, interest keeps adding up.',
+        href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/',
+        linkLabel: 'Palm Beach County Tax Collector',
+      },
+      {
+        title: 'Town liens',
+        body: 'Lantana\'s lien search is a mailed request with the address, property control number, a self-addressed stamped envelope and a check. It costs $150 for a reply within five business days, or $300 within two.',
+        href: 'https://www.lantana.org/FAQ.aspx',
+        linkLabel: 'Lantana FAQ',
+      },
+      {
+        title: 'Vacant or abandoned property',
+        body: 'A vacant, mortgaged house in default has to be registered with the town\'s Code Enforcement Division within 10 days of the inspection that found it vacant, for $100 a year.',
+        href: 'https://www.lantana.org/317/Abandoned-Vacant-Property-Registration',
+        linkLabel: 'Lantana vacant property registration',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Lantana home is filed with the Palm Beach County Clerk, which also runs foreclosure sales online, generally Monday through Thursday at 10 a.m. If a sale date is set, that is your deadline.',
+        href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates',
+        linkLabel: 'Palm Beach County Clerk: probate',
+      },
+    ],
+    datesTitle: 'The Palm Beach County property tax calendar',
+    dates: taxCalendar({
+      when: 'By June 1',
+      what: 'The Tax Collector sells tax certificates on every parcel with unpaid taxes, on or before June 1 or 60 days after taxes go delinquent, whichever is later.',
+    }),
+    sections: [
+      {
+        heading: 'Ordering a Lantana lien search',
+        paragraphs: [
+          'Mail the request to the town with the address, the property control number, a self-addressed stamped envelope and a check or money order. It costs $150 for a reply within five business days of when the town gets it, or $300 for a reply within two business days.',
+          'If you would rather not wait on the search, we buy houses with liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Lantana code cases and vacant houses',
+        paragraphs: [
+          'An uncorrected violation leads to a citation to appear before the Special Magistrate, who meets at Town Hall about once a month, usually on the third Thursday. The Special Magistrate also sets administrative costs and a fine that takes effect if the violation is not fixed.',
+          'A vacant, mortgaged house in default must be registered within 10 days, for $100 a year, and inspected every two weeks. If an inherited or empty house is in that position, tell us and we will factor it into the offer.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Palm Beach County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Lantana listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Lantana?',
+        answer:
+          '$150 for a reply within five business days, or $300 within two. The request is mailed with the property control number, a self-addressed stamped envelope and a check or money order.',
+      },
+      {
+        question: 'Does my empty house need to be registered in Lantana?',
+        answer:
+          'A vacant, mortgaged house in default does. It must be registered within 10 days of the inspection that found it vacant, for $100 a year.',
+      },
+      {
+        question: 'Can you buy my Lantana house with an open code case?',
+        answer:
+          'Yes. We buy as is, and city liens can be paid from the sale at closing.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'Town of Lantana: FAQ', href: 'https://www.lantana.org/FAQ.aspx' },
+      { label: 'Town of Lantana: Abandoned and Vacant Property Registration', href: 'https://www.lantana.org/317/Abandoned-Vacant-Property-Registration' },
+      { label: 'Palm Beach County Property Appraiser', href: 'https://pbcpao.gov/' },
+      { label: 'Palm Beach County Property Appraiser: FAQ', href: 'https://pbcpao.gov/faq.htm' },
+      { label: 'Palm Beach County Tax Collector: tax certificates and deeds', href: 'https://www.pbctax.gov/taxes/property-tax/tax-certificates-and-deeds/' },
+      { label: 'Palm Beach County Clerk: probate of estates', href: 'https://www.mypalmbeachclerk.com/departments/courts/probate-of-estates' },
+      { label: 'Palm Beach County Clerk: foreclosures', href: 'https://www.mypalmbeachclerk.com/departments/courts/foreclosures' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates and certificate sales', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Palm Beach County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Palm-Beach-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Lantana housing market', href: 'https://www.redfin.com/city/10004/FL/Lantana/housing-market' },
+    ],
+  },
+  davie: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code case, an open permit, a water bill, or an estate to settle? We buy Davie houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Davie? See what the town\'s lien search and estoppel letter cover and cost, how code fines work, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$532,000', label: 'Median Davie home sale, 3 months to Nov 2026, down 1.0% on a year earlier', source: 'Redfin' },
+      { value: '72 days', label: 'Median days on the market in Davie, down from 92 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'Town liens, permits and utility balances',
+        body: 'Davie\'s lien search comes with an estoppel letter. It costs $170 per folio for 3 to 4 business days, or $185 for 48 business hours, and covers liens, fines, open violations, unpaid utility balances, special assessments and open or expired permits.',
+        href: 'https://www.davie-fl.gov/957/Lien-Search-Request',
+        linkLabel: 'Davie Lien Search Request',
+      },
+      {
+        title: 'County-recorded liens',
+        body: 'The town suggests also checking Broward County\'s public records for liens that are not the town\'s.',
+        href: 'https://www.davie-fl.gov/957/Lien-Search-Request',
+        linkLabel: 'Davie Lien Search Request',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Davie house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'What the Davie lien search covers',
+        paragraphs: [
+          'The Town Clerk\'s search checks water and sewer agreements, lot clearing, special assessments, open code violations, pending or recorded liens, unsafe structures, unpaid utility balances, and open and expired permits, and the estoppel letter gives the payoff amounts. It costs $170 per folio for 3 to 4 business days, or $185 for 48 business hours if received before 2 p.m.',
+          'Liens recorded by others, not the town, will not be on it, so the town suggests checking Broward County\'s public records too. If you know of an open permit or code case, tell us up front. It does not stop us from making an offer.',
+        ],
+      },
+      {
+        heading: 'How Davie code fines add up',
+        paragraphs: [
+          'A violation that is not fixed goes before a Special Magistrate, who must be a Florida Bar attorney. Fines can reach $1,000 a day per violation, or $5,000 a day for a repeat violation, and an unpaid order can be filed as a code lien in the county records.',
+          'If the town has to fix a nuisance itself, it charges the cost and administrative fees to the owner and records them. We buy houses with open code cases and liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Davie listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Davie?',
+        answer:
+          '$170 per folio for 3 to 4 business days, or $185 for 48 business hours. It comes with an estoppel letter showing payoff amounts.',
+      },
+      {
+        question: 'How high can Davie code fines go?',
+        answer:
+          'Up to $1,000 a day per violation, or $5,000 a day for a repeat violation, and an unpaid order can become a lien.',
+      },
+      {
+        question: 'Can you buy my Davie house with open permits or a code lien?',
+        answer:
+          'Yes. We buy as is, and town liens can be paid from the sale at closing.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'Town of Davie: Lien Search Request', href: 'https://www.davie-fl.gov/957/Lien-Search-Request' },
+      { label: 'Town of Davie: Special Magistrate', href: 'https://www.davie-fl.gov/896/Special-Magistrate' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Davie housing market', href: 'https://www.redfin.com/city/4292/FL/Davie/housing-market' },
+    ],
+  },
+  sunrise: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code citation, a utility balance, a special assessment, or an estate to settle? We buy Sunrise houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Sunrise? See what the city\'s $100 lien search covers, how code fines and reductions are heard, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$330,000', label: 'Median Sunrise home sale, 3 months to Nov 2026, down 10.1% on a year earlier', source: 'Redfin' },
+      { value: '77 days', label: 'Median days on the market in Sunrise, down from 106 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens and utility balances',
+        body: 'For $100 per address, account or folio, Sunrise checks special assessments, what it takes to close the utility account, and code enforcement citations and liens. Results take 3 to 5 business days and are good for 30 days.',
+        href: 'https://www.sunrisefl.gov/departments-services/city-clerk/public-records-lien-searches',
+        linkLabel: 'Sunrise lien searches',
+      },
+      {
+        title: 'Code cases',
+        body: 'Code cases are heard by a Special Magistrate on the third Monday of each month at 1 p.m., and the Special Magistrate can set fines for not complying.',
+        href: 'https://www.sunrisefl.gov/departments-services/community-development/code-enforcement',
+        linkLabel: 'Sunrise Code Enforcement',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Sunrise house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'Ordering a Sunrise lien search',
+        paragraphs: [
+          'The City Clerk\'s search covers special assessments, the amounts due to close public service (utility) accounts, and code enforcement citations and liens. It costs $100 per address, account or folio, takes 3 to 5 business days, and is good for 30 days.',
+          'Sunrise also runs utilities for some customers in Davie and Weston, so its utility liens can show up on homes outside the city. If you know of an unpaid bill or a code citation, tell us up front. It does not stop us from making an offer.',
+        ],
+      },
+      {
+        heading: 'Code fines and reductions in Sunrise',
+        paragraphs: [
+          'Code cases go before a Special Magistrate on the third Monday of each month. The hearing agendas include fine reductions and lien amnesty requests, so a fine is not always the final word.',
+          'If you would rather not go through that, we buy houses with code fines and liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Sunrise listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Sunrise?',
+        answer:
+          '$100 per address, account or folio, with results in 3 to 5 business days. A search is good for 30 days.',
+      },
+      {
+        question: 'Can a Sunrise code fine be reduced?',
+        answer:
+          'The Special Magistrate\'s monthly agendas include fine reductions and lien amnesty requests. Ask Code Enforcement how to apply.',
+      },
+      {
+        question: 'Can you buy my Sunrise house with a code lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Sunrise: Public Records and Lien Searches', href: 'https://www.sunrisefl.gov/departments-services/city-clerk/public-records-lien-searches' },
+      { label: 'City of Sunrise: FAQs', href: 'https://www.sunrisefl.gov/residents/faq' },
+      { label: 'City of Sunrise: Code Enforcement', href: 'https://www.sunrisefl.gov/departments-services/community-development/code-enforcement' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Sunrise housing market', href: 'https://www.redfin.com/city/17814/FL/Sunrise/housing-market' },
+    ],
+  },
+  tamarac: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code lien, an open permit, a housing assistance lien, or an estate to settle? We buy Tamarac houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Tamarac? See what the city\'s $159 lien search covers, how lien settlements work when a buyer fixes the violation, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$287,000', label: 'Median Tamarac home sale, 3 months to Nov 2026, down 10.2% on a year earlier', source: 'Redfin' },
+      { value: '92 days', label: 'Median days on the market in Tamarac, down from 108 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens, permits and utility balances',
+        body: 'Tamarac\'s $159 lien search covers open permits, water, sewer and garbage balances, Special Magistrate cases and housing liens such as CDBG and SHIP loans. Allow 7 to 10 business days; there is no rush option.',
+        href: 'https://www.tamarac.gov/1024/Lien-Search-Request',
+        linkLabel: 'Tamarac Lien Search Request',
+      },
+      {
+        title: 'Code lien settlement',
+        body: 'The city offers lien settlements for a $50 application fee. If the property is not in compliance, the settlement can depend on the buyer agreeing to fix it by a deadline after closing.',
+        href: 'https://www.tamarac.gov/DocumentCenter/View/11912/01---Lien-Settlement-Request-Form-6-2024',
+        linkLabel: 'Tamarac lien settlement request',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Tamarac house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'What the Tamarac lien search covers',
+        paragraphs: [
+          'For $159, the city checks open building permits, water, sewer and garbage balances, account deposits, Special Magistrate cases for building, code, business license and fire prevention, and housing liens such as CDBG and SHIP loans. Allow 7 to 10 business days; there is no rush service.',
+          'Final utility bills come 4 to 6 weeks after closing, and a balance update is free within 60 days of the search. The city notes other agencies may have their own liens on the property.',
+        ],
+      },
+      {
+        heading: 'Settling a Tamarac code lien when you sell',
+        paragraphs: [
+          'The city takes lien settlement requests for a $50 application fee, and they take about 3 to 4 weeks. If the property is not in compliance, the city can offer a settlement on the condition that the buyer signs an agreement to fix it by a set deadline after closing. A vacant property has to be registered before a request is processed.',
+          'That fits a cash sale: we can be the buyer who takes on the repairs, so you do not have to fix the violation first.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Tamarac listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Tamarac?',
+        answer:
+          '$159, paid online, with 7 to 10 business days to process. There is no rush service.',
+      },
+      {
+        question: 'Can I settle a Tamarac code lien if the violation is not fixed yet?',
+        answer:
+          'Possibly. The city can offer a settlement on the condition that the buyer agrees to fix the violation by a deadline after closing. The application fee is $50.',
+      },
+      {
+        question: 'Can you buy my Tamarac house with a code lien on it?',
+        answer:
+          'Yes. We can take on the repairs as the buyer, and the settled lien can be paid from the sale at closing.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Tamarac: Lien Search Request', href: 'https://www.tamarac.gov/1024/Lien-Search-Request' },
+      { label: 'City of Tamarac: Lien Settlement Request Form', href: 'https://www.tamarac.gov/DocumentCenter/View/11912/01---Lien-Settlement-Request-Form-6-2024' },
+      { label: 'City of Tamarac: Vacant Property Registry', href: 'https://www.tamarac.gov/1624/Vacant-Property-Registry' },
+      { label: 'City of Tamarac: Landlord Registration', href: 'https://www.tamarac.gov/1645/Landlord-Registration' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Tamarac housing market', href: 'https://www.redfin.com/city/18064/FL/Tamarac/housing-market' },
+    ],
+  },
+  'deerfield-beach': {
+    reviewed: '2026-12-10',
+    lead:
+      'A code lien, a house that needs work, a property in foreclosure, or an estate to settle? We buy Deerfield Beach houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Deerfield Beach? See where the city sends lien searches, how to ask for fine relief or a partial lien release, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$264,000', label: 'Median Deerfield Beach home sale, 3 months to Nov 2026, down 11.9% on a year earlier', source: 'Redfin' },
+      { value: '90 days', label: 'Median days on the market in Deerfield Beach, down from 109 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens',
+        body: 'Deerfield Beach sends lien searches to an outside service, Lien Library, linked from the city\'s Code Compliance page.',
+        href: 'https://www.deerfield-beach.com/358/Code-Compliance',
+        linkLabel: 'Deerfield Beach Code Compliance',
+      },
+      {
+        title: 'Code fine relief',
+        body: 'The city says you do not need an attorney to ask the Special Magistrate for relief or a fine reduction.',
+        href: 'https://www.deerfield-beach.com/DocumentCenter/View/21416/Application-for-Relief-Instructions_5-2026---ADA',
+        linkLabel: 'Deerfield Beach application for relief',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Deerfield Beach house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'Code fines, relief and lien releases in Deerfield Beach',
+        paragraphs: [
+          'The city says it is not necessary to hire an attorney to ask for relief or a fine reduction. Questions about cases in the hearing process, including mitigation, go to the Senior Special Magistrate\'s office.',
+          'To release a code lien from just one property, the city takes a Partial Release of Lien request with a $250 non-refundable deposit per folio and a Lien Library report from the last 30 days. The city may also collect a share of other balances such as utilities and special assessments, and the Code Compliance Manager decides the amount or can deny it.',
+        ],
+      },
+      {
+        heading: 'Vacant and abandoned houses',
+        paragraphs: [
+          'If a mortgaged house is found vacant, the city treats it as abandoned and the lender must register it within 10 days of the inspection, with a $150 annual fee. If your house is empty and behind on the mortgage, tell us where things stand first.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Deerfield Beach listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How do I get a lien search in Deerfield Beach?',
+        answer:
+          'The city\'s Code Compliance page sends lien searches to an outside service, Lien Library. The city does not publish its own lien search fee.',
+      },
+      {
+        question: 'Do I need a lawyer to ask for a Deerfield Beach fine reduction?',
+        answer:
+          'No. The city\'s instructions say it is not necessary to hire an attorney to ask for relief or a fine reduction.',
+      },
+      {
+        question: 'Can you buy my Deerfield Beach house with a code lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Deerfield Beach: Code Compliance', href: 'https://www.deerfield-beach.com/358/Code-Compliance' },
+      { label: 'City of Deerfield Beach: Application for Relief instructions (May 2026)', href: 'https://www.deerfield-beach.com/DocumentCenter/View/21416/Application-for-Relief-Instructions_5-2026---ADA' },
+      { label: 'City of Deerfield Beach: Partial Release of Lien request form', href: 'https://www.deerfield-beach.com/DocumentCenter/View/21472/Partial_Release_of_Lien_Request_Form_FILLABLE_05282026' },
+      { label: 'City of Deerfield Beach: Abandoned property registration form', href: 'https://www.deerfield-beach.com/DocumentCenter/View/8900/Registration--Abandoned-PropertyForm-REVISED-12-21' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Deerfield Beach housing market', href: 'https://www.redfin.com/city/4362/FL/Deerfield-Beach/housing-market' },
+    ],
+  },
+  lauderhill: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code lien, a rental you are done with, a vacant house, or an estate to settle? We buy Lauderhill houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Lauderhill? See who handles city lien searches, how the city\'s lien reduction amnesty has worked, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$210,000', label: 'Median Lauderhill home sale, 3 months to Nov 2026, down 30.6% on a year earlier', source: 'Redfin' },
+      { value: '92 days', label: 'Median days on the market in Lauderhill, down from 113 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens',
+        body: 'Since April 2021, Lauderhill\'s lien and estoppel requests go through Orange Lien Data, with a $12.50 city fee added. The report covers only liens issued by the city, and a city lien must be paid before the transfer.',
+        href: 'https://www.lauderhill-fl.gov/departments/code-enforcement/lien-search',
+        linkLabel: 'Lauderhill lien search',
+      },
+      {
+        title: 'Code liens and mitigation',
+        body: 'An uncorrected violation is fined and eventually liened, and every violation must be fixed before you can apply for mitigation.',
+        href: 'https://www.lauderhill-fl.gov/departments/code-enforcement/code-compliance-procedures',
+        linkLabel: 'Lauderhill code compliance procedures',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Lauderhill house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'What the Lauderhill lien search covers',
+        paragraphs: [
+          'Lauderhill stopped answering estoppel requests itself in 2021. Orange Lien Data handles them, with a $12.50 city fee added, and reports only liens issued by the City of Lauderhill.',
+          'The city says a full search should still be done by the title company or a real estate attorney, and that a city lien must be paid before the property is transferred. We can pay it from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Lauderhill\'s lien reduction amnesty',
+        paragraphs: [
+          'The city has run a limited-time Lien Reduction Amnesty Program that cut code liens to 1% of the lien total for homesteaded homes and 2.5% for other properties, plus administrative fees. Nuisance abatement and cost recovery charges, such as mowing and board-ups, are not reduced, and missing the 60-day payment deadline puts the full amount back with interest.',
+          'Check with the city whether the program is open when you sell. If it is not, or the violation cannot be fixed first, we buy houses with code liens as they are.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Lauderhill listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How do I get a lien search in Lauderhill?',
+        answer:
+          'Through Orange Lien Data, which has handled the city\'s lien and estoppel requests since April 2021, with a $12.50 city fee added. It reports only City of Lauderhill liens.',
+      },
+      {
+        question: 'Can a Lauderhill code lien be reduced?',
+        answer:
+          'The city has run a limited-time amnesty that cut code liens to 1% for homesteaded homes and 2.5% for others, plus fees. All violations must be fixed before you apply for mitigation.',
+      },
+      {
+        question: 'Can you buy my Lauderhill house with a code lien on it?',
+        answer:
+          'Yes. The lien can be paid from the sale at closing, so you do not have to clear it first.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Lauderhill: Lien Search', href: 'https://www.lauderhill-fl.gov/departments/code-enforcement/lien-search' },
+      { label: 'City of Lauderhill: Code Compliance Procedures', href: 'https://www.lauderhill-fl.gov/departments/code-enforcement/code-compliance-procedures' },
+      { label: 'City of Lauderhill: Lien Reduction Amnesty Program', href: 'https://www.lauderhill-fl.gov/departments/code-enforcement/lien-reduction-amnesty-program' },
+      { label: 'City of Lauderhill: Vacant property instructions', href: 'https://www.lauderhill-fl.gov/home/showpublisheddocument/930/638830090781430000' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Lauderhill housing market', href: 'https://www.redfin.com/city/10063/FL/Lauderhill/housing-market' },
+    ],
+  },
+  'coconut-creek': {
+    reviewed: '2026-12-10',
+    lead:
+      'An open permit, a utility balance, a vacant house, or an estate to settle? We buy Coconut Creek houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Coconut Creek? See what the city\'s lien search covers, its $50 to $150 fees and turnaround, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$300,000', label: 'Median Coconut Creek home sale, 3 months to Nov 2026, up 5.1% on a year earlier', source: 'Redfin' },
+      { value: '96 days', label: 'Median days on the market in Coconut Creek, down from 119 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens, permits and utility balances',
+        body: 'Coconut Creek\'s online lien search covers water, sewer and garbage balances, deposits, outstanding invoices, open building permits, and building and code enforcement cases. It costs $50 for 5 business days, $75 for 3, or $150 for 1.',
+        href: 'https://www3.coconutcreek.gov/finance/lien_online.aspx',
+        linkLabel: 'Coconut Creek online lien request',
+      },
+      {
+        title: 'County charges',
+        body: 'The city\'s search does not cover property tax, solid waste assessments or fire assessments. Broward County handles those.',
+        href: 'https://www3.coconutcreek.gov/finance/lien_online.aspx',
+        linkLabel: 'Coconut Creek online lien request',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Coconut Creek house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'Ordering a Coconut Creek lien search',
+        paragraphs: [
+          'The city\'s online request checks water, sewer and garbage balances, account deposits, outstanding invoices, open building permits with their numbers, and building and code enforcement cases. A standard request is $50 for 5 business days, $75 for 3, and $150 for 1.',
+          'Business days there are Monday through Thursday, so Fridays and city holidays do not count. Property tax, solid waste and fire assessments are Broward County\'s, not the city\'s.',
+        ],
+      },
+      {
+        heading: 'Vacant and abandoned houses',
+        paragraphs: [
+          'If a mortgaged house is found vacant, the city treats it as abandoned and the lender must register it within 10 days of the inspection, with a $150 annual fee per property. If your house is empty and behind on the mortgage, tell us where things stand first. We buy houses in that position as they are.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Coconut Creek listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Coconut Creek?',
+        answer:
+          '$50 for 5 business days, $75 for 3, or $150 for 1. The city counts only Monday through Thursday as business days.',
+      },
+      {
+        question: 'Does the Coconut Creek lien search include property taxes?',
+        answer:
+          'No. Property tax, solid waste assessments and fire assessments are handled by Broward County.',
+      },
+      {
+        question: 'Can you buy my Coconut Creek house with an open permit?',
+        answer:
+          'Yes. We buy as is, and city balances can be paid from the sale at closing.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Coconut Creek: Online Lien Request', href: 'https://www3.coconutcreek.gov/finance/lien_online.aspx' },
+      { label: 'City of Coconut Creek: Abandoned Property Registration', href: 'https://coconutcreek.gov/government/city-directory/resilient-design-and-development/code-compliance/abandoned-real-property1/abandoned-property-registration' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Coconut Creek housing market', href: 'https://www.redfin.com/city/3461/FL/Coconut-Creek/housing-market' },
+    ],
+  },
+  margate: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code fine, an open permit, a rental you are done with, or an estate to settle? We buy Margate houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Margate? See what the city\'s lien search costs and leaves out, how to ask for a fine reduction, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$302,000', label: 'Median Margate home sale, 3 months to Nov 2026, down 4.0% on a year earlier', source: 'Redfin' },
+      { value: '77 days', label: 'Median days on the market in Margate, down from 106 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens and code violations',
+        body: 'Margate\'s lien inquiry costs $75 for 3 to 5 business days, or $150 for 24 hours. Searches over an hour of clerical time add $25 an hour.',
+        href: 'https://margatefl-other-forms.app.transform.civicplus.com/forms/40943',
+        linkLabel: 'Margate lien inquiry form',
+      },
+      {
+        title: 'Open permits',
+        body: 'The lien inquiry does not cover open permits. The city has a separate online permit research form for those.',
+        href: 'https://www.margatefl.com/454/Forms',
+        linkLabel: 'Margate forms',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Margate house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'What the Margate lien search leaves out',
+        paragraphs: [
+          'The city\'s lien inquiry checks for outstanding liens and code violations. It costs $75 for 3 to 5 business days, or $150 for 24 hours, and rush requests that arrive after 4 p.m. on a Thursday may wait until the next week.',
+          'Open permits are a separate request on the city\'s permit research form. If you know of a permit that was never closed, tell us up front. It does not stop us from making an offer.',
+        ],
+      },
+      {
+        heading: 'Asking Margate to reduce a code fine',
+        paragraphs: [
+          'The Special Magistrate can set fines and enforcement costs, and hears cases on the fourth Tuesday of each month, or the third Tuesday in December. The city takes reduction of fine requests, including an expedited option, and the form asks whether the violation is now in compliance and whether the property is in foreclosure.',
+          'If fixing the violation first is the problem, we buy houses with code fines and liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Margate listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Margate?',
+        answer:
+          '$75 for 3 to 5 business days, or $150 for 24 hours. Open permits are a separate request.',
+      },
+      {
+        question: 'Can a Margate code fine be reduced?',
+        answer:
+          'You can ask. The city has a reduction of fine request, with an expedited option, that asks whether the violation is now in compliance.',
+      },
+      {
+        question: 'Can you buy my Margate house with an open permit or code fine?',
+        answer:
+          'Yes. We buy as is, and city liens can be paid from the sale at closing.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Margate: Lien Inquiry form', href: 'https://margatefl-other-forms.app.transform.civicplus.com/forms/40943' },
+      { label: 'City of Margate: Forms', href: 'https://www.margatefl.com/454/Forms' },
+      { label: 'City of Margate: Special Magistrate', href: 'https://www.margatefl.com/726/Special-Magistrate' },
+      { label: 'City of Margate: Request for Reduction of Fine', href: 'https://margatefl-city-clerk.app.transform.civicplus.com/forms/33612' },
+      { label: 'City of Margate: Registration of Foreclosure Property', href: 'https://www.margatefl.com/892/Registration-of-Foreclosure-Property' },
+      { label: 'City of Margate: Fee Structure (rental registration)', href: 'https://www.margatefl.com/793/Fee-Structure' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Margate housing market', href: 'https://www.redfin.com/city/10973/FL/Margate/housing-market' },
+    ],
+  },
+  weston: {
+    reviewed: '2026-12-10',
+    lead:
+      'A code lien, an HOA issue, an open permit, or an estate to settle? We buy Weston houses and condos as they are, with no fees or commissions charged to you.',
+    metaDescription:
+      'Selling in Weston? See what the city\'s $250 lien search covers in Indian Trace and Bonaventure, how code liens are settled, local sale times and tax dates, then get an as-is cash offer.',
+    stats: [],
+    keyFacts: [
+      { value: '$749,000', label: 'Median Weston home sale, 3 months to Nov 2026, up 1.3% on a year earlier', source: 'Redfin' },
+      { value: '95 days', label: 'Median days on the market in Weston, up from 86 a year earlier', source: 'Redfin' },
+      ...browardMarket.facts.slice(2),
+    ],
+    keyFactsNote: browardMarket.note,
+    checklist: [
+      {
+        title: 'Who owns it on paper',
+        body: 'Look up the house on the Broward County Property Appraiser\'s site. If a parent who died is still the owner of record, probate or a new deed comes before any sale. The record also shows the homestead exemption that next year\'s tax bill depends on.',
+        href: 'https://bcpa.net/recmenu.asp',
+        linkLabel: 'Broward County Property Appraiser',
+      },
+      {
+        title: 'Unpaid property taxes',
+        body: 'Check the bill on the county\'s tax site. Unpaid taxes can be paid from the sale at closing. In 2026 Broward sold certificates on unpaid taxes starting May 27, so a late bill gets more expensive after that.',
+        href: 'https://broward.county-taxes.com/',
+        linkLabel: 'Broward County property taxes',
+      },
+      {
+        title: 'City liens and open permits',
+        body: 'Weston\'s lien search is $250 per parcel, with 5 business days to process. In Indian Trace it covers water and sewer, code cases and liens, and open permits. In Bonaventure, water and sewer are billed by the City of Sunrise.',
+        href: 'https://www.westonfl.org/government/finance/estoppels-and-lien-search',
+        linkLabel: 'Weston estoppels and lien search',
+      },
+      {
+        title: 'HOA',
+        body: 'Most Weston homes are in a private development with a homeowners association. Ask the HOA for its own estoppel and any open violations.',
+        href: 'https://www.westonfl.org/residents/homeowners-associations-hoas',
+        linkLabel: 'Weston homeowners associations',
+      },
+      {
+        title: 'Flood zone',
+        body: 'Look up the property on FEMA\'s flood maps. In a high-risk zone, a buyer with a federally backed mortgage has to carry flood insurance, which shrinks what many buyers can offer. A cash buyer has no lender.',
+        href: 'https://msc.fema.gov/portal/search',
+        linkLabel: 'FEMA Flood Map Service Center',
+      },
+      {
+        title: 'Probate or foreclosure cases',
+        body: 'Probate for a Weston house is filed with the Broward County Clerk of Courts, which also runs foreclosure sales online. If a sale date is set, that is your deadline, so tell us the date first.',
+        href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship',
+        linkLabel: 'Broward Clerk: Probate and Guardianship',
+      },
+    ],
+    datesTitle: 'The Broward County property tax calendar',
+    dates: taxCalendar({
+      when: 'Late May',
+      what: 'Broward sells tax certificates online on every parcel still unpaid. In 2026 the sale started May 27, and payments had to arrive by 5 p.m. the day before.',
+    }),
+    sections: [
+      {
+        heading: 'What the Weston lien search covers',
+        paragraphs: [
+          'The city\'s search costs $250 per parcel and takes 5 business days. For homes in Indian Trace it covers water and sewer, pending code violations and code liens, and open permits. For Bonaventure it covers code and permits, and water and sewer are a separate check with the City of Sunrise.',
+          'The city also bills non-ad valorem assessments for trash, fire and the Bonaventure or Indian Trace development districts on the property tax bill. Most homes are in an HOA too, so the association\'s own balance is a separate check.',
+        ],
+      },
+      {
+        heading: 'How Weston code liens are settled',
+        paragraphs: [
+          'A violation not fixed in time goes before a Special Magistrate. Fines can reach $1,000 a day, $5,000 a day for a repeat violation, or $15,000 for one that cannot be undone, and a recorded order becomes a lien that lasts 20 years.',
+          'The city code lets the City Manager, with the City Attorney, negotiate and settle Special Magistrate fines and liens once the violation has been fixed. If fixing it is the hard part, we buy houses with code liens as they are, and they can be paid from the sale at closing.',
+        ],
+      },
+      {
+        heading: 'Older condo buildings and milestone inspections',
+        paragraphs: [
+          'Florida law requires a structural milestone inspection for condo buildings three stories or taller by December 31 of the year the building turns 30, and every 10 years after that. The local building department can require it sooner for buildings near salt water. Repairs the inspection turns up are paid for by the unit owners through the association.',
+          'If you own a unit in an older building, buyers and their lenders will ask where the inspection and any assessment stand. Condos can work for us, depending on the building. Tell us what the association has told you and we will say plainly whether we can make an offer.',
+        ],
+      },
+      {
+        heading: 'Inherited homes and probate',
+        paragraphs: [
+          'When a home changes owners, the Broward County Property Appraiser reassesses it at full market value as of the next January 1. In most cases a parent\'s homestead cap does not pass to adult children who inherit, so the tax bill can jump. Florida law makes exceptions for a surviving spouse, a minor child or a dependent who lived in the home.',
+          'Since July 1, 2026, Florida\'s faster summary administration has covered estates worth $150,000 or less, not counting property that is exempt from creditors, and any estate where the person died more than two years ago. We can agree on a price while probate is open and close once someone has authority to sell.',
+        ],
+      },
+      {
+        heading: 'When listing makes more sense',
+        paragraphs: [
+          'If your home is in good shape, has no liens or open permits, and you can wait the two to three months a Weston listing usually takes, listing with an agent will usually get you more than we can pay.',
+          'A cash sale fits when a lien, a needed repair, a condo assessment or an estate is in the way, or when you need to know the closing date.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How much is a lien search in Weston?',
+        answer:
+          '$250 per parcel, with 5 business days to process. In Bonaventure, water and sewer balances are checked with the City of Sunrise.',
+      },
+      {
+        question: 'Can a Weston code lien be settled for less?',
+        answer:
+          'Once the violation is fixed, the city code lets the City Manager, with the City Attorney, negotiate and settle the fine or lien.',
+      },
+      {
+        question: 'Can you buy my Weston house with an HOA violation or code lien?',
+        answer:
+          'Yes. We buy as is, and liens and balances can be paid from the sale at closing.',
+      },
+      {
+        question: 'Will the taxes go up if I keep my parent\'s home for a while?',
+        answer:
+          'Usually, if you are an adult child who does not live there. The Property Appraiser reassesses at market value on the January 1 after it changes owners. The cap can carry over for a surviving spouse, a minor child or a dependent who lived in the home.',
+      },
+    ],
+    sources: [
+      { label: 'City of Weston: Estoppels and Lien Search', href: 'https://www.westonfl.org/government/finance/estoppels-and-lien-search' },
+      { label: 'City of Weston: Code lien search', href: 'https://www.westonfl.org/government/code-enforcement/code-lien-search' },
+      { label: 'City of Weston: Code citations', href: 'https://www.westonfl.org/government/code-enforcement/code-citations' },
+      { label: 'City of Weston Code of Ordinances, sections 31.22 to 31.23', href: 'https://codelibrary.amlegal.com/codes/weston/latest/weston_fl/0-0-0-1425' },
+      { label: 'City of Weston: Homeowners Associations', href: 'https://www.westonfl.org/residents/homeowners-associations-hoas' },
+      { label: 'City of Weston: Finance FAQs', href: 'https://www.westonfl.org/government/finance/faqs' },
+      { label: 'Broward County Property Appraiser: property search', href: 'https://bcpa.net/recmenu.asp' },
+      { label: 'Broward County Property Appraiser: FAQ', href: 'https://bcpa.net/faq.asp' },
+      { label: 'Broward County Tax Collector: 2026 tax certificate sale notice', href: 'https://content.civicplus.com/api/assets/fl-browardcounty-legalnotices/9643f094-bbca-4823-95b0-10bdfeba4009' },
+      { label: 'Broward Clerk of Courts: Probate and Guardianship', href: 'https://www.browardclerk.org/Divisions/ProbateAndGuardianship' },
+      { label: 'Broward Clerk of Courts: Circuit Civil (foreclosure sales)', href: 'https://www.browardclerk.org/divisions/circuitcivil' },
+      { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/search' },
+      { label: 'City of Fort Lauderdale: flood insurance and federally backed mortgages', href: 'https://www.fortlauderdale.gov/Residents/Floods-and-Flood-Insurance' },
+      { label: 'Florida Statutes 553.899 (2026): condo milestone inspections', href: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+      { label: 'Florida Statutes 193.155 (2026): homestead assessment cap', href: 'https://www.flsenate.gov/Laws/Statutes/2026/193.155' },
+      { label: 'Florida Statutes 735.201 (2026): summary administration', href: 'https://www.flsenate.gov/laws/statutes/2026/735.201' },
+      { label: 'Florida Statutes chapter 197 (2026): tax dates, certificate sales and tax deeds', href: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter197' },
+      { label: 'MIAMI REALTORS + RWorld: Broward County single-family market detail, October 2026', href: 'https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/11/Broward-County_Single-Family-Homes_2026-10_Detail.pdf' },
+      { label: 'Florida Department of Revenue: 2025 County Profiles', href: 'https://floridarevenue.com/property/Documents/2025_County_Profiles.pdf' },
+      { label: 'Florida OIR: Property Insurance Stability Report, July 2026', href: 'https://floir.gov/docs-sf/default-source/property-and-casualty/stability-unit-reports/july-2026-isu-report.pdf' },
+      { label: 'Redfin: Weston housing market', href: 'https://www.redfin.com/city/19368/FL/Weston/housing-market' },
     ],
   },
 };
