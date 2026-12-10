@@ -494,11 +494,7 @@ export function buildContactPageProps(searchParams?: Record<string, string | str
     lead: 'Use the form below or call/text if that is faster. We will review the property and get back to you.',
     metaDescription: 'Send your property details to Cash4HomeFL for a free, no-obligation cash offer in Palm Beach, Broward or Martin County. No repairs, no fees. Call or text.',
     trust: ['Call or text', 'South Florida', 'No obligation'],
-    stats: [
-      { label: 'Phone', value: '(561) 220-9399' },
-      { label: 'Email', value: 'hello@cash4homefl.com' },
-      { label: 'Coverage', value: 'Palm Beach, Broward and Martin counties' },
-    ],
+    heroContact: true,
     steps: commonSteps,
     bullets: ['Call if you prefer', 'Text if that is easier', 'Use the form for quick details'],
     areas: ['Palm Beach County', 'Broward County', 'Martin County'],

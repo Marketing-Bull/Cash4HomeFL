@@ -7,7 +7,7 @@ import { LeadForm } from '@/components/LeadForm';
 import { ScrollToFormLink } from '@/components/ScrollToFormLink';
 import { BenefitChecklist } from '@/components/BenefitChecklist';
 import { SellerBenefits } from '@/components/SellerBenefits';
-import { buildArticleSchema, buildServiceSchema, type ServiceSchemaInput } from '@/lib/schema';
+import { BUSINESS_EMAIL, BUSINESS_PHONE, buildArticleSchema, buildServiceSchema, type ServiceSchemaInput } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site-url';
 import { owner } from '@/lib/owner';
 import { getPageImages, photos, type PagePhoto } from '@/lib/page-images';
@@ -22,6 +22,35 @@ function breakableEmail(email: string): ReactNode[] {
 /* Keeps "220-9399" together so a phone number wraps only at the space after the area code. */
 function noBreakPhoneHyphen(value: string): string {
   return /^\(\d{3}\) \d{3}-\d{4}$/.test(value) ? value.replace('-', '\u2011') : value;
+}
+
+/* Compact tap-to-call, text and email links for the Contact page hero. */
+function HeroContactLinks() {
+  return (
+    <div className="hero-contact">
+      <div className="hero-contact__links">
+        <a className="hero-contact__link" href={`tel:${BUSINESS_PHONE}`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
+          </svg>
+          Call (561) 220&#8209;9399
+        </a>
+        <a className="hero-contact__link" href={`sms:${BUSINESS_PHONE}`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z" />
+          </svg>
+          Text us
+        </a>
+        <a className="hero-contact__link" href={`mailto:${BUSINESS_EMAIL}`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+          {BUSINESS_EMAIL}
+        </a>
+      </div>
+      <p className="hero-contact__area">Serving Palm Beach, Broward &amp; Martin counties and Port St. Lucie</p>
+    </div>
+  );
 }
 
 /* ── Schema Markup ── */
@@ -285,6 +314,7 @@ export function PageTemplate({
   lead,
   trust,
   stats,
+  heroContact,
   steps,
   bullets,
   comparison,
@@ -338,7 +368,7 @@ export function PageTemplate({
           />
         </div>
         <div className="container hero-grid">
-          <div className="hero-copy">
+          <div className={heroContact ? 'hero-copy hero-copy--contact' : 'hero-copy'}>
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             <h1>{title}</h1>
             <p className="lead">{lead}</p>
@@ -349,6 +379,7 @@ export function PageTemplate({
                 ))}
               </div>
             ) : null}
+            {heroContact ? <HeroContactLinks /> : null}
             {!compact && stats?.length ? (
               <div className="stat-grid" aria-label="Page highlights">
                 {stats.map((stat) => (

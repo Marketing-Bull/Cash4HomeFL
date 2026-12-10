@@ -102,7 +102,7 @@ export default function TermsPage() {
 
           <h2>Contact</h2>
           <p>
-            Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call or text (561) 220-9399.
+            Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call or text <a href="tel:+15612209399">(561) 220-9399</a>.
           </p>
         </div>
       </section>
