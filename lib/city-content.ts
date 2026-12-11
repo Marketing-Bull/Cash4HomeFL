@@ -128,6 +128,12 @@ export const cityContent: Record<string, CityContent> = {
           'If your house is in good shape and you can wait the three months or so a West Palm Beach listing takes, listing with an agent may get you more.',
           'A cash sale makes sense when the house will not pass an insurance inspection, when there is a lien or a probate case in the way, or when you need a firm closing date.',
         ],
+        linkLine: {
+          before: 'If listing sounds like the better route, you can',
+          label: 'get a free West Palm Beach home valuation',
+          href: 'https://westpalmbeachfloridarealestate.com/sell',
+          after: ' and compare it with our cash offer.',
+        },
       },
     ],
     faq: [
