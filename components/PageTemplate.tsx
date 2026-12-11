@@ -424,6 +424,12 @@ export function PageTemplate({
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
+                  {section.linkLine ? (
+                    <p>
+                      {section.linkLine.before} <a href={section.linkLine.href}>{section.linkLine.label}</a>
+                      {section.linkLine.after ?? '.'}
+                    </p>
+                  ) : null}
                 </article>
                 {index === 0 && localSections.length > 1 ? (
                   <figure className="photo-strip">

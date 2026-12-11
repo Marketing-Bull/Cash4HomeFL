@@ -33,6 +33,8 @@ export type FaqItem = {
 export type LocalSection = {
   heading: string;
   paragraphs: string[];
+  /** Optional closing sentence with one in-text link, e.g. to a related site. */
+  linkLine?: { before: string; label: string; href: string; after?: string };
 };
 
 /** One thing an owner can check before selling, with the official office that answers it. */
