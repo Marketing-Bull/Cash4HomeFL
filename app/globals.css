@@ -2195,3 +2195,72 @@ a { color: inherit; }
   color: rgba(255, 255, 255, 0.9);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
+
+/* ── "Review us on Google" link (footer, Contact hero, About) ── */
+.google-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem 0.45rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.google-review__mark { flex-shrink: 0; }
+.google-review:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.google-review--light {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.google-review--light:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+.google-review--footer {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.google-review--footer:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+
+.google-review--hero {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  min-height: 36px;
+  padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+  font-size: 0.85rem;
+}
+.google-review--hero:hover { background: #fff; color: var(--accent-dark); }
+
+.footer__review { margin: 0.25rem 0 0.75rem; }
+
+.hero-contact__review {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.hero-contact__review .google-review { text-shadow: none; }
+
+.review-ask {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+.review-ask p { margin: 0; flex: 1 1 260px; color: var(--muted); font-size: 0.95rem; }

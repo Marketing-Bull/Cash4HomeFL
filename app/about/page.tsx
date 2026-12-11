@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Placeholder } from '@/components/Placeholder';
 import { BenefitChecklist } from '@/components/BenefitChecklist';
+import { GoogleReviewLink } from '@/components/GoogleReviewLink';
 import { OWNER_FACTS_READY, owner } from '@/lib/owner';
 import { BUSINESS_EMAIL, BUSINESS_PHONE, ORG_ID, ORG_REF } from '@/lib/schema';
 import { buildPageMetadata } from '@/lib/seo';
@@ -271,6 +272,12 @@ export default function AboutPage() {
                 </li>
               ) : null}
             </ul>
+            <div className="review-ask">
+              <p>
+                Sold your house to us? A short Google review helps the next homeowner decide whether to call.
+              </p>
+              <GoogleReviewLink variant="light" />
+            </div>
           </article>
 
           <article className="local-section">

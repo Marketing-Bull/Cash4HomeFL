@@ -10,6 +10,11 @@ export const LOGO_URL = `${SITE_URL}/images/logo/logo-512.png`;
 export const BUSINESS_NAME = 'Cash4HomeFL';
 export const BUSINESS_PHONE = '+15612209399';
 export const BUSINESS_EMAIL = 'hello@cash4homefl.com';
+
+/** Verified Google Business Profile (Google Maps listing), live Dec 11, 2026. */
+export const GOOGLE_PROFILE_URL = 'https://g.page/r/CdikJxwjJNVhEBM';
+/** Google's "write a review" link for the profile, from Alex, Dec 11, 2026. */
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CdikJxwjJNVhEBM/review';
 export const BUSINESS_DESCRIPTION =
   'Private cash home buyer for Palm Beach, Broward and Martin counties and Port St. Lucie, Florida. We buy houses as-is — no repairs, no fees, no commissions.';
 
@@ -98,6 +103,7 @@ export function buildOrganizationSchema() {
       availableLanguage: 'English',
     },
     areaServed: allServiceAreas(),
+    sameAs: [GOOGLE_PROFILE_URL],
   };
 }
 
