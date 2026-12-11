@@ -10,6 +10,7 @@ import Script from 'next/script';
 import { ExitIntentModal } from '@/components/ExitIntentModal';
 import { SITE_URL } from '@/lib/site-url';
 import { BUSINESS_DESCRIPTION, ORG_REF, buildOrganizationSchema } from '@/lib/schema';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           data-key="Qt+JioXXHu881T8kXxXvJA"
           strategy="lazyOnload"
         />
+        <SpeedInsights />
       </body>
     </html>
   );
