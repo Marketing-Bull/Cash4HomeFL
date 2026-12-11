@@ -9,6 +9,8 @@
  * The owner chose not to discuss licensing on this site (Dec 4, 2026), so the pages
  * make no licensing statement either way.
  */
+import { GOOGLE_PROFILE_URL } from '@/lib/schema';
+
 export type PriceExampleLine = { label: string; amount: number; note: string };
 
 export const owner = {
@@ -29,7 +31,7 @@ export const owner = {
   /** Title company or closing attorney that handles closings. Optional. */
   closingAgent: null as string | null,
   /** Verified Google Business Profile URL, once it exists. Optional. */
-  googleProfileUrl: null as string | null,
+  googleProfileUrl: GOOGLE_PROFILE_URL as string | null,
   /** What the purchase contract lets a seller do after signing. */
   afterSigningTerms: ("Once you sign, it's a standard purchase contract, the same kind used in a regular Florida home sale." as
     | string

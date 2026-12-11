@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { NavDropdown } from '@/components/NavDropdown';
 import { MobileNav } from '@/components/MobileNav';
+import { GoogleReviewLink } from '@/components/GoogleReviewLink';
 import { navigationItems, sellerLinks, areaLinks, companyLinks } from '@/lib/navigation';
 
 export function SiteFrame({ children }: { children: ReactNode }) {
@@ -33,6 +34,9 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             <div className="footer__contact">
               <a className="phone-link phone-link--footer" href="tel:+15612209399">(561) 220-9399</a>
               <a className="footer__email" href="mailto:hello@cash4homefl.com">hello@cash4homefl.com</a>
+            </div>
+            <div className="footer__review">
+              <GoogleReviewLink variant="footer" />
             </div>
             <div className="footer__address">Serving Palm Beach, Broward &amp; Martin counties and Port St. Lucie, Florida</div>
           </div>

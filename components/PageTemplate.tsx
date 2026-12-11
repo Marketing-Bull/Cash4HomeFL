@@ -11,6 +11,7 @@ import { BUSINESS_EMAIL, BUSINESS_PHONE, buildArticleSchema, buildServiceSchema,
 import { SITE_URL } from '@/lib/site-url';
 import { owner } from '@/lib/owner';
 import { getPageImages, photos, type PagePhoto } from '@/lib/page-images';
+import { GoogleReviewLink } from '@/components/GoogleReviewLink';
 
 /* Lets a long email wrap cleanly before the @ and dots instead of running off its card. */
 function breakableEmail(email: string): ReactNode[] {
@@ -49,6 +50,10 @@ function HeroContactLinks() {
         </a>
       </div>
       <p className="hero-contact__area">Serving Palm Beach, Broward &amp; Martin counties and Port St. Lucie</p>
+      <p className="hero-contact__review">
+        <span>Sold your house to us?</span>
+        <GoogleReviewLink variant="hero" />
+      </p>
     </div>
   );
 }
